@@ -1,0 +1,17 @@
+{
+  "name": "OHNO!",
+  "short_name": "OHNO!",
+  "description": "Kartenspiel für 2–6 Leute an einem Handy · Card game for 2–6 players on one phone",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1c1b22",
+  "theme_color": "#1c1b22",
+  "lang": "de",
+  "icons": [
+    { "src": "icon/ohno-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon/ohno-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon/ohno-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

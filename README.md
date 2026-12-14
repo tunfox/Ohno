@@ -2,8 +2,9 @@
 
 Ablegespiel für 2–6 Personen an **einem** Handy (Pass-and-Play), mit Bots, Ansagen und Sprüchen in Deutsch, Englisch, Spanisch und Französisch. Zwei Kartendesigns: **Bauhaus** und **Jung**, Farbsymbole für Menschen mit Rot-Grün-Schwäche.
 
-**Spielen:** einfach `index.html` im Browser öffnen – oder über GitHub Pages (Settings → Pages → Branch `main`, Ordner `/root`).
-Auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen, dann startet es wie eine App.
+**Spielen:** https://tunfox.github.io/Ohno/
+
+Auf der Startseite auf **„Auf den Home-Bildschirm“** tippen: Android installiert OHNO! direkt als App, auf dem iPhone zeigt der Knopf die drei Schritte in Safari. Danach startet das Spiel wie eine App – auch offline.
 
 ## Lizenz
 
