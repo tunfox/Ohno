@@ -132,6 +132,24 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--acc)}
 .tf .lab,.tf .cn,.tf .sm{display:none}
 .inst{display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:44px}
 .steps{padding-left:22px;margin:8px 0;display:grid;gap:6px}.glink{color:var(--acc);font-weight:600;word-break:break-all}
+.fld{display:grid;gap:6px;font-size:14px;color:var(--mut)}#jc{font-size:28px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;text-align:center}
+.lobby h1 span{font-size:.5em;color:var(--mut);font-weight:600}
+.qrbox{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:16px;align-items:center}
+.qr{background:#fff;border-radius:12px;padding:8px;aspect-ratio:1;display:grid;place-items:center;color:#111;font-size:14px;text-align:center}.qr svg{width:100%;height:auto;display:block}
+.bigcode{font-size:clamp(34px,9vw,52px);font-weight:800;letter-spacing:.14em;margin:4px 0;color:var(--acc)}.glink.small{font-size:13px;margin:0}
+.devs{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}.devs li{padding:10px 14px;border-radius:12px;background:#ffffff10}.devs li.off{opacity:.5}.devs li small{margin-left:8px;color:var(--mut)}.devs li.empty{color:var(--mut)}
+@media(max-width:480px){.qrbox{grid-template-columns:1fr}.qr{max-width:220px;margin:0 auto}}
+.tbl{height:100%;display:grid;grid-template-rows:auto auto minmax(0,1fr);padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+.tcode{flex:1;text-align:center;color:var(--mut)}.tcode b{color:var(--acc);letter-spacing:.12em}
+.seats{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;padding:6px 16px}
+.seat{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;background:#ffffff10;font-size:17px}
+.seat b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.seat .sc{min-width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:#00000040;font-size:22px;font-weight:800}
+.seat .sc.low{background:var(--r);color:#fff}.seat.on{background:var(--acc);color:#1b1022}.seat.out{opacity:.55}.seat.gone{outline:2px dashed var(--r)}
+.tcenter .piles{gap:clamp(26px,6vw,70px)}.tcenter .card.dp{--w:clamp(90px,15vw,170px)}.tcenter .heap{--hw:clamp(90px,15vw,170px)}
+.dcount{margin:0;color:var(--mut)}.tturn{font-size:clamp(24px,4.5vw,40px);margin:4px 0;text-align:center}
+.cd.sm{width:64px;height:64px;font-size:30px;border-width:4px;margin:0}
+.wait .piles .heap{--hw:clamp(70px,20vw,100px)}
+.zone.inl{position:static;margin:0 max(12px,env(safe-area-inset-left)) 8px}
 .lic{margin-top:26px;text-align:center;color:var(--mut);font-size:14px}.lic p{margin:4px 0}.lic a{color:var(--acc)}
 .go{width:100%;margin-top:18px;min-height:58px;font-size:20px}
 </style>
@@ -253,6 +271,7 @@ de:{
  cvd:['Farbsymbole','Quadrat = Rot, Dreieck = Gelb, Kreis = Blau, Raute = Grün – hilft bei Rot-Grün-Schwäche'],
  licSub:'Teilen und Verändern erlaubt, auch kommerziell – mit Nennung von „tunfox“ und der Lizenz. Schriften: Jost, Outfit, Bowlby One (SIL Open Font License).',
  install:'Auf den Home-Bildschirm',instTitle:'OHNO! als App speichern',instFrame:'Aus dem Claude-Fenster heraus geht das nicht. Öffne das Spiel direkt im Browser:',instIOS:['In Safari unten auf Teilen tippen (Quadrat mit Pfeil)','„Zum Home-Bildschirm“ wählen','Oben rechts „Hinzufügen“ tippen'],instOther:'Im Browsermenü (⋮) „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.',instOffline:'Danach startet OHNO! wie eine App – auch ohne Internet.',
+ multiH:'Mehrere Geräte',multiSub:'Ein Gerät ist der Tisch (z. B. iPad mit Hotspot), alle anderen spielen mit ihrem Handy – iPhone und Android gemischt. Bis zu 8 Spieler, auch mehrere pro Handy.',multiFrame:'Im Claude-Fenster nicht möglich – öffne das Spiel direkt:',openTable:'Tisch eröffnen',joinTable:'Am Tisch mitspielen',code:'Raumcode',joinHint:'Mit der Handy-Kamera scannen oder den Code eingeben',devices:'Geräte',noDevices:'Noch niemand verbunden …',offline:'getrennt',startGame:'Spiel starten',waitStart:'Verbunden. Warte, bis der Tisch das Spiel startet …',whoHere:'Wer spielt an diesem Handy?',addPlayer:'+ Weiterer Spieler an diesem Handy',join:'Beitreten',connecting:'Verbinde …',connFail:'Keine Verbindung. Code prüfen – für den Verbindungsaufbau braucht jedes Gerät kurz Internet.',isTurn:n=>`${n} ist dran`,chooses:n=>`${n} wählt eine Farbe …`,choosesSwap:n=>`${n} wählt, mit wem getauscht wird …`,soon:n=>`Gleich bist du dran, ${n}`,tableLabel:'Tisch',seatsFull:'Der Tisch ist voll (maximal 8 Spieler).',started:'Das Spiel läuft schon ohne dieses Gerät.',leave:'Verlassen',waitTable:'Der Tisch entscheidet, wie es weitergeht.',lost:'Verbindung zum Tisch unterbrochen.',reconnect:'Neu verbinden',needNet:'Alle Geräte ins selbe WLAN oder den Hotspot des Tisch-Geräts. Für den Verbindungsaufbau ist kurz Internet nötig.',
  design:'Kartendesign',themes:{bauhaus:'Bauhaus',jung:'Jung'},
  tagline:'Das Ablegespiel für ein einziges Handy. Bis zu sechs Leute, ein Gerät, das reihum geht.',
  who:'Wer spielt mit?',whoSub:'Tragt eure Namen ein – sie werden angesagt. Tippe auf „Mensch“, um einen Platz mit einem Bot zu besetzen.',
@@ -291,6 +310,7 @@ en:{
  cvd:['Colour symbols','Square = red, triangle = yellow, circle = blue, diamond = green – helps with colour blindness'],
  licSub:'You may share and adapt it, even commercially – credit “tunfox” and link the licence. Fonts: Jost, Outfit, Bowlby One (SIL Open Font License).',
  install:'Add to Home Screen',instTitle:'Save OHNO! as an app',instFrame:'This doesn’t work inside the Claude window. Open the game directly in your browser:',instIOS:['In Safari, tap Share at the bottom (square with arrow)','Choose “Add to Home Screen”','Tap “Add” in the top right'],instOther:'In the browser menu (⋮) choose “Install app” or “Add to Home screen”.',instOffline:'After that OHNO! starts like an app – even offline.',
+ multiH:'Several devices',multiSub:'One device is the table (e.g. an iPad with hotspot), everyone else plays on their phone – iPhone and Android mixed. Up to 8 players, several per phone possible.',multiFrame:'Not possible inside Claude – open the game directly:',openTable:'Open table',joinTable:'Join a table',code:'Room code',joinHint:'Scan with your phone camera or enter the code',devices:'Devices',noDevices:'Nobody connected yet …',offline:'disconnected',startGame:'Start game',waitStart:'Connected. Waiting for the table to start …',whoHere:'Who is playing on this phone?',addPlayer:'+ Another player on this phone',join:'Join',connecting:'Connecting …',connFail:'No connection. Check the code – every device needs internet briefly to connect.',isTurn:n=>`${n}'s turn`,chooses:n=>`${n} is picking a colour …`,choosesSwap:n=>`${n} is choosing who to swap with …`,soon:n=>`You're up next, ${n}`,tableLabel:'Table',seatsFull:'The table is full (max. 8 players).',started:'The game already started without this device.',leave:'Leave',waitTable:'The table decides what happens next.',lost:'Connection to the table lost.',reconnect:'Reconnect',needNet:'Put all devices on the same Wi-Fi or the table device’s hotspot. Connecting needs internet briefly.',
  design:'Card design',themes:{bauhaus:'Bauhaus',jung:'Young'},
  tagline:'The shedding card game for a single phone. Up to six players, one device passed around.',
  who:`Who's playing?`,whoSub:'Enter your names – they get announced. Tap “Human” to give a seat to a bot.',
@@ -329,6 +349,7 @@ es:{
  cvd:['Símbolos de color','Cuadrado = rojo, triángulo = amarillo, círculo = azul, rombo = verde: ayuda con el daltonismo'],
  licSub:'Puedes compartirlo y adaptarlo, incluso con fines comerciales, citando a «tunfox» y la licencia. Fuentes: Jost, Outfit, Bowlby One (SIL Open Font License).',
  install:'Añadir a pantalla de inicio',instTitle:'Guardar OHNO! como app',instFrame:'Desde la ventana de Claude no funciona. Abre el juego directamente en el navegador:',instIOS:['En Safari, toca Compartir abajo (cuadrado con flecha)','Elige «Añadir a pantalla de inicio»','Toca «Añadir» arriba a la derecha'],instOther:'En el menú del navegador (⋮) elige «Instalar aplicación» o «Añadir a pantalla de inicio».',instOffline:'Después OHNO! se abre como una app, incluso sin internet.',
+ multiH:'Varios dispositivos',multiSub:'Un dispositivo es la mesa (p. ej. un iPad con punto de acceso), los demás juegan con su móvil, iPhone y Android mezclados. Hasta 8 jugadores, también varios por móvil.',multiFrame:'No es posible dentro de Claude; abre el juego directamente:',openTable:'Abrir mesa',joinTable:'Unirse a una mesa',code:'Código',joinHint:'Escanéalo con la cámara del móvil o escribe el código',devices:'Dispositivos',noDevices:'Aún no hay nadie conectado …',offline:'desconectado',startGame:'Empezar',waitStart:'Conectado. Esperando a que la mesa empiece …',whoHere:'¿Quién juega en este móvil?',addPlayer:'+ Otro jugador en este móvil',join:'Unirse',connecting:'Conectando …',connFail:'Sin conexión. Revisa el código: cada dispositivo necesita internet un momento para conectarse.',isTurn:n=>`Le toca a ${n}`,chooses:n=>`${n} está eligiendo color …`,choosesSwap:n=>`${n} elige con quién cambiar …`,soon:n=>`Enseguida te toca, ${n}`,tableLabel:'Mesa',seatsFull:'La mesa está llena (máx. 8 jugadores).',started:'La partida ya empezó sin este dispositivo.',leave:'Salir',waitTable:'La mesa decide cómo seguir.',lost:'Se perdió la conexión con la mesa.',reconnect:'Reconectar',needNet:'Pon todos los dispositivos en la misma wifi o en el punto de acceso de la mesa. Para conectarse hace falta internet un momento.',
  design:'Diseño de cartas',themes:{bauhaus:'Bauhaus',jung:'Joven'},
  tagline:'El juego de descartar cartas para un solo móvil. Hasta seis personas, un dispositivo que va pasando.',
  who:'¿Quién juega?',whoSub:'Escribid vuestros nombres: se anuncian. Toca «Humano» para dar el sitio a un bot.',
@@ -367,6 +388,7 @@ fr:{
  cvd:['Symboles de couleur','Carré = rouge, triangle = jaune, rond = bleu, losange = vert – aide pour le daltonisme'],
  licSub:'Partage et adaptation autorisés, même commercialement – en citant « tunfox » et la licence. Polices : Jost, Outfit, Bowlby One (SIL Open Font License).',
  install:'Sur l’écran d’accueil',instTitle:'Enregistrer OHNO! comme app',instFrame:'Impossible depuis la fenêtre Claude. Ouvre le jeu directement dans le navigateur :',instIOS:['Dans Safari, touche Partager en bas (carré avec flèche)','Choisis « Sur l’écran d’accueil »','Touche « Ajouter » en haut à droite'],instOther:'Dans le menu du navigateur (⋮), choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».',instOffline:'Ensuite OHNO! s’ouvre comme une app – même hors ligne.',
+ multiH:'Plusieurs appareils',multiSub:'Un appareil sert de table (p. ex. un iPad en partage de connexion), les autres jouent sur leur téléphone – iPhone et Android mélangés. Jusqu’à 8 joueurs, plusieurs par téléphone possible.',multiFrame:'Impossible dans Claude – ouvre le jeu directement :',openTable:'Ouvrir la table',joinTable:'Rejoindre une table',code:'Code',joinHint:'Scanne avec l’appareil photo ou saisis le code',devices:'Appareils',noDevices:'Personne n’est encore connecté …',offline:'déconnecté',startGame:'Commencer',waitStart:'Connecté. En attente du lancement par la table …',whoHere:'Qui joue sur ce téléphone ?',addPlayer:'+ Un autre joueur sur ce téléphone',join:'Rejoindre',connecting:'Connexion …',connFail:'Pas de connexion. Vérifie le code – chaque appareil a besoin d’internet un instant pour se connecter.',isTurn:n=>`À ${n} de jouer`,chooses:n=>`${n} choisit une couleur …`,choosesSwap:n=>`${n} choisit avec qui échanger …`,soon:n=>`C’est bientôt à toi, ${n}`,tableLabel:'Table',seatsFull:'La table est complète (8 joueurs max.).',started:'La partie a déjà commencé sans cet appareil.',leave:'Quitter',waitTable:'La table décide de la suite.',lost:'Connexion à la table perdue.',reconnect:'Se reconnecter',needNet:'Mets tous les appareils sur le même Wi-Fi ou le partage de connexion de la table. La connexion demande brièvement internet.',
  design:'Design des cartes',themes:{bauhaus:'Bauhaus',jung:'Jeune'},
  tagline:'Le jeu de défausse pour un seul téléphone. Jusqu’à six joueurs, un appareil qui passe de main en main.',
  who:'Qui joue ?',whoSub:'Entrez vos noms – ils seront annoncés. Touchez « Humain » pour donner la place à un bot.',
@@ -414,15 +436,87 @@ fr:{
  adult:{hit:['Merde ! {n} doit piocher.','Putain, {n} pioche encore !','Bordel, {n} !'],skip:['Merde, {n} est hors jeu.','Fait chier, {n}.'],swap:['C’est quoi ce bordel ? {n} hérite de la merde des autres.','Putain, {n}, tu t’es fait avoir !'],forgot:['Merde, {n} ! Tu dors ?','Putain, {n}, faut annoncer !'],win:['Putain, bien joué {n} !','Bordel, {n} est trop fort !']}}};
 
 /* ===== Einstellungen ===== */
-function defCfg(){const c={cvd:true,theme:'bauhaus',lang:'de',tone:'normal',n:4,names:['','','','','',''],start:7,timer:5,penN:1,bots:[false,false,false,false,false,false],vsel:{},rate:1,pitch:1};
+function defCfg(){const c={cvd:true,theme:'bauhaus',lang:'de',tone:'normal',n:4,names:['','','','','','','',''],start:7,timer:5,penN:1,bots:[false,false,false,false,false,false,false,false],vsel:{},rate:1,pitch:1};
  KSPEC.concat(KRULES,KSND).forEach(s=>c[s[0]]=s[1]);return c}
 let cfg=defCfg();
 try{const s=JSON.parse(localStorage.getItem('gibab-cfg')||'null');if(s){cfg=Object.assign(cfg,s);if(s.voice&&!cfg.vsel.de)cfg.vsel.de=s.voice;if(!L[cfg.lang])cfg.lang='de'}}catch(e){}
+while(cfg.names.length<8)cfg.names.push('');while(cfg.bots.length<8)cfg.bots.push(false);
 function save(){try{localStorage.setItem('gibab-cfg',JSON.stringify(cfg))}catch(e){}}
 const D=()=>L[cfg.lang]||L.de;
 const t=(k,...a)=>{const v=D()[k];return typeof v==='function'?v(...a):v};
 
 let S={phase:'setup',cfg};
+/* ===== Mehrere Geräte: ein Tisch (Host) und Handys (Clients) über WebRTC/PeerJS ===== */
+const PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',QRJS='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';
+const NET={role:'local',devs:[],bots:0,code:'',dev:'',myNames:[''],shown:null,sel:null,status:'',err:''};
+try{NET.dev=sessionStorage.getItem('ohno-dev')||'';if(!NET.dev){NET.dev='d'+Math.random().toString(36).slice(2,10);sessionStorage.setItem('ohno-dev',NET.dev)}}catch(e){NET.dev='d'+Math.random().toString(36).slice(2,10)}
+try{const n=JSON.parse(localStorage.getItem('ohno-mynames')||'null');if(Array.isArray(n)&&n.length)NET.myNames=n.slice(0,4)}catch(e){}
+function loadScript(src,glob){return new Promise((ok,no)=>{if(window[glob])return ok();const x=document.createElement('script');x.src=src;x.onload=()=>window[glob]?ok():no();x.onerror=no;document.head.appendChild(x)})}
+const mkCode=()=>Array.from({length:5},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('');
+const peerId=c=>'ohno-tf-'+c.toUpperCase();
+const joinUrl=()=>(location.protocol==='https:'&&!/claude/.test(location.hostname)?location.origin+location.pathname:'https://tunfox.github.io/Ohno/')+'#join-'+NET.code;
+const seatCount=()=>NET.devs.reduce((a,d)=>a+d.names.length,0)+NET.bots;
+const mySeats=()=>S.players?S.players.map((p,i)=>p.dev===NET.dev?i:-1).filter(i=>i>=0):[];
+const sendTo=(d,m)=>{try{if(d.conn&&d.conn.open)d.conn.send(m)}catch(e){}};
+// Jedes Handy sieht nur die eigenen Karten; fremde Hände nur als Anzahl
+function viewFor(dev){const v=JSON.parse(JSON.stringify(S));
+ v.players.forEach(p=>{if(p.dev!==dev)p.h=p.h.map(()=>({id:0,c:'x',v:'x'}))});
+ v.draw=S.draw.length;if(!S.players[S.cur]||S.players[S.cur].dev!==dev){v.dn='';v.sel=null}
+ delete v.say;return v}
+function broadcast(){if(NET.role!=='host')return;
+ if(S.phase==='lobby'){const m={t:'lobby',code:NET.code,devs:NET.devs.map(d=>({names:d.names,on:d.on})),bots:NET.bots};NET.devs.forEach(d=>sendTo(d,m));return}
+ if(!S.players)return;NET.devs.forEach(d=>sendTo(d,{t:'state',s:viewFor(d.id)}))}
+function hostOpen(){NET.role='host';NET.devs=[];NET.bots=0;NET.err='';NET.qr='';S={phase:'lobby',cfg};render();
+ loadScript(QRJS,'qrcode').catch(()=>{});
+ loadScript(PEERJS,'Peer').then(openPeer).catch(()=>{NET.err=t('connFail');render()})}
+function openPeer(){NET.code=mkCode();const peer=new Peer(peerId(NET.code));NET.peer=peer;
+ peer.on('open',()=>{try{const q=qrcode(0,'M');q.addData(joinUrl());q.make();NET.qr=q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){NET.qr=''}render()});
+ peer.on('error',e=>{if(e&&e.type==='unavailable-id'){try{peer.destroy()}catch(x){}openPeer()}else{NET.err=t('connFail');render()}});
+ peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}});
+ peer.on('connection',conn=>{conn.on('data',m=>onHostMsg(conn,m));conn.on('close',()=>{const d=NET.devs.find(x=>x.conn===conn);if(d){d.on=false;render()}})})}
+function onHostMsg(conn,m){if(!m||typeof m!=='object')return;
+ if(m.t==='join'){const names=(Array.isArray(m.names)?m.names:[]).map(x=>String(x).replace(/\s+/g,' ').trim().slice(0,16)).filter(Boolean).slice(0,4);const id=String(m.dev||'').slice(0,20);
+  let d=NET.devs.find(x=>x.id===id);
+  if(!d){if(S.phase!=='lobby'){sendTo({conn},{t:'err',e:'started'});return}
+   if(!names.length)return;if(seatCount()+names.length>8){sendTo({conn},{t:'err',e:'full'});return}
+   d={id,names,conn,on:true};NET.devs.push(d)}
+  else{d.conn=conn;d.on=true;if(S.phase==='lobby'&&names.length&&seatCount()-d.names.length+names.length<=8)d.names=names}
+  conn.devId=id;render();return}
+ if(m.t==='act'&&conn.devId)hostAct(conn.devId,m)}
+function hostAct(dev,m){if(!S.players||S.phase==='win')return;const p=S.players[S.cur];
+ if(m.a==='uno'){if(S.chk&&S.players[S.chk.p].dev===dev)callUno();return}
+ if(!p||p.dev!==dev||S.phase!=='play'||!S.ready)return;
+ if(m.a==='play'){S.sel=null;play(+m.id)}
+ else if(m.a==='draw')doDraw();
+ else if(m.a==='pass'){if(S.drew!=null)pass()}
+ else if(m.a==='take'){if(S.pend)take()}
+ else if(m.a==='pen')payPen();
+ else if(m.a==='col'){if(S.modal&&S.modal.t==='color'&&COLS.includes(m.c)){S.color=m.c;top().pick=S.color;S.modal=null;resolve(top())}}
+ else if(m.a==='tgt'){const i=+m.i;if(S.modal&&S.modal.t==='swap'&&S.players[i]&&i!==S.cur&&!S.players[i].out){S.modal=null;resolve(top(),i)}}}
+function hostStart(){const seats=[];NET.devs.forEach(d=>d.names.forEach(n=>seats.push({n,dev:d.id})));
+ for(let k=0;k<NET.bots;k++)seats.push({n:'Bot '+(k+1),bot:true});
+ if(seats.length<2)return;NET.seats=seats;newGame(seats)}
+function clientJoin(){NET.code=(NET.code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');NET.myNames=NET.myNames.map(x=>x.trim()).filter(Boolean);if(!NET.myNames.length)NET.myNames=[t('player')+' 1'];
+ try{localStorage.setItem('ohno-mynames',JSON.stringify(NET.myNames))}catch(e){}
+ if(NET.code.length<4){NET.err=t('connFail');render();return}
+ NET.role='client';NET.status='connecting';NET.err='';render();
+ loadScript(PEERJS,'Peer').then(()=>{try{NET.peer&&NET.peer.destroy()}catch(e){}const peer=new Peer();NET.peer=peer;
+  const fail=()=>{if(NET.status!=='ok'){NET.status='';NET.err=t('connFail');render()}};const to=setTimeout(fail,15000);
+  peer.on('error',()=>{clearTimeout(to);fail()});
+  peer.on('open',()=>{const conn=peer.connect(peerId(NET.code),{reliable:true});NET.conn=conn;
+   conn.on('open',()=>{clearTimeout(to);NET.status='ok';conn.send({t:'join',dev:NET.dev,names:NET.myNames});if(!S.players)S={phase:'cwait',cfg};render()});
+   conn.on('data',onClientMsg);
+   conn.on('close',()=>{NET.status='lost';render()})})}).catch(()=>{NET.status='';NET.err=t('connFail');render()})}
+function onClientMsg(m){if(!m||typeof m!=='object')return;
+ if(m.t==='lobby'){NET.lobby=m;if(!S.players)render();return}
+ if(m.t==='err'){NET.status='';NET.err=m.e==='full'?t('seatsFull'):t('started');try{NET.peer.destroy()}catch(e){}NET.role='local';S={phase:'join',cfg};render();return}
+ if(m.t==='state'&&m.s&&Array.isArray(m.s.players)){const keep=NET.sel;S=m.s;S.draw=new Array(+m.s.draw||0);
+  const mine=mySeats(),turn=mine.includes(S.cur)&&S.ready&&S.phase==='play';
+  if(keep&&turn&&S.sel==null&&S.players[S.cur].h.some(c=>c.id===keep))S.sel=keep;else if(!turn)NET.sel=null;
+  if(turn&&!NET.wasTurn){vib([60,40,60]);if(cfg.sBuzz)buzz()}NET.wasTurn=turn;
+  render()}}
+function sendAct(m){try{NET.conn&&NET.conn.open&&NET.conn.send(Object.assign({t:'act'},m))}catch(e){}}
+function netLeave(){try{NET.peer&&NET.peer.destroy()}catch(e){}NET.role='local';NET.devs=[];NET.conn=null;NET.status='';S={phase:'setup',cfg}}
 /* Installation als App: Android/Chrome über den Browser-Dialog, iPhone über Anleitung */
 let DP=null;
 const standalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
@@ -558,15 +652,16 @@ function deck(c){const d=[];const add=(col,v)=>d.push({id:++uid,c:col,v:String(v
  if(c.mix){add('w','mix');add('w','mix')}
  return shuffle(d)}
 
-function newGame(){
+function newGame(seats){
  const c=cfg;S.cfg=c;uid=0;const d=deck(c);const P=[];
- for(let i=0;i<c.n;i++){const bot=!!(c.bots&&c.bots[i]);let nm=(c.names[i]||'').trim();if(isDefName(nm))nm=(bot?'Bot':t('player'))+' '+(i+1);P.push({n:nm,h:[],bot})}
+ if(seats)seats.forEach(x=>P.push({n:x.n,h:[],bot:!!x.bot,dev:x.dev||null}));
+ else for(let i=0;i<c.n;i++){const bot=!!(c.bots&&c.bots[i]);let nm=(c.names[i]||'').trim();if(isDefName(nm))nm=(bot?'Bot':t('player'))+' '+(i+1);P.push({n:nm,h:[],bot})}
  for(let k=0;k<c.start;k++)P.forEach(p=>p.h.push(d.pop()));
  P.forEach(p=>sortH(p.h));
  const i=d.findIndex(x=>/^\d$/.test(x.v));const tc=d.splice(i,1)[0];clearTimeout(BT);try{speechSynthesis.cancel()}catch(e){}
  S={phase:'handover',holder:null,cfg:c,players:P,draw:d,disc:[tc],cur:0,dir:1,color:tc.c,pend:0,drew:null,dn:'',sel:null,modal:null,ready:false,cd:0,winner:null,pen:P.map(()=>0),chk:null,called:false,
-    msg:t('startMsg',cname(tc),P[0].n)};
- if(P[0].bot){S.phase='bot';scheduleBot()}else startCD();
+    msg:t('startMsg',cname(tc),P[0].n),multi:!!seats};
+ if(P[0].bot){S.phase='bot';scheduleBot()}else if(S.multi){S.phase='play';S.ready=true}else startCD();
  render()}
 
 function drawN(i,k){const p=S.players[i];const got=[];
@@ -640,6 +735,9 @@ function endTurn(i){
   if(Math.random()<.88){S.msg+=t('callMsg',q.n);vib([30,30,120]);if(S.cfg.aCall)speak(pick(t('callV',q.n)),'hype')}
   else forgot(qi)}
  const prevBot=S.players[prev].bot,nextBot=S.players[i].bot;S.cur=i;
+ if(S.multi){ // Tisch: nach einem Menschen läuft das Ruf-Fenster, danach spielt der Nächste auf seinem Gerät
+  if(prevBot&&nextBot){S.phase='bot';scheduleBot()}else if(prevBot){S.phase='play';S.ready=true}else{S.phase='handover';startCD()}
+  render();return}
  if(!prevBot){S.phase='handover';startCD()}
  else if(nextBot){S.phase='bot';scheduleBot()}
  else if(i===S.holder&&S.players.filter(q=>!q.bot&&!q.out).length===1){S.phase='play'}
@@ -720,7 +818,7 @@ function vScore(v){const n=v.name+' '+v.voiceURI;let s=0;if(/network/i.test(n))s
 function bestVoice(){const sel=(cfg.vsel||{})[cfg.lang]||'';if(sel==='sys')return null;const vs=langVoices();if(!vs.length)return null;
  if(sel){const v=vs.find(x=>x.name+'|'+x.lang===sel);if(v)return v}
  return vs.slice().sort((a,b)=>vScore(b)-vScore(a))[0]}
-function speak(s,mood){if(!s||!String(s).trim())return;
+function speak(s,mood){if(!s||!String(s).trim()||NET.role==='client')return;
  try{if(!window.speechSynthesis)throw 0;const v=bestVoice();
   // In Sätze zerlegen: natürliche Pausen, minimal andere Betonung
   String(s).split(/(?<=[.!?…])\s+/).filter(x=>x.trim()).forEach((x,k)=>{const u=new SpeechSynthesisUtterance(x);
@@ -738,12 +836,12 @@ function toast(s){const e=document.getElementById('toast');if(!e)return;e.textCo
 function expire(){S.ready=true;
  if(S.chk&&!S.called){const qi=S.chk.p;S.chk=null;forgot(qi)}
  else if(S.cfg.sBuzz)buzz();
- if(S.players[S.cur].bot){S.phase='bot';scheduleBot()}}
+ if(S.players[S.cur].bot){S.phase='bot';scheduleBot()}else if(S.multi)S.phase='play'}
 function startCD(){clearInterval(T);S.ready=false;S.laughed=false;S.cd=S.cfg.timer;
  if(S.cd<=0){expire();return}
  T=setInterval(()=>{S.cd--;
   if(S.cd<=0){clearInterval(T);expire();render()}
-  else{const e=document.getElementById('cd');if(e)e.textContent=S.cd}},1000)}
+  else{const e=document.getElementById('cd');if(e)e.textContent=S.cd;broadcast()}},1000)}
 function callUno(){const c=S.chk;
  if(S.ready){toast(t('tooLate'));return}
  if(S.called){toast(t('already'));return}
@@ -765,6 +863,8 @@ function rSetup(){const d=D();
  <header class="hero"><div class="fan">${fan}</div><h1>OHNO!</h1><p>${esc(d.tagline)}</p>
    ${standalone()?'':`<button class="btn ghost inst" data-a="install"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>${esc(d.install)}</button>`}
   <div class="langs" role="group" aria-label="${esc(d.language)}">${LANGS.map(([k,n])=>`<button data-a="lang" data-l="${k}" class="${cfg.lang===k?'on':''}" aria-pressed="${cfg.lang===k}">${n}</button>`).join('')}</div></header>
+ <section class="box multi"><h2>${esc(d.multiH)}</h2><p class="sub">${esc(d.multiSub)}</p>
+  ${inFrame?`<p class="sub">${esc(d.multiFrame)} <a class="glink" href="${GAME_URL}" target="_blank" rel="noopener">${GAME_URL.replace('https://','')}</a></p>`:`<div class="row2" style="margin-top:8px"><button class="btn" data-a="mhost">${esc(d.openTable)}</button><button class="btn ghost" data-a="mjoin">${esc(d.joinTable)}</button></div>`}</section>
  <section class="box"><h2>${esc(d.design)}</h2><div class="themes">${['bauhaus','jung'].map(k=>{const old=cfg.theme;cfg.theme=k;const f=[{c:'r',v:'7'},{c:'w',v:'d4'},{c:'b',v:'rev'}].map(x=>card(x,'tp')).join('');cfg.theme=old;return `<button data-a="theme" data-t="${k}" class="${(cfg.theme||'bauhaus')===k?'on':''}" aria-pressed="${(cfg.theme||'bauhaus')===k}"><span class="tf">${f}</span><b>${esc(d.themes[k])}</b></button>`}).join('')}</div>${tgRow('cvd',d.cvd)}</section>
  <section class="box"><h2>${esc(d.who)}</h2><p class="sub">${esc(d.whoSub)}</p>
   <div class="step"><button data-a="dec" aria-label="−">−</button><b>${cfg.n}</b><button data-a="inc" aria-label="+">+</button><span style="color:var(--mut)">${esc(d.players)}</span></div>
@@ -783,6 +883,58 @@ function rSetup(){const d=D();
  <footer class="lic"><p><b>OHNO!</b> © 2026 tunfox · <a href="https://creativecommons.org/licenses/by/4.0/deed.${cfg.lang}" rel="license">CC BY 4.0</a></p><p>${esc(d.licSub)}</p></footer>
  </main>`}
 
+function chipsHTML(){const P=S.players;return P.map((q,i)=>`<div class="chip${i===S.cur?' on':''}"><span>${esc(q.n)}${q.bot?'<i class="bg">Bot</i>':''}</span>${q.out?`<span class="cnt pl1">${(S.place||[]).indexOf(i)+1}.</span>`:`<span class="cnt${q.h.length<=1?' low':''}">${q.h.length}</span>`}</div>`).join('')}
+const colLabel=()=>`<span>${cfg.cvd?mark(S.color,'var(--cur)','#fff'):'<i class="dot"></i>'}${esc(colName(S.color))}</span>`;
+function rLobby(){const d=D();
+ const devs=NET.devs.map(x=>`<li class="${x.on?'':'off'}"><b>${x.names.map(esc).join(', ')}</b>${x.on?'':`<small>${esc(d.offline)}</small>`}</li>`).join('')||`<li class="empty">${esc(d.noDevices)}</li>`;
+ return `<main class="setup lobby"><h1>OHNO! <span>${esc(d.tableLabel)}</span></h1>
+ <section class="box qrbox"><div class="qr">${NET.qr||`<p>${esc(NET.err||d.connecting)}</p>`}</div><div><p class="sub">${esc(d.joinHint)}</p><p class="bigcode">${esc(NET.code||'·····')}</p><p class="glink small">${NET.code?esc(joinUrl().replace('https://','')):''}</p></div></section>
+ <section class="box"><h2>${esc(d.devices)} · ${seatCount()}/8 ${esc(d.players)}</h2><ul class="devs">${devs}</ul>
+  <div class="step" style="margin-top:12px"><button data-a="bdec" aria-label="−">−</button><b>${NET.bots}</b><button data-a="binc" aria-label="+">+</button><span style="color:var(--mut)">Bots</span></div></section>
+ <p class="sub" style="margin:14px 4px">${esc(d.needNet)}</p>
+ <button class="btn go" data-a="mstart"${seatCount()<2?' disabled':''}>${esc(d.startGame)}</button>
+ <button class="btn ghost go" style="margin-top:10px" data-a="mleave">${esc(d.leave)}</button></main>`}
+function rJoin(){const d=D();
+ return `<main class="setup"><header class="hero"><h1>OHNO!</h1><p>${esc(d.joinTable)}</p></header>
+ <section class="box"><label class="fld">${esc(d.code)}<input type="text" id="jc" value="${esc(NET.code||'')}" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+  <h2 style="margin-top:14px">${esc(d.whoHere)}</h2><div class="names">${NET.myNames.map((n,i)=>`<input type="text" id="jn${i}" value="${esc(n)}" placeholder="${esc(d.player+' '+(i+1))}" maxlength="16" autocomplete="off">`).join('')}</div>
+  ${NET.myNames.length<4?`<button class="btn ghost" style="margin-top:10px" data-a="jadd">${esc(d.addPlayer)}</button>`:''}
+  ${NET.err?`<p class="miss">${esc(NET.err)}</p>`:''}</section>
+ <button class="btn go" data-a="jgo"${NET.status==='connecting'?' disabled':''}>${esc(NET.status==='connecting'?d.connecting:d.join)}</button>
+ <button class="btn ghost go" style="margin-top:10px" data-a="mleave">${esc(d.leave)}</button></main>`}
+function rClientLobby(){const d=D(),l=NET.lobby;
+ return `<main class="setup"><header class="hero"><h1>OHNO!</h1><p>${esc(NET.status==='lost'?d.lost:d.waitStart)}</p></header>
+ <section class="box"><h2>${esc(d.code)} ${esc(NET.code)}</h2><ul class="devs">${l?l.devs.map(x=>`<li><b>${x.names.map(esc).join(', ')}</b></li>`).join('')+(l.bots?`<li>+ ${l.bots} Bots</li>`:''):''}</ul></section>
+ ${NET.status==='lost'?`<button class="btn go" data-a="jgo">${esc(d.reconnect)}</button>`:''}
+ <button class="btn ghost go" style="margin-top:10px" data-a="mleave">${esc(d.leave)}</button></main>`}
+// Tisch-Gerät: Stapel, Spieler mit Kartenzahl, wer dran ist
+function rTable(){const d=D(),P=S.players,p=me();
+ const status=S.phase==='bot'?t('thinking',p.n)+' …':S.modal&&S.modal.t==='color'?t('chooses',p.n):S.modal&&S.modal.t==='swap'?t('choosesSwap',p.n):t('isTurn',p.n);
+ const seats=P.map((q,i)=>{const dev=q.dev&&NET.devs.find(x=>x.id===q.dev);return `<div class="seat${i===S.cur?' on':''}${q.out?' out':''}${dev&&!dev.on?' gone':''}"><b>${esc(q.n)}</b>${q.bot?'<i class="bg">Bot</i>':''}<span class="sc${!q.out&&q.h.length<=1?' low':''}">${q.out?(S.place||[]).indexOf(i)+1+'.':q.h.length}</span></div>`}).join('');
+ return `<div class="tbl" style="--cur:var(--${S.color})">
+ <header class="bar"><span class="dir">${S.dir>0?'→':'←'}</span><span class="tcode">${esc(d.code)} <b>${esc(NET.code)}</b></span><button class="mbtn" data-a="menu">${esc(d.menu)}</button></header>
+ <section class="seats">${seats}</section>
+ <section class="table tcenter"><div class="piles">${back('dp')}<div class="disc">${heap()}${colLabel()}</div></div>
+  <p class="dcount">${esc(t('inPile',S.draw.length))}</p>
+  <h2 class="tturn">${esc(status)}</h2>${S.phase==='handover'&&!S.ready?`<div class="cd sm" id="cd">${S.cd}</div>`:''}
+  ${S.pend?`<div class="pend">${esc(t('pendOpen',S.pend))}</div>`:''}<p class="msg">${esc(S.msg)}</p></section></div>`}
+// Handy: nicht dran oder Ruf-Fenster läuft
+function rWait(){const d=D(),P=S.players,p=me(),mine=mySeats(),myTurn=mine.includes(S.cur);
+ const call=S.chk&&mine.includes(S.chk.p)&&!S.ready&&!S.called;
+ const single=mine.length===1?P[mine[0]]:null;
+ return `<div class="play wait" style="--cur:var(--${S.color})">
+ <header class="bar"><span class="dir">${S.dir>0?'→':'←'}</span><div class="chips">${chipsHTML()}</div><button class="mbtn" data-a="menu">${esc(d.menu)}</button></header>
+ <section class="table"><div class="piles"><div class="disc">${heap()}${colLabel()}</div></div>
+  <h2 class="tturn">${esc(myTurn?t('soon',p.n):t('isTurn',p.n))}</h2>${!S.ready&&S.phase==='handover'?`<div class="cd sm" id="cd">${S.cd}</div>`:''}
+  <p class="msg">${esc(S.msg)}</p>${S.called&&S.chk&&mine.includes(S.chk.p)?`<p class="gotit">${esc(d.called)}</p>`:''}${NET.status==='lost'?`<p class="miss">${esc(d.lost)}</p><button class="btn" data-a="jgo">${esc(d.reconnect)}</button>`:''}</section>
+ ${call?`<div class="zone inl"><p class="zl">${esc(d.zone)} – ${esc(P[S.chk.p].n)}</p><div class="calls"><button class="call" data-a="uno"><b>Oh!</b><span>${esc(d.callSmall)}</span></button></div></div>`:''}
+ ${single&&!call?`<section class="handwrap"><div class="hhead"><span>${esc(t('handHead',single.n,single.h.length,null))}</span></div><div class="hand" id="hand">${single.h.map(c=>card(c)).join('')}</div></section>`:'<div></div>'}
+ </div>`}
+function rLocalHo(){const d=D(),p=me();return `<section class="ho"><p class="ho-k">${esc(d.giveTo)}</p><h1 class="ho-n">${esc(p.n)}</h1><p class="ho-c">${t('inHand',p.h.length)}</p><button class="btn big" data-a="lreveal">${esc(t('reveal',p.n))}</button></section>`}
+function rClient(){if(!S.players)return rClientLobby();if(S.phase==='win')return rWin();
+ const mine=mySeats();if(mine.includes(S.cur)&&S.ready&&S.phase==='play'){if(mine.length>1&&NET.shown!==S.cur)return rLocalHo();return rPlay()}
+ return rWait()}
+
 function rHo(){const p=me();
  let act;
  if(p.bot)act=S.ready?'':`<div class="cd" id="cd">${S.cd}</div><p class="ho-hint">${esc(t('botAuto',p.n))}</p>`;
@@ -794,7 +946,7 @@ function rHo(){const p=me();
  return `<section class="ho" style="--cur:var(--${S.color})"><button class="mbtn hm" data-a="menu">${esc(t('menu'))}</button><p class="ho-msg">${esc(S.msg)}</p><div class="disc">${heap()}<span>${cfg.cvd?mark(S.color,'var(--cur)','#fff'):'<i class="dot"></i>'}${esc(colName(S.color))}</span></div><p class="ho-k">${esc(p.bot?t('nextUp'):t('giveTo'))}</p><h1 class="ho-n">${esc(p.n)}</h1><p class="ho-c">${t('inHand',p.h.length)}</p>${act}${st}${calls}</section>`}
 
 function rPlay(){const P=S.players,p=me();
- const chips=P.map((q,i)=>`<div class="chip${i===S.cur?' on':''}"><span>${esc(q.n)}${q.bot?'<i class="bg">Bot</i>':''}</span>${q.out?`<span class="cnt pl1">${(S.place||[]).indexOf(i)+1}.</span>`:`<span class="cnt${q.h.length<=1?' low':''}">${q.h.length}</span>`}</div>`).join('');
+ const chips=chipsHTML();
  const fits=p.h.filter(canPlay).length;
  const botv=S.phase==='bot';const choosing=!botv&&S.modal&&S.modal.t==='color';
  let info=choosing?esc(t('chooseColor')):esc(S.msg);
@@ -830,10 +982,11 @@ function rWin(){const P=S.players,w=P[S.winner],pls=S.place||[],k=pls.indexOf(S.
  const more=!S.over&&active().length>=2;
  return `<section class="win"><div class="fan" style="display:flex;align-items:flex-end;height:120px">${[{c:'y',v:'9'},{c:'w',v:'wild'},{c:'g',v:'rev'}].map(c=>card(c)).join('')}</div>
  <p class="pl-k">${esc(t('place',k))}</p><h1>${esc(k===1?t('won',w.n):t('done',w.n))}</h1><p style="margin:0;color:var(--mut)">${esc(S.msg)}</p><ol class="rank">${rows}</ol>
- <div class="btns">${more?`<button class="btn big" data-a="cont">${esc(t('contBtn',pls.length+1))}</button><button class="btn big ghost" data-a="again">${esc(t('newRound'))}</button>`:`<button class="btn big" data-a="again">${esc(t('newRound'))}</button><button class="btn big ghost" data-a="quit">${esc(t('settings'))}</button>`}</div></section>`}
+ <div class="btns">${NET.role==='client'?`<p class="sub">${esc(t('waitTable'))}</p>`:more?`<button class="btn big" data-a="cont">${esc(t('contBtn',pls.length+1))}</button><button class="btn big ghost" data-a="again">${esc(t('newRound'))}</button>`:`<button class="btn big" data-a="again">${esc(t('newRound'))}</button><button class="btn big ghost" data-a="quit">${esc(t('settings'))}</button>`}</div></section>`}
 
 function rModal(){const m=S.modal,d=D();
  if(m.t==='color')return '';
+ if(S.multi&&NET.role==='host'&&(m.t==='color'||m.t==='swap'))return '';
  if(m.t==='inst'){const st=(d.instIOS||[]).map(x=>`<li>${esc(x)}</li>`).join('');
   return `<div class="ov"><div class="dlg"><h2>${esc(d.instTitle)}</h2>${inFrame?`<p>${esc(d.instFrame)}</p><p><a class="glink" href="${GAME_URL}" target="_blank" rel="noopener">${GAME_URL.replace('https://','')}</a></p>`:''}${isIOS||inFrame?`<ol class="steps">${st}</ol>`:`<p>${esc(d.instOther)}</p>`}<p class="sub" style="margin:10px 0 14px">${esc(d.instOffline)}</p><div class="btns"><button class="btn" data-a="close">OK</button></div></div></div>`}
  if(m.t==='swap')return `<div class="ov"><div class="dlg"><h2>${esc(d.swapQ)}</h2><div class="tgts">${S.players.map((q,i)=>i===S.cur||q.out?'':`<button data-a="tgt" data-i="${i}"><span>${esc(q.n)}</span><b>${esc(t('cards',q.h.length))}</b></button>`).join('')}</div></div></div>`;
@@ -849,15 +1002,35 @@ function render(){
  const h0=document.getElementById('hand');const sl=h0?h0.scrollLeft:0;
  const dl=document.querySelector('.dlg');const ds=dl?dl.scrollTop:0;
  document.body.className='ph-'+S.phase+' th-'+theme();
- app.innerHTML=S.phase==='setup'?rSetup():S.phase==='handover'?rHo():S.phase==='win'?rWin():rPlay();
+ app.innerHTML=S.phase==='setup'?rSetup():S.phase==='lobby'?rLobby():S.phase==='join'?rJoin():NET.role==='client'?rClient():S.multi&&S.phase!=='win'?rTable():S.phase==='handover'?rHo():S.phase==='win'?rWin():rPlay();
  if(S.modal){const m=rModal();if(m)app.insertAdjacentHTML('beforeend',m)}
  const d2=document.querySelector('.dlg');if(d2&&ds)d2.scrollTop=ds;
  const h=document.getElementById('hand');if(h&&h0)h.scrollLeft=sl;
- const on=document.querySelector('.chip.on');if(on){const cs=on.parentElement;cs.scrollLeft=on.offsetLeft-cs.offsetLeft-(cs.clientWidth-on.offsetWidth)/2}}
+ const on=document.querySelector('.chip.on');if(on){const cs=on.parentElement;cs.scrollLeft=on.offsetLeft-cs.offsetLeft-(cs.clientWidth-on.offsetWidth)/2}
+ broadcast()}
 
 /* ===== Eingaben ===== */
 app.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;initAudio();const a=el.dataset.a;
- if(a==='inc'){cfg.n=Math.min(6,cfg.n+1);save();render()}
+ // Mehrgeräte-Steuerung
+ if(a==='mhost'){hostOpen();return}
+ if(a==='mjoin'){NET.err='';S={phase:'join',cfg};render();return}
+ if(a==='mleave'){netLeave();render();scrollTo(0,0);return}
+ if(a==='binc'){if(seatCount()<8)NET.bots++;render();return}
+ if(a==='bdec'){NET.bots=Math.max(0,NET.bots-1);render();return}
+ if(a==='mstart'){hostStart();return}
+ if(a==='jadd'){if(NET.myNames.length<4)NET.myNames.push('');render();return}
+ if(a==='jgo'){clientJoin();return}
+ if(NET.role==='client'){
+  if(a==='lreveal'){NET.shown=S.cur;render();return}
+  if(a==='pick'){if(S.modal)return;const id=+el.dataset.id;const c=me().h.find(x=>x.id===id);if(!c||!canPlay(c))return;if(S.sel===id){sendAct({a:'play',id})}else{S.sel=id;NET.sel=id;render()}return}
+  if(a==='lay'){if(S.sel)sendAct({a:'play',id:S.sel});return}
+  if(['draw','pass','take','pen','uno'].includes(a)){sendAct({a});return}
+  if(a==='col'){sendAct({a:'col',c:el.dataset.c});return}
+  if(a==='tgt'){sendAct({a:'tgt',i:+el.dataset.i});return}
+  if(a==='quit'){netLeave();render();return}}
+ if(NET.role==='host'&&S.multi&&a==='again'){newGame(NET.seats);return}
+ if(NET.role==='host'&&a==='quit'){clearInterval(T);clearTimeout(BT);netLeave();render();return}
+ if(a==='inc'){cfg.n=Math.min(8,cfg.n+1);save();render()}
  else if(a==='dec'){cfg.n=Math.max(2,cfg.n-1);save();render()}
  else if(a==='lang'){cfg.lang=el.dataset.l;save();render()}
  else if(a==='install'){if(DP&&!inFrame){DP.prompt();(DP.userChoice||Promise.resolve()).finally(()=>{DP=null;render()})}else{S.modal={t:'inst'};render()}}
@@ -882,7 +1055,9 @@ app.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)re
  else if(a==='quit'){clearInterval(T);clearTimeout(BT);S={phase:'setup',cfg};render();scrollTo(0,0)}
  else if(a==='prev'||a==='next'){const h=document.getElementById('hand');if(h)h.scrollBy({left:(a==='next'?1:-1)*h.clientWidth*.8,behavior:'smooth'})}
 });
-app.addEventListener('input',e=>{const x=e.target;if(x.id&&x.id.startsWith('nm')){cfg.names[+x.id.slice(2)]=x.value;save()}});
+app.addEventListener('input',e=>{const x=e.target;if(!x.id)return;if(x.id.startsWith('nm')){cfg.names[+x.id.slice(2)]=x.value;save()}
+ else if(x.id==='jc'){NET.code=x.value.toUpperCase()}
+ else if(x.id.startsWith('jn')){NET.myNames[+x.id.slice(2)]=x.value}});
 app.addEventListener('change',e=>{const x=e.target;
  if(x.id.startsWith('t-')){cfg[x.id.slice(2)]=x.checked;save();if(x.id==='t-cvd')render()}
  else if(x.id==='st'){cfg.start=+x.value;save()}
@@ -902,6 +1077,7 @@ document.addEventListener('keydown',e=>{
 window.claude?.hot?.snapshot?.(()=>S);
 const start=d=>{
  if(d&&d.phase&&d.phase!=='setup'&&d.players){S=d;cfg=Object.assign(defCfg(),S.cfg||cfg);S.cfg=cfg;S.pen=S.pen||S.players.map(()=>0);uid=Math.max(0,...S.players.flatMap(p=>p.h.map(c=>c.id)));if(S.phase==='handover'){startCD()}if(S.phase==='bot'){scheduleBot()}}
+ const mj=/^#join-([A-Za-z0-9]{4,6})$/.exec(location.hash);if(mj&&S.phase==='setup'){NET.code=mj[1].toUpperCase();S={phase:'join',cfg}}
  render()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
