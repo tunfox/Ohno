@@ -1022,7 +1022,7 @@ function rPlay(){const P=S.players,p=me();
  </section>
  ${botv?`<section class="botv"><p>${esc(t('thinking',p.n))}<span class="dots"><i>.</i><i>.</i><i>.</i></span></p><div class="bhand">${p.h.slice(0,12).map(()=>back()).join('')}</div></section><footer class="acts"></footer>`:`<section class="handwrap">
   <div class="hhead"><span>${esc(t('handHead',p.n,p.h.length,choosing||S.took?null:fits))}</span><span class="nav"><button data-a="prev" aria-label="‹">‹</button><button data-a="next" aria-label="›">›</button></span></div>
-  <div class="hand" id="hand">${p.h.map(c=>card(c,(choosing?'':(canPlay(c)||S.took?'ok':'no')+(S.sel===c.id?' sel':''))+((S.newIds||[]).includes(c.id)?' nw'+(S.anim?' fly f'+Math.min(9,S.newIds.indexOf(c.id)):''):''),'pick')).join('')}</div>
+  <div class="hand" id="hand">${p.h.map(c=>card(c,(choosing?'no':S.took?((S.newIds||[]).includes(c.id)?'ok':'no'):(canPlay(c)?'ok':'no')+(S.sel===c.id?' sel':''))+((S.newIds||[]).includes(c.id)?' nw'+(S.anim?' fly f'+Math.min(9,S.newIds.indexOf(c.id)):''):''),'pick')).join('')}</div>
  </section>
  <footer class="acts">${choosing?colorsBar:acts}</footer>`}
  </div>`}
