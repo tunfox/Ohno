@@ -12,7 +12,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OHNO!</title>
-<meta name="claude:search" content="OHNO! ist ein Ablegespiel für 2 bis 6 Leute an einem einzigen Handy, im Stil von Mau-Mau und Crazy Eights, spielbar auf Deutsch, Englisch, Spanisch und Französisch. Vor dem Start schaltet man Sonderkarten wie Aussetzen, Richtungswechsel, +2, +4, Karten tauschen oder Alle mischen ein und aus. Nach jedem Zug wird der Bildschirm schwarz, ein Countdown läuft und ein Glockenspiel ruft den Nächsten; Ansagen mit witzigen, normalen oder derben Sprüchen begleiten das Spiel, Bots füllen freie Plätze. Zwei Kartendesigns: Bauhaus mit flachen geometrischen Motiven auf Papier und Jung mit kräftigen Farben, dicken Konturen und Stickern.">
+<meta name="claude:search" content="OHNO! ist ein Ablegespiel für 2 bis 8 Leute an einem einzigen Handy, im Stil von Mau-Mau und Crazy Eights, spielbar auf Deutsch, Englisch, Spanisch und Französisch. Vor dem Start schaltet man Sonderkarten wie Aussetzen, Richtungswechsel, +2, +4, Karten tauschen oder Alle mischen ein und aus. Nach jedem Zug wird der Bildschirm schwarz, ein Countdown läuft und ein Glockenspiel ruft den Nächsten; Ansagen mit witzigen, normalen oder derben Sprüchen begleiten das Spiel, Bots füllen freie Plätze. Zwei Kartendesigns: Bauhaus mit flachen geometrischen Motiven auf Papier und Jung mit kräftigen Farben, dicken Konturen und Stickern.">
+<meta name="description" content="Kostenloses Kartenspiel für ein Handy: offline spielbar, für Klein und Groß, 2–8 Spieler. Karte legen, Handy weitergeben, „Oh! Letzte Karte“ rufen – für Warteschlangen und zwischendurch.">
+<link rel="canonical" href="https://tunfox.github.io/Ohno/">
+<!-- Vorschau beim Teilen (WhatsApp, Signal, Facebook, LinkedIn, X …) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OHNO!">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://tunfox.github.io/Ohno/">
+<meta property="og:title" content="OHNO! – Das Kartenspiel für ein Handy">
+<meta property="og:description" content="Kostenlos, offline spielbar, für Klein und Groß: Karte legen, Handy weitergeben, „Oh! Letzte Karte“ rufen. Für Warteschlangen, Bahnfahrten und zwischendurch.">
+<meta property="og:image" content="https://tunfox.github.io/Ohno/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OHNO! – zwei Handys mit dem Kartenspiel; eins zeigt die eigenen Karten, das andere „Gib das Gerät an Opa“.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OHNO! – Das Kartenspiel für ein Handy">
+<meta name="twitter:description" content="Kostenlos, offline spielbar, für Klein und Groß. Für Warteschlangen und zwischendurch.">
+<meta name="twitter:image" content="https://tunfox.github.io/Ohno/og-image.jpg">
+<meta name="twitter:image:alt" content="OHNO! – zwei Handys mit dem Kartenspiel, das Handy wird reihum weitergegeben.">
 <link rel="apple-touch-icon" href="icon/ohno-icon-180.png">
 <link rel="icon" type="image/png" href="icon/ohno-icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -301,7 +320,7 @@ de:{
  speechOff:'Die Sprachausgabe ist ausgeschaltet.',sizeLbl:'Kartengröße für diesen Spieler',sizeNow:z=>`Kartengröße: ${z===1?'normal':z===1.25?'groß':'sehr groß'} – gilt nur für diesen Spieler`,
  swipeHint:'Tipp: Karte nach oben wischen, um sie zu legen.',noFit:'Die Karte passt gerade nicht.',
  design:'Kartendesign',themes:{bauhaus:'Bauhaus',jung:'Jung'},
- tagline:'Das Ablegespiel für ein einziges Handy. Bis zu sechs Leute, ein Gerät, das reihum geht.',
+ tagline:'Das Ablegespiel für ein einziges Handy. Bis zu acht Leute, ein Gerät, das reihum geht.',
  who:'Wer spielt mit?',whoSub:'Tragt eure Namen ein – sie werden angesagt. Tippe auf „Mensch“, um einen Platz mit einem Bot zu besetzen.',
  players:'Spieler',player:'Spieler',human:'Mensch',specials:'Sonderkarten',sound:'Töne und Ansagen',tone:'Sprüche',test:'Ansage testen',voice:'Stimme',tempo:'Tempo',pitch:'Tonhöhe',
  auto:'Automatisch',sys:'Systemstandard des Geräts',rules_h:'Regeln',startCards:'Startkarten',timer:'Sichtschutz-Timer',sec:n=>`${n} Sekunden`,penalty:'Strafe Ruf vergessen',cards:n=>`${n} ${pl(n,'Karte','Karten')}`,start:'Spiel starten',language:'Sprache',
@@ -347,7 +366,7 @@ en:{
  speechOff:'Voice output is switched off.',sizeLbl:'Card size for this player',sizeNow:z=>`Card size: ${z===1?'normal':z===1.25?'large':'extra large'} – only for this player`,
  swipeHint:'Tip: swipe a card up to play it.',noFit:'That card doesn’t fit right now.',
  design:'Card design',themes:{bauhaus:'Bauhaus',jung:'Young'},
- tagline:'The shedding card game for a single phone. Up to six players, one device passed around.',
+ tagline:'The shedding card game for a single phone. Up to eight players, one device passed around.',
  who:`Who's playing?`,whoSub:'Enter your names – they get announced. Tap “Human” to give a seat to a bot.',
  players:'players',player:'Player',human:'Human',specials:'Special cards',sound:'Sounds and announcements',tone:'Banter',test:'Test announcement',voice:'Voice',tempo:'Speed',pitch:'Pitch',
  auto:'Automatic',sys:'Device default',rules_h:'Rules',startCards:'Starting cards',timer:'Privacy timer',sec:n=>`${n} seconds`,penalty:'Penalty for forgetting',cards:n=>`${n} ${pl(n,'card','cards')}`,start:'Start game',language:'Language',
@@ -393,7 +412,7 @@ es:{
  speechOff:'La voz está desactivada.',sizeLbl:'Tamaño de cartas para este jugador',sizeNow:z=>`Tamaño: ${z===1?'normal':z===1.25?'grande':'muy grande'}, solo para este jugador`,
  swipeHint:'Consejo: desliza una carta hacia arriba para jugarla.',noFit:'Esa carta no vale ahora.',
  design:'Diseño de cartas',themes:{bauhaus:'Bauhaus',jung:'Joven'},
- tagline:'El juego de descartar cartas para un solo móvil. Hasta seis personas, un dispositivo que va pasando.',
+ tagline:'El juego de descartar cartas para un solo móvil. Hasta ocho personas, un dispositivo que va pasando.',
  who:'¿Quién juega?',whoSub:'Escribid vuestros nombres: se anuncian. Toca «Humano» para dar el sitio a un bot.',
  players:'jugadores',player:'Jugador',human:'Humano',specials:'Cartas especiales',sound:'Sonidos y anuncios',tone:'Comentarios',test:'Probar anuncio',voice:'Voz',tempo:'Velocidad',pitch:'Tono',
  auto:'Automática',sys:'Predeterminada del sistema',rules_h:'Reglas',startCards:'Cartas iniciales',timer:'Temporizador de privacidad',sec:n=>`${n} segundos`,penalty:'Castigo por olvido',cards:n=>`${n} ${pl(n,'carta','cartas')}`,start:'Empezar',language:'Idioma',
@@ -439,7 +458,7 @@ fr:{
  speechOff:'La voix est désactivée.',sizeLbl:'Taille des cartes pour ce joueur',sizeNow:z=>`Taille : ${z===1?'normale':z===1.25?'grande':'très grande'} – seulement pour ce joueur`,
  swipeHint:'Astuce : glisse une carte vers le haut pour la poser.',noFit:'Cette carte ne passe pas pour l’instant.',
  design:'Design des cartes',themes:{bauhaus:'Bauhaus',jung:'Jeune'},
- tagline:'Le jeu de défausse pour un seul téléphone. Jusqu’à six joueurs, un appareil qui passe de main en main.',
+ tagline:'Le jeu de défausse pour un seul téléphone. Jusqu’à huit joueurs, un appareil qui passe de main en main.',
  who:'Qui joue ?',whoSub:'Entrez vos noms – ils seront annoncés. Touchez « Humain » pour donner la place à un bot.',
  players:'joueurs',player:'Joueur',human:'Humain',specials:'Cartes spéciales',sound:'Sons et annonces',tone:'Commentaires',test:'Tester l’annonce',voice:'Voix',tempo:'Vitesse',pitch:'Hauteur',
  auto:'Automatique',sys:'Par défaut de l’appareil',rules_h:'Règles',startCards:'Cartes de départ',timer:'Minuteur d’écran',sec:n=>`${n} secondes`,penalty:'Pénalité d’oubli',cards:n=>`${n} ${pl(n,'carte','cartes')}`,start:'Commencer',language:'Langue',
@@ -854,7 +873,7 @@ function botTurn(){if(S.phase!=='bot'||S.paused)return;const p=me();
 
 /* ===== Töne, Vibration ===== */
 function initAudio(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
-const APPV='v16';let HXN=0;document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('hx'))HXN++},true);
+const APPV='v17';let HXN=0;document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('hx'))HXN++},true);
 // Diagnosezeile im Fußbereich: Version und Zustand des iPhone-Ticks
 function hxDiag(){return 'Version '+APPV+' · '+(!IOS?'kein iPhone erkannt':!vibOn()?'iPhone-Tick aus (Vibration abgeschaltet)':!cfg.iTick?'iPhone-Tick aus':'iPhone-Tick an · umgelegt: '+HXN)}
 function vibOn(){const c=S.cfg||cfg;return c.vib!==false}
