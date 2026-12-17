@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OHNO! – Haptik-Test</title>
+<style>
+ *{box-sizing:border-box;touch-action:manipulation}
+ body{margin:0;padding:18px;font:16px/1.4 -apple-system,system-ui,sans-serif;background:#1d1d1b;color:#f1e7d3}
+ h1{font-size:22px;margin:0 0 4px}
+ p.s{opacity:.7;margin:0 0 16px;font-size:14px}
+ .t{background:#2a2a27;border-radius:14px;padding:14px;margin:0 0 12px}
+ .t b{display:block;margin-bottom:8px}
+ .t small{display:block;opacity:.65;margin-top:8px;font-size:13px}
+ button{position:relative;font:inherit;font-weight:600;padding:14px 18px;border:0;border-radius:12px;background:#e8b23a;color:#1d1d1b;width:100%}
+ .big{transform:scale(1.6);transform-origin:left center;margin:6px 0}
+ /* Variante C: Label über dem Knopf, Schalter darin unsichtbar (so ist es aktuell im Spiel) */
+ .hx{position:absolute;inset:0;z-index:4;margin:0;opacity:.011;overflow:hidden;border-radius:inherit}
+ .hx input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+ /* Variante D: Schalter selbst über dem Knopf, fast unsichtbar, direkt angetippt */
+ .hy{position:absolute;inset:0;z-index:4;width:100%;height:100%;margin:0;opacity:.011}
+ /* Variante E: wie D, aber Schalter sichtbar transparent statt opacity */
+ .hz{position:absolute;inset:0;z-index:4;width:100%;height:100%;margin:0;appearance:none;-webkit-appearance:none;background:transparent;border:0}
+ #info{font:12px/1.4 ui-monospace,monospace;opacity:.6;word-break:break-all;margin-top:18px}
+ #log{font-size:13px;opacity:.8;margin-top:6px;min-height:1.4em}
+</style></head><body>
+<h1>Haptik-Test</h1>
+<p class="s">Tippe jede Variante ein paar Mal an und notiere, wo du ein Ticken spürst (A–F).</p>
+
+<div class="t"><b>A · Sichtbarer iOS-Schalter</b>
+ <input type="checkbox" switch class="big" onclick="lg('A')">
+ <small>Tickt das nicht, ist am iPhone die System-Haptik aus (Einstellungen → Töne &amp; Haptik).</small></div>
+
+<div class="t"><b>B · Sichtbarer Schalter mit Beschriftung</b>
+ <label style="display:flex;gap:12px;align-items:center;padding:10px;background:#3a3a36;border-radius:10px"><input type="checkbox" switch onclick="lg('B')"> Auf die Schrift tippen</label>
+ <small>Tippe auf den Text, nicht auf den Schalter.</small></div>
+
+<div class="t"><b>C · Unsichtbares Label über Knopf (aktuell im Spiel)</b>
+ <button onclick="lg('C')">Knopf C<label class="hx" aria-hidden="true"><input type="checkbox" switch tabindex="-1"></label></button></div>
+
+<div class="t"><b>D · Unsichtbarer Schalter direkt über Knopf</b>
+ <button onclick="lg('D')">Knopf D<input class="hy" type="checkbox" switch tabindex="-1"></button></div>
+
+<div class="t"><b>E · Durchsichtig gestalteter Schalter über Knopf</b>
+ <button onclick="lg('E')">Knopf E<input class="hz" type="checkbox" switch tabindex="-1"></button></div>
+
+<div class="t"><b>F · Per Skript ausgelöst (alter Trick)</b>
+ <button onclick="lg('F');scriptTick()">Knopf F</button>
+ <small>Bis iOS 26.4 tickt es hier, danach meist nicht mehr.</small></div>
+
+<div id="log"></div>
+<div id="info"></div>
+<script>
+// Kleines Protokoll, damit man sieht, dass der Tipp ankam
+function lg(v){const l=document.getElementById('log');l.textContent='Angetippt: '+v+' ('+new Date().toLocaleTimeString()+')'}
+function scriptTick(){const l=document.createElement('label');l.style.cssText='position:fixed;left:-99px;top:0;width:1px;height:1px;opacity:0;overflow:hidden';
+ l.innerHTML='<input type="checkbox" switch tabindex="-1">';document.body.appendChild(l);l.click();setTimeout(()=>l.remove(),50)}
+// Geräteinfo: iOS-Version aus der Kennung, Schalter-Unterstützung, installierte Spielversion
+(async()=>{const ua=navigator.userAgent;const m=ua.match(/Version\/(\d+(?:\.\d+)*)/);
+ const sw=('switch' in document.createElement('input'))?'ja':'nein';
+ let ver='–';try{const k=await caches.keys();ver=k.filter(x=>x.startsWith('ohno')).join(', ')||'–'}catch(e){}
+ document.getElementById('info').textContent='Safari-Version (≈ iOS): '+(m?m[1]:'?')+' · Schalter-Element: '+sw+' · Spiel-Cache: '+ver+' · '+ua})();
+</script>
+</body></html>
