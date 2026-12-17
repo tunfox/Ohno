@@ -1,6 +1,6 @@
 # OHNO!
 
-Ablegespiel für 2–8 Personen an **einem** Handy (Pass-and-Play), mit Bots, Ansagen und Sprüchen in Deutsch, Englisch, Spanisch und Französisch. Zwei Kartendesigns: **Bauhaus** und **Jung**, Farbsymbole für Menschen mit Rot-Grün-Schwäche.
+Ablegespiel für 1–8 Personen an **einem** Handy (Pass-and-Play) – allein gegen Bots oder reihum, freie Plätze übernehmen Bots; Ansagen und Sprüchen in Deutsch, Englisch, Spanisch und Französisch. Zwei Kartendesigns: **Bauhaus** und **Jung**, Farbsymbole für Menschen mit Rot-Grün-Schwäche.
 
 **Spielen:** https://tunfox.github.io/Ohno/
 
