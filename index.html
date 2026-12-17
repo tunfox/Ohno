@@ -49,7 +49,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 body.th-b{--glow:#37343f;--bg:#1c1b22;--bg2:#2b2a33;--mut:#b9b3a6;--acc:#f0b323;--r:#e2432d;--y:#f2b51c;--g:#17785e;--b:#2148a8}
 body.th-j{--glow:#3d2266;--bg:#1b1030;--bg2:#2c1d4b;--mut:#c2b4dc;--acc:#ffd23f;--r:#ff4d5a;--y:#ffd23f;--g:#25d07d;--b:#3f7bff}
 .k-r{--k:var(--r)}.k-y{--k:var(--y)}.k-g{--k:var(--g)}.k-b{--k:var(--b)}
-.hx{position:absolute;inset:0;z-index:4;width:100%;height:100%;margin:0;padding:0;opacity:.011;border-radius:inherit;-webkit-tap-highlight-color:transparent}
+.hxw{position:absolute;inset:0;z-index:4;overflow:hidden;border-radius:inherit;pointer-events:none}
+.hx{position:absolute;left:0;top:0;width:100%;height:100%;margin:0;padding:0;border:0;-webkit-appearance:none;appearance:none;background:transparent;pointer-events:auto;-webkit-tap-highlight-color:transparent}
 .card{--w:120px;position:relative;flex:none;width:var(--w);aspect-ratio:5/7;font-size:calc(var(--w)*.5);line-height:1;user-select:none;-webkit-user-select:none;overflow:hidden;transition:transform .15s,filter .15s;display:grid;place-items:center}
 .card .art{position:absolute;inset:0;width:100%;height:100%;display:block}
 .card .big,.card .sm,.card .lab,.card .ico,.card .cn,.card .logo{position:absolute}
@@ -285,7 +286,8 @@ de:{
  lab:{skip:'Aussetzen',rev:'Richtungswechsel',d2:'+2',d4:'+4',wild:'Farbwahl',swap:'Tausch',mix:'Alle mischen',rot:'Weitergeben',all:'Farbe abwerfen'},
  spec:{skip:['Aussetzen','Der Nächste wird übersprungen'],rev:['Richtungswechsel','Die Spielrichtung dreht sich um'],d2:['+2','Der Nächste zieht 2 Karten'],wild:['Farbwahl','Joker, du bestimmst die Farbe'],d4:['+4 Farbwahl','Joker, der Nächste zieht 4'],swap:['Karten tauschen','Tausche deine Hand mit einem Mitspieler'],mix:['Alle mischen','Alle Handkarten werden eingesammelt und neu verteilt'],rot:['Hände weitergeben','Jeder reicht seine Hand in Spielrichtung weiter'],all:['Farbe abwerfen','Lege zusätzlich alle Karten dieser Farbe ab']},
  rules:{stack:['+2 und +4 stapeln','Strafkarten kontern und weitergeben statt aufnehmen'],playDrawn:['Nach dem Ziehen legen','Nach dem Ziehen darfst du noch eine passende Karte legen – auch eine andere als die gezogene. Aus: Zug ist nach dem Ziehen vorbei.'],call:['Ruf-Zone','Bei einer Karte „Oh! Letzte Karte“ drücken – sonst Strafkarte']},
- snd:{speech:['Sprachausgabe','Hauptschalter: aus = keine Ansagen und keine Sprüche, egal was unten eingestellt ist'],sBuzz:['Glockenspiel','Heller Dreiklang, wenn der Sichtschutz-Timer abläuft'],vib:['Vibration','Bei Sonderkarten, Strafen, letzter Karte und Sieg (iPhone: kurzer Tick beim Antippen)'],sLaugh:['Lacher','Wenn jemand vergisst zu rufen'],aPlay:['Ansage: gelegte Karten','Wer legt welche Karte, samt Wirkung'],aDraw:['Ansage: Ziehen','Wer zieht wie viele – welche, bleibt geheim'],aCall:['Ansage: Rufe','„Oh! Letzte Karte“, Sieg und „vergessen“'],aTurn:['Ansage: Wer ist dran','Name bei der Übergabe']},
+ iTick:['iPhone-Tick (Test)','Kurzer Tick beim Antippen der Spielknöpfe. Experimentell – bei Problemen ausschalten'],
+ snd:{speech:['Sprachausgabe','Hauptschalter: aus = keine Ansagen und keine Sprüche, egal was unten eingestellt ist'],sBuzz:['Glockenspiel','Heller Dreiklang, wenn der Sichtschutz-Timer abläuft'],vib:['Vibration','Bei Sonderkarten, Strafen, letzter Karte und Sieg (nicht auf dem iPhone)'],sLaugh:['Lacher','Wenn jemand vergisst zu rufen'],aPlay:['Ansage: gelegte Karten','Wer legt welche Karte, samt Wirkung'],aDraw:['Ansage: Ziehen','Wer zieht wie viele – welche, bleibt geheim'],aCall:['Ansage: Rufe','„Oh! Letzte Karte“, Sieg und „vergessen“'],aTurn:['Ansage: Wer ist dran','Name bei der Übergabe']},
  tones:{off:'Keine Sprüche',fun:'Witzig',normal:'Normal',adult:'Erwachsen (mit Flüchen)',mix:'Alles gemischt'},
  face:{rev:'Wende',mix:'Alle mischen',rot:'Weitergeben',all:'Farbe ab',d4:'+4 Farbwahl'},
  cvd:['Farbsymbole','Quadrat = Rot, Dreieck = Gelb, Kreis = Blau, Raute = Grün – hilft bei Rot-Grün-Schwäche'],
@@ -330,7 +332,8 @@ en:{
  lab:{skip:'Skip',rev:'Reverse',d2:'+2',d4:'Wild +4',wild:'Wild',swap:'Swap',mix:'Shuffle all',rot:'Pass hands',all:'Colour dump'},
  spec:{skip:['Skip','The next player is skipped'],rev:['Reverse','Play direction flips'],d2:['+2','Next player draws 2'],wild:['Wild','Joker – you pick the colour'],d4:['Wild +4','Joker – next player draws 4'],swap:['Swap hands','Swap your hand with another player'],mix:['Shuffle all','All hands are collected and dealt again'],rot:['Pass hands','Everyone passes their hand on'],all:['Colour dump','Also discard all your cards of that colour']},
  rules:{stack:['Stack +2 and +4','Counter penalty cards instead of taking them'],playDrawn:['Play after drawing','After drawing you may still play a fitting card – not only the one you drew. Off: drawing ends your turn.'],call:['Call zone','With one card left, press “Oh! Last card” – or take a penalty']},
- snd:{speech:['Voice output','Master switch: off = no announcements and no banter, whatever is set below'],sBuzz:['Chime','Bright chime when the privacy timer ends'],vib:['Vibration','On special cards, penalties, last card and wins (iPhone: short tick on tap)'],sLaugh:['Laugh','When someone forgets to call'],aPlay:['Announce: cards played','Who plays what, including effects'],aDraw:['Announce: drawing','Who draws how many – never which'],aCall:['Announce: calls','“Oh! Last card”, wins and “forgot”'],aTurn:[`Announce: whose turn`,'Name at hand-over']},
+ iTick:['iPhone tap tick (beta)','Short tick when tapping game buttons. Experimental – switch off if anything misbehaves'],
+ snd:{speech:['Voice output','Master switch: off = no announcements and no banter, whatever is set below'],sBuzz:['Chime','Bright chime when the privacy timer ends'],vib:['Vibration','On special cards, penalties, last card and wins (not on iPhone)'],sLaugh:['Laugh','When someone forgets to call'],aPlay:['Announce: cards played','Who plays what, including effects'],aDraw:['Announce: drawing','Who draws how many – never which'],aCall:['Announce: calls','“Oh! Last card”, wins and “forgot”'],aTurn:[`Announce: whose turn`,'Name at hand-over']},
  tones:{off:'No banter',fun:'Funny',normal:'Normal',adult:'Adult (swearing)',mix:'All mixed'},
  face:{all:'Dump',rot:'Pass on',mix:'Shuffle all'},
  cvd:['Colour symbols','Square = red, triangle = yellow, circle = blue, diamond = green – helps with colour blindness'],
@@ -375,7 +378,8 @@ es:{
  lab:{skip:'Salto',rev:'Cambio de sentido',d2:'+2',d4:'Comodín +4',wild:'Comodín',swap:'Cambio',mix:'Mezclar todo',rot:'Pasar manos',all:'Descarte'},
  spec:{skip:['Salto','El siguiente pierde el turno'],rev:['Cambio de sentido','Se invierte el sentido del juego'],d2:['+2','El siguiente roba 2'],wild:['Comodín','Tú eliges el color'],d4:['Comodín +4','El siguiente roba 4'],swap:['Cambiar mano','Cambia tu mano con otro jugador'],mix:['Mezclar todo','Se recogen todas las manos y se reparten de nuevo'],rot:['Pasar manos','Todos pasan su mano al siguiente'],all:['Descarte de color','Descarta además todas tus cartas de ese color']},
  rules:{stack:['Acumular +2 y +4','Contraataca las cartas de castigo en vez de robarlas'],playDrawn:['Jugar tras robar','Tras robar aún puedes jugar una carta que valga, no solo la robada. Apagado: robar termina el turno.'],call:['Zona de aviso','Con una carta, pulsa «¡Oh! Última carta» o recibes castigo']},
- snd:{speech:['Voz','Interruptor general: apagado = ni anuncios ni comentarios, se ajuste lo que se ajuste abajo'],sBuzz:['Campanilla','Suena cuando termina el temporizador'],vib:['Vibración','Con cartas especiales, castigos, última carta y victoria (iPhone: toque breve al pulsar)'],sLaugh:['Risa','Cuando alguien olvida avisar'],aPlay:['Anunciar: cartas jugadas','Quién juega qué, con su efecto'],aDraw:['Anunciar: robar','Quién roba cuántas, nunca cuáles'],aCall:['Anunciar: avisos','«¡Oh! Última carta», victoria y olvidos'],aTurn:['Anunciar: turno','Nombre al pasar el móvil']},
+ iTick:['Toque iPhone (beta)','Toque breve al pulsar los botones del juego. Experimental: desactívalo si algo falla'],
+ snd:{speech:['Voz','Interruptor general: apagado = ni anuncios ni comentarios, se ajuste lo que se ajuste abajo'],sBuzz:['Campanilla','Suena cuando termina el temporizador'],vib:['Vibración','Con cartas especiales, castigos, última carta y victoria (no en iPhone)'],sLaugh:['Risa','Cuando alguien olvida avisar'],aPlay:['Anunciar: cartas jugadas','Quién juega qué, con su efecto'],aDraw:['Anunciar: robar','Quién roba cuántas, nunca cuáles'],aCall:['Anunciar: avisos','«¡Oh! Última carta», victoria y olvidos'],aTurn:['Anunciar: turno','Nombre al pasar el móvil']},
  tones:{off:'Sin comentarios',fun:'Divertidos',normal:'Normales',adult:'Adultos (con tacos)',mix:'Todo mezclado'},
  face:{rev:'Sentido',mix:'Mezclar',rot:'Pasar',d4:'Comodín +4'},
  cvd:['Símbolos de color','Cuadrado = rojo, triángulo = amarillo, círculo = azul, rombo = verde: ayuda con el daltonismo'],
@@ -420,7 +424,8 @@ fr:{
  lab:{skip:'Passe',rev:'Inversion',d2:'+2',d4:'Joker +4',wild:'Joker',swap:'Échange',mix:'Tout mélanger',rot:'Passer les mains',all:'Défausse'},
  spec:{skip:['Passe','Le joueur suivant passe son tour'],rev:['Inversion','Le sens du jeu s’inverse'],d2:['+2','Le suivant pioche 2'],wild:['Joker','Tu choisis la couleur'],d4:['Joker +4','Le suivant pioche 4'],swap:['Échange','Échange ta main avec un autre joueur'],mix:['Tout mélanger','Toutes les mains sont ramassées et redistribuées'],rot:['Passer les mains','Chacun passe sa main au suivant'],all:['Défausse couleur','Défausse aussi toutes tes cartes de cette couleur']},
  rules:{stack:['Cumuler +2 et +4','Contre les cartes de pénalité au lieu de les ramasser'],playDrawn:['Poser après la pioche','Après la pioche, tu peux encore poser une carte qui passe – pas seulement celle piochée. Désactivé : piocher termine le tour.'],call:['Zone d’annonce','Avec une carte, appuie sur « Oh ! Dernière carte » – sinon pénalité']},
- snd:{speech:['Voix','Interrupteur général : désactivé = ni annonces ni commentaires, quels que soient les réglages ci-dessous'],sBuzz:['Carillon','Sonne à la fin du minuteur'],vib:['Vibration','Cartes spéciales, pénalités, dernière carte et victoire (iPhone : petit retour au toucher)'],sLaugh:['Rire','Quand quelqu’un oublie d’annoncer'],aPlay:['Annonce : cartes posées','Qui pose quoi, avec l’effet'],aDraw:['Annonce : pioche','Qui pioche combien – jamais lesquelles'],aCall:['Annonce : appels','« Oh ! Dernière carte », victoire et oublis'],aTurn:['Annonce : à qui le tour','Nom lors du passage']},
+ iTick:['Retour iPhone (bêta)','Petit retour en touchant les boutons du jeu. Expérimental – à désactiver en cas de souci'],
+ snd:{speech:['Voix','Interrupteur général : désactivé = ni annonces ni commentaires, quels que soient les réglages ci-dessous'],sBuzz:['Carillon','Sonne à la fin du minuteur'],vib:['Vibration','Cartes spéciales, pénalités, dernière carte et victoire (pas sur iPhone)'],sLaugh:['Rire','Quand quelqu’un oublie d’annoncer'],aPlay:['Annonce : cartes posées','Qui pose quoi, avec l’effet'],aDraw:['Annonce : pioche','Qui pioche combien – jamais lesquelles'],aCall:['Annonce : appels','« Oh ! Dernière carte », victoire et oublis'],aTurn:['Annonce : à qui le tour','Nom lors du passage']},
  tones:{off:'Sans commentaires',fun:'Drôles',normal:'Normaux',adult:'Adultes (avec jurons)',mix:'Tout mélangé'},
  face:{rot:'Passer',mix:'Mélanger',d4:'Joker +4'},
  cvd:['Symboles de couleur','Carré = rouge, triangle = jaune, rond = bleu, losange = vert – aide pour le daltonisme'],
@@ -849,9 +854,9 @@ function botTurn(){if(S.phase!=='bot'||S.paused)return;const p=me();
 
 /* ===== Töne, Vibration ===== */
 function initAudio(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
-const APPV='v15';let HXN=0;document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('hx'))HXN++},true);
+const APPV='v16';let HXN=0;document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('hx'))HXN++},true);
 // Diagnosezeile im Fußbereich: Version und Zustand des iPhone-Ticks
-function hxDiag(){return 'Version '+APPV+' · '+(!IOS?'kein iPhone erkannt':!vibOn()?'iPhone-Tick aus (Vibration abgeschaltet)':'iPhone-Tick an · umgelegt: '+HXN)}
+function hxDiag(){return 'Version '+APPV+' · '+(!IOS?'kein iPhone erkannt':!vibOn()?'iPhone-Tick aus (Vibration abgeschaltet)':!cfg.iTick?'iPhone-Tick aus':'iPhone-Tick an · umgelegt: '+HXN)}
 function vibOn(){const c=S.cfg||cfg;return c.vib!==false}
 // iOS hat kein navigator.vibrate. Trick: ein Schalter <input type=checkbox switch> tickt beim Umschalten.
 // Per Skript ausgelöst wirkt das nur bis iOS 26.4 (danach stumm, schadet aber nicht).
@@ -862,12 +867,13 @@ function iosTick(n){for(let i=0;i<n;i++)setTimeout(()=>{try{const l=document.cre
 function vib(p){if(!vibOn())return;try{if(navigator.vibrate)navigator.vibrate(p);else if(IOS)iosTick(Math.min(3,Math.ceil(p.length/2)))}catch(e){}}
 // Ab iOS 26.5 tickt nur noch ein echter Fingertipp auf einen Schalter: deshalb liegt über Knöpfen
 // und Handkarten ein unsichtbarer Schalter. Der Tipp trifft ihn, iOS tickt, der Klick wandert normal zum Knopf.
-function hapticSkins(){if(!IOS||!vibOn())return;
+function hapticSkins(){if(!IOS||!vibOn()||!cfg.iTick)return;
  // Nur Knöpfe der Spielfläche: Auf Handkarten blockiert der Schalter auf dem iPhone das Blättern,
  // in Dialogen (Menü, Farbwahl …) schluckt er Tipps. Dort deshalb kein Tick.
- document.querySelectorAll('#app button:not([disabled])').forEach(b=>{if(b.closest('.ov,.dlg,.hand,#hand,.card')||b.querySelector(':scope>.hx'))return;
+ document.querySelectorAll('#app button:not([disabled])').forEach(b=>{if(b.closest('.ov,.dlg,.hand,#hand,.card')||b.querySelector(':scope>.hxw'))return;
   if(getComputedStyle(b).position==='static')b.style.position='relative';
-  b.insertAdjacentHTML('beforeend','<input class="hx" type="checkbox" switch tabindex="-1" aria-hidden="true">')})}
+  // Hülle schneidet ab: Der Schalter kann nie über den Knopf hinausragen und fremde Tipps abfangen
+  b.insertAdjacentHTML('beforeend','<span class="hxw" aria-hidden="true"><input class="hx" type="checkbox" switch tabindex="-1"></span>')})}
 function buzz(){
  try{if(AC){const t0=AC.currentTime;[[659,0],[880,.11],[1319,.22]].forEach(([f,d])=>{[[1,.18],[2.01,.05],[3.02,.02]].forEach(([m,a])=>{
   const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f*m;
@@ -957,7 +963,7 @@ function rSetup(){const d=D();
  const designBox=` <section class="box"><h2>${esc(d.design)}</h2><div class="themes">${['bauhaus','jung'].map(k=>{const old=cfg.theme;cfg.theme=k;const f=[{c:'r',v:'7'},{c:'w',v:'d4'},{c:'b',v:'rev'}].map(x=>card(x,'tp')).join('');cfg.theme=old;return `<button data-a="theme" data-t="${k}" class="${(cfg.theme||'bauhaus')===k?'on':''}" aria-pressed="${(cfg.theme||'bauhaus')===k}"><span class="tf">${f}</span><b>${esc(d.themes[k])}</b></button>`}).join('')}</div>${tgRow('cvd',d.cvd)}</section>
 `;
  const settings=` <section class="box"><h2>${esc(d.specials)}</h2>${KSPEC.map(s=>tgRow(s[0],d.spec[s[0]],card({c:s[2],v:s[0]},'mini'))).join('')}</section>
- <section class="box"><h2>${esc(d.sound)}</h2><div class="row2" style="margin-top:0">${toneSel()}</div>${KSND.map(s=>tgRow(s[0],d.snd[s[0]])).join('')}<button class="btn ghost" style="margin-top:10px;width:100%" data-a="test">${esc(d.test)}</button>
+ <section class="box"><h2>${esc(d.sound)}</h2><div class="row2" style="margin-top:0">${toneSel()}</div>${KSND.map(s=>tgRow(s[0],d.snd[s[0]])).join('')}${IOS?tgRow('iTick',d.iTick):''}<button class="btn ghost" style="margin-top:10px;width:100%" data-a="test">${esc(d.test)}</button>
   <div class="row2"><label for="vc">${esc(d.voice)}<select id="vc">${voiceOpts()}</select></label>
   <label for="vr">${esc(d.tempo)}<input type="range" id="vr" min="0.8" max="1.3" step="0.05" value="${cfg.rate}"></label>
   <label for="vp">${esc(d.pitch)}<input type="range" id="vp" min="0.8" max="1.2" step="0.05" value="${cfg.pitch}"></label></div>
@@ -1086,7 +1092,7 @@ function rModal(){const m=S.modal,d=D();
  if(m.q)return `<div class="ov"><div class="dlg"><h2>${esc(d.quitQ)}</h2><p style="color:var(--mut);margin-top:0">${esc(d.quitSub)}</p><div class="btns"><button class="btn ghost" data-a="menu">${esc(d.no)}</button><button class="btn warn" data-a="quit">${esc(d.yesQuit)}</button></div></div></div>`;
  return `<div class="ov"><div class="dlg"><h2>${esc(d.menu)}</h2>${S.paused?`<p class="pz">${esc(d.paused)}</p>`:''}
   <div class="row2" style="margin-top:0">${langSel()}${themeSel()}${toneSel()}${timerSel()}<label for="vc">${esc(d.voice)}<select id="vc">${voiceOpts()}</select></label></div>
-  <h3>${esc(d.sound)}</h3>${KSND.map(s=>tgRow(s[0],d.snd[s[0]])).join('')}
+  <h3>${esc(d.sound)}</h3>${KSND.map(s=>tgRow(s[0],d.snd[s[0]])).join('')}${IOS?tgRow('iTick',d.iTick):''}
   <h3>${esc(d.rules_h)}</h3>${tgRow('call',d.rules.call)}${tgRow('cvd',d.cvd)}
   <div class="btns" style="margin-top:14px"><button class="btn" data-a="close">${esc(d.resume)}</button><button class="btn ghost" data-a="qask">${esc(d.endGame)}</button></div><p class="diag" style="text-align:center;font-size:11px;color:var(--mut);margin:12px 0 0">${esc(hxDiag())}</p></div></div>`}
 
@@ -1156,7 +1162,7 @@ app.addEventListener('input',e=>{const x=e.target;if(!x.id)return;if(x.id.starts
  else if(x.id==='jc'){NET.code=x.value.toUpperCase()}
  else if(x.id.startsWith('jn')){NET.myNames[+x.id.slice(2)]=x.value}});
 app.addEventListener('change',e=>{const x=e.target;
- if(x.id.startsWith('t-')){cfg[x.id.slice(2)]=x.checked;save();if(x.id==='t-cvd')render();if(x.id==='t-speech'&&!x.checked){try{speechSynthesis.cancel()}catch(e){}}}
+ if(x.id.startsWith('t-')){cfg[x.id.slice(2)]=x.checked;save();if(x.id==='t-cvd'||x.id==='t-iTick')render();if(x.id==='t-speech'&&!x.checked){try{speechSynthesis.cancel()}catch(e){}}}
  else if(x.id==='st'){cfg.start=+x.value;save()}
  else if(x.id==='tm'){cfg.timer=+x.value;save()}
  else if(x.id==='pn'){cfg.penN=+x.value;save()}
@@ -1189,7 +1195,7 @@ app.addEventListener('pointerup',swEnd);app.addEventListener('pointercancel',e=>
 // Tipp auf den unsichtbaren Schalter: Spielaktion erst im nächsten Takt auslösen. Sonst baut render()
 // die Seite neu, bevor iOS den Schalter umlegt – und der Tick bleibt aus.
 app.addEventListener('click',e=>{if(SWALLOW){e.stopPropagation();e.preventDefault();return}
- if(e.target.classList&&e.target.classList.contains('hx')){e.stopPropagation();const host=e.target.parentElement;setTimeout(()=>{if(host&&host.isConnected)host.click()},0)}},true);
+ if(e.target.classList&&e.target.classList.contains('hx')){e.stopPropagation();const host=e.target.closest('button');setTimeout(()=>{if(host&&host.isConnected)host.click()},0)}},true);
 function swipeTip(){if(cfg.swipeTip)return;cfg.swipeTip=true;save();setTimeout(()=>toast(t('swipeHint')),400)}
 
 document.addEventListener('keydown',e=>{
