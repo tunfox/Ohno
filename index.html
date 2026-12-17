@@ -849,7 +849,7 @@ function botTurn(){if(S.phase!=='bot'||S.paused)return;const p=me();
 
 /* ===== Töne, Vibration ===== */
 function initAudio(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
-const APPV='v13';let HXN=0;document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('hx'))HXN++},true);
+const APPV='v14';let HXN=0;document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('hx'))HXN++},true);
 // Diagnosezeile im Fußbereich: Version und Zustand des iPhone-Ticks
 function hxDiag(){return 'Version '+APPV+' · '+(!IOS?'kein iPhone erkannt':!vibOn()?'iPhone-Tick aus (Vibration abgeschaltet)':'iPhone-Tick an · umgelegt: '+HXN)}
 function vibOn(){const c=S.cfg||cfg;return c.vib!==false}
@@ -1086,7 +1086,7 @@ function rModal(){const m=S.modal,d=D();
   <div class="row2" style="margin-top:0">${langSel()}${themeSel()}${toneSel()}${timerSel()}<label for="vc">${esc(d.voice)}<select id="vc">${voiceOpts()}</select></label></div>
   <h3>${esc(d.sound)}</h3>${KSND.map(s=>tgRow(s[0],d.snd[s[0]])).join('')}
   <h3>${esc(d.rules_h)}</h3>${tgRow('call',d.rules.call)}${tgRow('cvd',d.cvd)}
-  <div class="btns" style="margin-top:14px"><button class="btn" data-a="close">${esc(d.resume)}</button><button class="btn ghost" data-a="qask">${esc(d.endGame)}</button></div></div></div>`}
+  <div class="btns" style="margin-top:14px"><button class="btn" data-a="close">${esc(d.resume)}</button><button class="btn ghost" data-a="qask">${esc(d.endGame)}</button></div><p class="diag" style="text-align:center;font-size:11px;color:var(--mut);margin:12px 0 0">${esc(hxDiag())}</p></div></div>`}
 
 function render(){
  document.documentElement.lang=cfg.lang;
