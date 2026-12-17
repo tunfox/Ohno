@@ -1,7 +1,7 @@
 // OHNO! – Offline-Speicher (© 2026 tunfox, CC BY 4.0)
-// Liefert sofort aus dem Speicher und holt im Hintergrund die neueste Version.
+// Spielseite: online immer frisch. Übrige Dateien: sofort aus dem Speicher, Aktualisierung im Hintergrund.
 // Bei Änderungen an der Spielversion VERSION hochzählen.
-const VERSION = 'ohno-v12';
+const VERSION = 'ohno-v13';
 const CORE = ['./', './index.html', './manifest.webmanifest',
   './icon/ohno-icon-180.png', './icon/ohno-icon-192.png', './icon/ohno-icon-512.png'];
 
@@ -18,6 +18,15 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  // Die Spielseite selbst: online immer frisch vom Server, offline aus dem Speicher.
+  // So kommt eine neue Version beim ersten Öffnen an, nicht erst beim zweiten.
+  if (e.request.mode === 'navigate') {
+    e.respondWith(fetch(e.request).then(res => {
+      if (res && res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put('./index.html', copy)); }
+      return res;
+    }).catch(() => caches.match(e.request).then(r => r || caches.match('./index.html'))));
+    return;
+  }
   e.respondWith(caches.match(e.request).then(cached => {
     const net = fetch(e.request).then(res => {
       // Auch Schriften von Google (opaque) mitspeichern, damit es offline gleich aussieht

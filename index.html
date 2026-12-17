@@ -163,6 +163,7 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--acc)}
 .cd.sm{width:64px;height:64px;font-size:30px;border-width:4px;margin:0}
 .wait .piles .heap{--hw:clamp(70px,20vw,100px)}
 .zone.inl{position:static;margin:0 max(12px,env(safe-area-inset-left)) 8px}
+.lic .diag{font-size:11px;opacity:.6}
 .lic{margin-top:26px;text-align:center;color:var(--mut);font-size:14px}.lic p{margin:4px 0}.lic a{color:var(--acc)}
 .go{width:100%;margin-top:18px;min-height:58px;font-size:20px}
 </style>
@@ -848,6 +849,9 @@ function botTurn(){if(S.phase!=='bot'||S.paused)return;const p=me();
 
 /* ===== Töne, Vibration ===== */
 function initAudio(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
+const APPV='v13';let HXN=0;document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('hx'))HXN++},true);
+// Diagnosezeile im Fußbereich: Version und Zustand des iPhone-Ticks
+function hxDiag(){return 'Version '+APPV+' · '+(!IOS?'kein iPhone erkannt':!vibOn()?'iPhone-Tick aus (Vibration abgeschaltet)':'iPhone-Tick an · umgelegt: '+HXN)}
 function vibOn(){const c=S.cfg||cfg;return c.vib!==false}
 // iOS hat kein navigator.vibrate. Trick: ein Schalter <input type=checkbox switch> tickt beim Umschalten.
 // Per Skript ausgelöst wirkt das nur bis iOS 26.4 (danach stumm, schadet aber nicht).
@@ -963,7 +967,7 @@ function rSetup(){const d=D();
 `;
  const startBtn=` <button class="btn go" data-a="start">${esc(d.start)}</button>
 `;
- const footer=` <footer class="lic"><p><b>OHNO!</b> © 2026 tunfox · <a href="https://creativecommons.org/licenses/by/4.0/deed.${cfg.lang}" rel="license">CC BY 4.0</a></p><p>${esc(d.licSub)}</p></footer>
+ const footer=` <footer class="lic"><p><b>OHNO!</b> © 2026 tunfox · <a href="https://creativecommons.org/licenses/by/4.0/deed.${cfg.lang}" rel="license">CC BY 4.0</a></p><p>${esc(d.licSub)}</p><p class="diag">${esc(hxDiag())}</p></footer>
 `;
  return `<main class="setup">
 ${hero}${tabsBar}${tab==='one'?oneBox:multiBox}${designBox}${settings}${tab==='one'?startBtn:''}${footer} </main>`}
