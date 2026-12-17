@@ -66,16 +66,18 @@ body.th-j{--glow:#3d2266;--bg:#1b1030;--bg2:#2c1d4b;--mut:#c2b4dc;--acc:#ffd23f;
 .tb .ico svg{width:58%;height:auto}.tb .ico b{font-size:.48em}
 .tb.k-w .ico{color:#f1e7d3;background:#1d1d1b;box-shadow:inset 0 0 0 .05em #f1e7d3;width:.7em;height:.7em}
 .tb.k-w .big{color:#f1e7d3}
+.tb .lab.wl{color:#f1e7d3}
 .tb .logo{left:50%;bottom:9%;transform:translateX(-50%);font-weight:800;font-size:.22em;letter-spacing:.04em;color:#1d1d1b}
 
 /* Jung: kräftige Farben, dicke Kontur, harter Versatzschatten, Sticker */
 .tj{border-radius:calc(var(--w)*.13);background:var(--k);border:calc(var(--w)*.035) solid #111;box-shadow:calc(var(--w)*.045) calc(var(--w)*.045) 0 #111;color:#fff;font-family:'Bowlby One','Arial Black',Impact,sans-serif}
-.tj.k-w,.tj.back{--k:#151515}
+.tj.back{--k:#151515}.tj.k-w{--k:#ffffff;color:#111}.tj.k-w .cn{color:#111;-webkit-text-stroke:0}
 .tj .big{left:50%;top:50%;transform:translate(-50%,-50%) rotate(-6deg);font-size:1.05em;color:#fff;-webkit-text-stroke:.05em #111;paint-order:stroke fill;text-shadow:.06em .07em 0 #111}
 .tj.k-w .big{color:#ffd23f}
 .tj .cn{top:5%;left:9%;font-size:.26em;color:#fff;-webkit-text-stroke:.07em #111;paint-order:stroke fill;display:flex}
 .tj .cn.b{top:auto;left:auto;bottom:5%;right:9%;transform:rotate(180deg)}
 .tj .cn svg{width:1.1em;height:1.1em;filter:drop-shadow(0 0 1px #111)}
+.tj.k-w .ico{top:46%}
 .tj .ico{left:50%;top:48%;transform:translate(-50%,-50%) rotate(-6deg);width:.95em;height:.95em;border-radius:50%;background:#fff;border:.06em solid #111;box-shadow:.06em .06em 0 #111;display:grid;place-items:center;color:#111}
 .tj .ico svg{width:60%;height:auto}.tj .ico b{font-size:.46em;font-weight:400}
 .tj .lab{left:50%;bottom:8%;transform:translateX(-50%) rotate(-4deg);background:#111;color:#fff;font:700 .16em/1 Outfit,sans-serif;padding:.4em .7em;border-radius:99em;white-space:nowrap;max-width:88%;overflow:hidden;text-overflow:ellipsis}
@@ -273,10 +275,10 @@ de:{
  col:{r:'Rot',y:'Gelb',g:'Grün',b:'Blau'},
  lab:{skip:'Aussetzen',rev:'Richtungswechsel',d2:'+2',d4:'+4',wild:'Farbwahl',swap:'Tausch',mix:'Alle mischen',rot:'Weitergeben',all:'Farbe abwerfen'},
  spec:{skip:['Aussetzen','Der Nächste wird übersprungen'],rev:['Richtungswechsel','Die Spielrichtung dreht sich um'],d2:['+2','Der Nächste zieht 2 Karten'],wild:['Farbwahl','Joker, du bestimmst die Farbe'],d4:['+4 Farbwahl','Joker, der Nächste zieht 4'],swap:['Karten tauschen','Tausche deine Hand mit einem Mitspieler'],mix:['Alle mischen','Alle Handkarten werden eingesammelt und neu verteilt'],rot:['Hände weitergeben','Jeder reicht seine Hand in Spielrichtung weiter'],all:['Farbe abwerfen','Lege zusätzlich alle Karten dieser Farbe ab']},
- rules:{stack:['+2 und +4 stapeln','Strafkarten kontern und weitergeben statt aufnehmen'],playDrawn:['Gezogene Karte legen','Passt die gezogene Karte, darf sie sofort raus'],call:['Ruf-Zone','Bei einer Karte „Oh! Letzte Karte“ drücken – sonst Strafkarte']},
+ rules:{stack:['+2 und +4 stapeln','Strafkarten kontern und weitergeben statt aufnehmen'],playDrawn:['Nach dem Ziehen legen','Nach dem Ziehen darfst du noch eine passende Karte legen – auch eine andere als die gezogene. Aus: Zug ist nach dem Ziehen vorbei.'],call:['Ruf-Zone','Bei einer Karte „Oh! Letzte Karte“ drücken – sonst Strafkarte']},
  snd:{sBuzz:['Glockenspiel','Heller Dreiklang, wenn der Sichtschutz-Timer abläuft'],vib:['Vibration','Bei Sonderkarten, Strafen, letzter Karte und Sieg (nicht auf dem iPhone)'],sLaugh:['Lacher','Wenn jemand vergisst zu rufen'],aPlay:['Ansage: gelegte Karten','Wer legt welche Karte, samt Wirkung'],aDraw:['Ansage: Ziehen','Wer zieht wie viele – welche, bleibt geheim'],aCall:['Ansage: Rufe','„Oh! Letzte Karte“, Sieg und „vergessen“'],aTurn:['Ansage: Wer ist dran','Name bei der Übergabe']},
  tones:{off:'Keine Sprüche',fun:'Witzig',normal:'Normal',adult:'Erwachsen (mit Flüchen)',mix:'Alles gemischt'},
- face:{rev:'Wende',mix:'Mischen',rot:'Weitergeben',all:'Farbe ab'},
+ face:{rev:'Wende',mix:'Alle mischen',rot:'Weitergeben',all:'Farbe ab',d4:'+4 Farbwahl'},
  cvd:['Farbsymbole','Quadrat = Rot, Dreieck = Gelb, Kreis = Blau, Raute = Grün – hilft bei Rot-Grün-Schwäche'],
  licSub:'Teilen und Verändern erlaubt, auch kommerziell – mit Nennung von „tunfox“ und der Lizenz. Schriften: Jost, Outfit, Bowlby One (SIL Open Font License).',
  install:'Auf den Home-Bildschirm',instTitle:'OHNO! als App speichern',instFrame:'Aus dem Claude-Fenster heraus geht das nicht. Öffne das Spiel direkt im Browser:',instIOS:['In Safari unten auf Teilen tippen (Quadrat mit Pfeil)','„Zum Home-Bildschirm“ wählen','Oben rechts „Hinzufügen“ tippen'],instOther:'Im Browsermenü (⋮) „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.',instOffline:'Danach startet OHNO! wie eine App – auch ohne Internet.',
@@ -284,6 +286,7 @@ de:{
  paused:'Spiel pausiert – Bots warten, bis du weiterspielst.',
  tabOne:'Ein Handy',multiSteps:['Dieses Gerät eröffnet den Tisch – am besten ein iPad. Es zeigt Stapel und Spielstand und spricht die Ansagen.','Alle anderen scannen mit dem Handy den QR-Code oder geben den Raumcode ein und tragen ihre Namen ein.','Am Tisch bei Bedarf Bots dazunehmen und „Spiel starten“ tippen.'],settingsNote:'Design, Töne und Regeln unten gelten für den Tisch – vor dem Eröffnen einstellen.',
  tookNew:k=>`${k} Karten wandern auf deine Hand …`,
+ drewOther:c=>`Gezogen: ${c} – passt nicht, aber du kannst eine andere Karte legen oder behalten.`,
  design:'Kartendesign',themes:{bauhaus:'Bauhaus',jung:'Jung'},
  tagline:'Das Ablegespiel für ein einziges Handy. Bis zu sechs Leute, ein Gerät, das reihum geht.',
  who:'Wer spielt mit?',whoSub:'Tragt eure Namen ein – sie werden angesagt. Tippe auf „Mensch“, um einen Platz mit einem Bot zu besetzen.',
@@ -315,10 +318,10 @@ en:{
  col:{r:'Red',y:'Yellow',g:'Green',b:'Blue'},
  lab:{skip:'Skip',rev:'Reverse',d2:'+2',d4:'Wild +4',wild:'Wild',swap:'Swap',mix:'Shuffle all',rot:'Pass hands',all:'Colour dump'},
  spec:{skip:['Skip','The next player is skipped'],rev:['Reverse','Play direction flips'],d2:['+2','Next player draws 2'],wild:['Wild','Joker – you pick the colour'],d4:['Wild +4','Joker – next player draws 4'],swap:['Swap hands','Swap your hand with another player'],mix:['Shuffle all','All hands are collected and dealt again'],rot:['Pass hands','Everyone passes their hand on'],all:['Colour dump','Also discard all your cards of that colour']},
- rules:{stack:['Stack +2 and +4','Counter penalty cards instead of taking them'],playDrawn:['Play drawn card','If the drawn card fits, you may play it right away'],call:['Call zone','With one card left, press “Oh! Last card” – or take a penalty']},
+ rules:{stack:['Stack +2 and +4','Counter penalty cards instead of taking them'],playDrawn:['Play after drawing','After drawing you may still play a fitting card – not only the one you drew. Off: drawing ends your turn.'],call:['Call zone','With one card left, press “Oh! Last card” – or take a penalty']},
  snd:{sBuzz:['Chime','Bright chime when the privacy timer ends'],vib:['Vibration','On special cards, penalties, last card and wins (not on iPhone)'],sLaugh:['Laugh','When someone forgets to call'],aPlay:['Announce: cards played','Who plays what, including effects'],aDraw:['Announce: drawing','Who draws how many – never which'],aCall:['Announce: calls','“Oh! Last card”, wins and “forgot”'],aTurn:[`Announce: whose turn`,'Name at hand-over']},
  tones:{off:'No banter',fun:'Funny',normal:'Normal',adult:'Adult (swearing)',mix:'All mixed'},
- face:{all:'Dump',rot:'Pass on',mix:'Shuffle'},
+ face:{all:'Dump',rot:'Pass on',mix:'Shuffle all'},
  cvd:['Colour symbols','Square = red, triangle = yellow, circle = blue, diamond = green – helps with colour blindness'],
  licSub:'You may share and adapt it, even commercially – credit “tunfox” and link the licence. Fonts: Jost, Outfit, Bowlby One (SIL Open Font License).',
  install:'Add to Home Screen',instTitle:'Save OHNO! as an app',instFrame:'This doesn’t work inside the Claude window. Open the game directly in your browser:',instIOS:['In Safari, tap Share at the bottom (square with arrow)','Choose “Add to Home Screen”','Tap “Add” in the top right'],instOther:'In the browser menu (⋮) choose “Install app” or “Add to Home screen”.',instOffline:'After that OHNO! starts like an app – even offline.',
@@ -326,6 +329,7 @@ en:{
  paused:'Game paused – bots wait until you resume.',
  tabOne:'One phone',multiSteps:['This device opens the table – ideally an iPad. It shows the piles and the score and speaks the announcements.','Everyone else scans the QR code with their phone or enters the room code and adds their names.','At the table, add bots if you like and tap “Start game”.'],settingsNote:'Design, sounds and rules below apply to the table – set them before opening.',
  tookNew:k=>`${k} cards are coming into your hand …`,
+ drewOther:c=>`Drew ${c} – no match, but you can play another card or keep it.`,
  design:'Card design',themes:{bauhaus:'Bauhaus',jung:'Young'},
  tagline:'The shedding card game for a single phone. Up to six players, one device passed around.',
  who:`Who's playing?`,whoSub:'Enter your names – they get announced. Tap “Human” to give a seat to a bot.',
@@ -357,10 +361,10 @@ es:{
  col:{r:'Rojo',y:'Amarillo',g:'Verde',b:'Azul'},
  lab:{skip:'Salto',rev:'Cambio de sentido',d2:'+2',d4:'Comodín +4',wild:'Comodín',swap:'Cambio',mix:'Mezclar todo',rot:'Pasar manos',all:'Descarte'},
  spec:{skip:['Salto','El siguiente pierde el turno'],rev:['Cambio de sentido','Se invierte el sentido del juego'],d2:['+2','El siguiente roba 2'],wild:['Comodín','Tú eliges el color'],d4:['Comodín +4','El siguiente roba 4'],swap:['Cambiar mano','Cambia tu mano con otro jugador'],mix:['Mezclar todo','Se recogen todas las manos y se reparten de nuevo'],rot:['Pasar manos','Todos pasan su mano al siguiente'],all:['Descarte de color','Descarta además todas tus cartas de ese color']},
- rules:{stack:['Acumular +2 y +4','Contraataca las cartas de castigo en vez de robarlas'],playDrawn:['Jugar carta robada','Si la carta robada vale, puedes jugarla enseguida'],call:['Zona de aviso','Con una carta, pulsa «¡Oh! Última carta» o recibes castigo']},
+ rules:{stack:['Acumular +2 y +4','Contraataca las cartas de castigo en vez de robarlas'],playDrawn:['Jugar tras robar','Tras robar aún puedes jugar una carta que valga, no solo la robada. Apagado: robar termina el turno.'],call:['Zona de aviso','Con una carta, pulsa «¡Oh! Última carta» o recibes castigo']},
  snd:{sBuzz:['Campanilla','Suena cuando termina el temporizador'],vib:['Vibración','Con cartas especiales, castigos, última carta y victoria (no en iPhone)'],sLaugh:['Risa','Cuando alguien olvida avisar'],aPlay:['Anunciar: cartas jugadas','Quién juega qué, con su efecto'],aDraw:['Anunciar: robar','Quién roba cuántas, nunca cuáles'],aCall:['Anunciar: avisos','«¡Oh! Última carta», victoria y olvidos'],aTurn:['Anunciar: turno','Nombre al pasar el móvil']},
  tones:{off:'Sin comentarios',fun:'Divertidos',normal:'Normales',adult:'Adultos (con tacos)',mix:'Todo mezclado'},
- face:{rev:'Sentido',mix:'Mezclar',rot:'Pasar',d4:'+4'},
+ face:{rev:'Sentido',mix:'Mezclar',rot:'Pasar',d4:'Comodín +4'},
  cvd:['Símbolos de color','Cuadrado = rojo, triángulo = amarillo, círculo = azul, rombo = verde: ayuda con el daltonismo'],
  licSub:'Puedes compartirlo y adaptarlo, incluso con fines comerciales, citando a «tunfox» y la licencia. Fuentes: Jost, Outfit, Bowlby One (SIL Open Font License).',
  install:'Añadir a pantalla de inicio',instTitle:'Guardar OHNO! como app',instFrame:'Desde la ventana de Claude no funciona. Abre el juego directamente en el navegador:',instIOS:['En Safari, toca Compartir abajo (cuadrado con flecha)','Elige «Añadir a pantalla de inicio»','Toca «Añadir» arriba a la derecha'],instOther:'En el menú del navegador (⋮) elige «Instalar aplicación» o «Añadir a pantalla de inicio».',instOffline:'Después OHNO! se abre como una app, incluso sin internet.',
@@ -368,6 +372,7 @@ es:{
  paused:'Partida en pausa: los bots esperan a que sigas.',
  tabOne:'Un móvil',multiSteps:['Este dispositivo abre la mesa, mejor un iPad. Muestra los mazos y el marcador y lee los anuncios.','Los demás escanean el código QR con su móvil o escriben el código y añaden sus nombres.','En la mesa, añade bots si quieres y pulsa «Empezar».'],settingsNote:'El diseño, los sonidos y las reglas de abajo valen para la mesa: ajústalos antes de abrirla.',
  tookNew:k=>`${k} cartas llegan a tu mano …`,
+ drewOther:c=>`Has robado ${c}: no vale, pero puedes jugar otra carta o quedártela.`,
  design:'Diseño de cartas',themes:{bauhaus:'Bauhaus',jung:'Joven'},
  tagline:'El juego de descartar cartas para un solo móvil. Hasta seis personas, un dispositivo que va pasando.',
  who:'¿Quién juega?',whoSub:'Escribid vuestros nombres: se anuncian. Toca «Humano» para dar el sitio a un bot.',
@@ -399,10 +404,10 @@ fr:{
  col:{r:'Rouge',y:'Jaune',g:'Vert',b:'Bleu'},
  lab:{skip:'Passe',rev:'Inversion',d2:'+2',d4:'Joker +4',wild:'Joker',swap:'Échange',mix:'Tout mélanger',rot:'Passer les mains',all:'Défausse'},
  spec:{skip:['Passe','Le joueur suivant passe son tour'],rev:['Inversion','Le sens du jeu s’inverse'],d2:['+2','Le suivant pioche 2'],wild:['Joker','Tu choisis la couleur'],d4:['Joker +4','Le suivant pioche 4'],swap:['Échange','Échange ta main avec un autre joueur'],mix:['Tout mélanger','Toutes les mains sont ramassées et redistribuées'],rot:['Passer les mains','Chacun passe sa main au suivant'],all:['Défausse couleur','Défausse aussi toutes tes cartes de cette couleur']},
- rules:{stack:['Cumuler +2 et +4','Contre les cartes de pénalité au lieu de les ramasser'],playDrawn:['Poser la carte piochée','Si elle passe, tu peux la poser tout de suite'],call:['Zone d’annonce','Avec une carte, appuie sur « Oh ! Dernière carte » – sinon pénalité']},
+ rules:{stack:['Cumuler +2 et +4','Contre les cartes de pénalité au lieu de les ramasser'],playDrawn:['Poser après la pioche','Après la pioche, tu peux encore poser une carte qui passe – pas seulement celle piochée. Désactivé : piocher termine le tour.'],call:['Zone d’annonce','Avec une carte, appuie sur « Oh ! Dernière carte » – sinon pénalité']},
  snd:{sBuzz:['Carillon','Sonne à la fin du minuteur'],vib:['Vibration','Cartes spéciales, pénalités, dernière carte et victoire (pas sur iPhone)'],sLaugh:['Rire','Quand quelqu’un oublie d’annoncer'],aPlay:['Annonce : cartes posées','Qui pose quoi, avec l’effet'],aDraw:['Annonce : pioche','Qui pioche combien – jamais lesquelles'],aCall:['Annonce : appels','« Oh ! Dernière carte », victoire et oublis'],aTurn:['Annonce : à qui le tour','Nom lors du passage']},
  tones:{off:'Sans commentaires',fun:'Drôles',normal:'Normaux',adult:'Adultes (avec jurons)',mix:'Tout mélangé'},
- face:{rot:'Passer',mix:'Mélanger'},
+ face:{rot:'Passer',mix:'Mélanger',d4:'Joker +4'},
  cvd:['Symboles de couleur','Carré = rouge, triangle = jaune, rond = bleu, losange = vert – aide pour le daltonisme'],
  licSub:'Partage et adaptation autorisés, même commercialement – en citant « tunfox » et la licence. Polices : Jost, Outfit, Bowlby One (SIL Open Font License).',
  install:'Sur l’écran d’accueil',instTitle:'Enregistrer OHNO! comme app',instFrame:'Impossible depuis la fenêtre Claude. Ouvre le jeu directement dans le navigateur :',instIOS:['Dans Safari, touche Partager en bas (carré avec flèche)','Choisis « Sur l’écran d’accueil »','Touche « Ajouter » en haut à droite'],instOther:'Dans le menu du navigateur (⋮), choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».',instOffline:'Ensuite OHNO! s’ouvre comme une app – même hors ligne.',
@@ -410,6 +415,7 @@ fr:{
  paused:'Partie en pause – les bots attendent que tu reprennes.',
  tabOne:'Un téléphone',multiSteps:['Cet appareil ouvre la table – idéalement un iPad. Il affiche les piles et le score et fait les annonces.','Les autres scannent le QR code avec leur téléphone ou saisissent le code, puis ajoutent leurs noms.','À la table, ajoute des bots si besoin et touche « Commencer ».'],settingsNote:'Le design, les sons et les règles ci-dessous s’appliquent à la table – à régler avant d’ouvrir.',
  tookNew:k=>`${k} cartes arrivent dans ta main …`,
+ drewOther:c=>`Pioché : ${c} – elle ne passe pas, mais tu peux poser une autre carte ou la garder.`,
  design:'Design des cartes',themes:{bauhaus:'Bauhaus',jung:'Jeune'},
  tagline:'Le jeu de défausse pour un seul téléphone. Jusqu’à six joueurs, un appareil qui passe de main en main.',
  who:'Qui joue ?',whoSub:'Entrez vos noms – ils seront annoncés. Touchez « Humain » pour donner la place à un bot.',
@@ -623,8 +629,8 @@ function artBauhaus(c){const R=rng(seedOf(c)),X=c.c,C=BH.C,K=BH.K,oth=COLS.filte
 function artJung(c){const R=rng(seedOf(c)),X=c.c,K=JG.K,W=JG.W,oth=COLS.filter(k=>k!==X);let s='';
  const acc=()=>JG[oth[Math.floor(R()*3)]];
  if(c.back){[['r',-10],['y',22],['g',54],['b',86]].forEach(([k,o])=>{s+=`<path d="M${o} 140L${o+26} 140L${o+70} 0L${o+44} 0Z" fill="${JG[k]}" stroke="${K}" stroke-width="2"/>`});return wrap(s)}
- if(c.c==='w'){const cx=50,cy=70,r=c.v==='mix'?24:30;['r','b','y','g'].forEach((k,q)=>{s+=quad(cx,cy,r,q,JG[k])});s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${K}" stroke-width="4"/>`;
-  s+=star5(18,24,8,JG.y,K)+star5(84,118,7,W,K);return wrap(s)}
+ if(c.c==='w'){const cx=50,cy=64,r=c.v==='mix'?26:32;['r','y','g','b'].forEach((k,i)=>{s+=`<rect x="${i*25}" y="${cy-9}" width="25" height="18" fill="${JG[k]}"/>`});s+=`<rect x="0" y="${cy-9}" width="100" height="18" fill="none" stroke="${K}" stroke-width="2.5"/>`;['r','b','y','g'].forEach((k,q)=>{s+=quad(cx,cy,r,q,JG[k])});s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${K}" stroke-width="4"/>`;
+  s+=star5(14,112,7,JG.y,K)+star5(86,100,6,JG.b,K)+star5(84,20,5,JG.r,K);return wrap(s)}
  const spots=[[16,30],[84,30],[16,112],[84,112],[50,16],[50,124]].sort(()=>R()-.5).slice(0,2+Math.floor(R()*2));
  spots.forEach(([x,y])=>{const k=Math.floor(R()*5),f=R()<.5?W:acc();
   if(k===0)s+=star5(x,y,7+R()*3,f,K);
@@ -648,13 +654,13 @@ function card(c,cls='',act=''){const th=theme(),v=c.v,num=isNum(v),wild=c.c==='w
   const art=artBauhaus(c);
   const cs=cfg.cvd?`<i class="cs">${mark(c.c,'#f1e7d3','#1d1d1b')}</i>`:'';
   if(num)inner=`${art}<b class="big">${v}</b>${cs}<i class="sm">${v}</i>`;
-  else if(wild)inner=`${art}${v==='d4'?'<b class="big">+4</b>':''}${v==='mix'?`<span class="ico">${svg('mix')}</span>`:''}<i class="sm">${v==='d4'?'+4':WH}</i>`;
+  else if(wild)inner=`${art}${v==='d4'?'<b class="big">+4</b>':`<b class="lab wl">${lab}</b>`}${v==='mix'?`<span class="ico">${svg('mix')}</span>`:''}<i class="sm">${v==='d4'?'+4':WH}</i>`;
   else inner=`${art}<b class="lab">${lab}</b><span class="ico${c.c==='y'?' y':''}${v==='d2'?' t2':''}" style="--c:var(--${c.c})">${icon}</span>${cs}<i class="sm">${v==='d2'?'+2':svg(v)}</i>`;
   return `<div class="card tb k-${c.c} ${num?'vn':wild?'vw':'va'} ${cls}"${at} aria-label="${esc(cname(c))}">${inner}</div>`}
  const cs=cfg.cvd&&!wild?`<i class="cs">${mark(c.c,'#fff','#111')}</i>`:'';
  const art=artJung(c),k=v==='d4'?'+4':v==='wild'?'':num||v==='d2'?icon:svg(v);
  if(num)inner=`${art}<i class="cn">${v}</i><b class="big">${v}</b><i class="cn b">${v}</i>${cs}`;
- else if(wild)inner=`${art}<i class="cn">${k}</i>${v==='d4'?'<b class="big">+4</b>':v==='mix'?`<span class="ico">${svg('mix')}</span>`:''}<i class="cn b">${k}</i>`;
+ else if(wild)inner=`${art}<i class="cn">${k}</i>${v==='d4'?'<b class="big">+4</b>':v==='mix'?`<span class="ico">${svg('mix')}</span>`:''}<b class="lab">${lab}</b>`;
  else inner=`${art}<i class="cn">${k}</i><span class="ico${v==='d2'?' t2':''}">${icon}</span><b class="lab">${lab}</b>${cs}`;
  return `<div class="card tj k-${c.c} ${cls}"${at} aria-label="${esc(cname(c))}">${inner}</div>`}
 const hsh=id=>(Math.imul(id,2654435761)>>>0);
@@ -697,7 +703,7 @@ function canPlay(c){const tc=top();
  if(S.took)return false;
  if(S.pen&&S.pen[S.cur]>0)return false;
  if(S.pend>0){if(!S.cfg.stack)return false;return tc.v==='d2'?(c.v==='d2'||c.v==='d4'):c.v==='d4'}
- if(S.drew!=null&&c.id!==S.drew)return false;
+ if(S.drew!=null&&!S.cfg.playDrawn)return false;
  return c.c==='w'||c.c===S.color||c.v===tc.v}
 
 /* ===== Sprüche ===== */
@@ -736,8 +742,8 @@ function resolve(c,arg){const P=S.players,n=active().length;let step=1;const m0=
 
 function doDraw(){if(S.drew!=null||S.pend||S.took)return;const g=drawN(S.cur,1);S.newIds=g.map(c=>c.id);flyIn();
  if(!g.length){S.drew=-1;S.dn='';render();return}
- S.drew=null;const ok=S.cfg.playDrawn&&canPlay(g[0]);
- note('aDraw',t('drawsOne',me().n));S.drew=ok?g[0].id:-1;S.dn=cname(g[0]);S.sel=ok?g[0].id:null;render();
+ S.drew=null;const ok=S.cfg.playDrawn&&canPlay(g[0]);const any=S.cfg.playDrawn&&me().h.some(canPlay);
+ note('aDraw',t('drawsOne',me().n));S.drew=any?g[0].id:-1;S.dfit=ok;S.dn=cname(g[0]);S.sel=ok?g[0].id:null;render();
  const el=document.querySelector(`#hand [data-id="${g[0].id}"]`);if(el)el.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}
 function pass(){S.msg=t('drewMsg',me().n);endTurn(nx(S.cur))}
 function take(){const p=me(),k=S.pend;const g=drawN(S.cur,k);S.pend=0;S.msg=t('takes',p.n,k);note('aDraw',S.msg);vib([70,50,70]);
@@ -820,7 +826,7 @@ function botTurn(){if(S.phase!=='bot'||S.paused)return;const p=me();
  const opts=p.h.filter(canPlay);
  if(opts.length){botPlay(botBest(opts));return}
  const g=drawN(S.cur,1);note('aDraw',t('drawsOne',p.n));
- if(g.length&&S.cfg.playDrawn&&canPlay(g[0])){botPlay(g[0]);return}
+ if(g.length&&S.cfg.playDrawn){const o2=p.h.filter(canPlay);if(o2.length){botPlay(botBest(o2));return}}
  S.msg=t('drawsOne',p.n);endTurn(nx(S.cur))}
 
 /* ===== Töne, Vibration ===== */
@@ -999,7 +1005,7 @@ function rPlay(){const P=S.players,p=me();
  const fits=p.h.filter(canPlay).length;
  const botv=S.phase==='bot';const choosing=!botv&&S.modal&&S.modal.t==='color';
  let info=choosing?esc(t('chooseColor')):esc(S.msg);
- if(S.drew!=null)info=esc(S.dn?(S.drew>0?t('drewFits',S.dn):t('drewNo',S.dn)):t('deckEmpty'));
+ if(S.drew!=null)info=esc(S.dn?(S.dfit?t('drewFits',S.dn):S.drew>0?t('drewOther',S.dn):t('drewNo',S.dn)):t('deckEmpty'));
  if(S.took)info=esc(t('tookNew',(S.newIds||[]).length));
  const owe=(S.pen&&S.pen[S.cur])||0;
  const pend=owe?`<div class="pend">${esc(t('owe',owe))}</div>`:S.pend?`<div class="pend">${esc(t('pendOpen',S.pend))}</div>`:'';
