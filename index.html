@@ -49,8 +49,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 body.th-b{--glow:#37343f;--bg:#1c1b22;--bg2:#2b2a33;--mut:#b9b3a6;--acc:#f0b323;--r:#e2432d;--y:#f2b51c;--g:#17785e;--b:#2148a8}
 body.th-j{--glow:#3d2266;--bg:#1b1030;--bg2:#2c1d4b;--mut:#c2b4dc;--acc:#ffd23f;--r:#ff4d5a;--y:#ffd23f;--g:#25d07d;--b:#3f7bff}
 .k-r{--k:var(--r)}.k-y{--k:var(--y)}.k-g{--k:var(--g)}.k-b{--k:var(--b)}
-.hx{position:absolute;inset:0;z-index:4;margin:0;opacity:.011;overflow:hidden;border-radius:inherit;-webkit-tap-highlight-color:transparent}
-.hx input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.hx{position:absolute;inset:0;z-index:4;width:100%;height:100%;margin:0;padding:0;opacity:.011;border-radius:inherit;-webkit-tap-highlight-color:transparent}
 .card{--w:120px;position:relative;flex:none;width:var(--w);aspect-ratio:5/7;font-size:calc(var(--w)*.5);line-height:1;user-select:none;-webkit-user-select:none;overflow:hidden;transition:transform .15s,filter .15s;display:grid;place-items:center}
 .card .art{position:absolute;inset:0;width:100%;height:100%;display:block}
 .card .big,.card .sm,.card .lab,.card .ico,.card .cn,.card .logo{position:absolute}
@@ -862,7 +861,7 @@ function vib(p){if(!vibOn())return;try{if(navigator.vibrate)navigator.vibrate(p)
 function hapticSkins(){if(!IOS||!vibOn())return;
  document.querySelectorAll('#app button:not([disabled]),#hand .card[data-a]').forEach(b=>{if(b.querySelector(':scope>.hx'))return;
   if(getComputedStyle(b).position==='static')b.style.position='relative';
-  b.insertAdjacentHTML('beforeend','<label class="hx" aria-hidden="true"><input type="checkbox" switch tabindex="-1"></label>')})}
+  b.insertAdjacentHTML('beforeend','<input class="hx" type="checkbox" switch tabindex="-1" aria-hidden="true">')})}
 function buzz(){
  try{if(AC){const t0=AC.currentTime;[[659,0],[880,.11],[1319,.22]].forEach(([f,d])=>{[[1,.18],[2.01,.05],[3.02,.02]].forEach(([m,a])=>{
   const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f*m;
@@ -1181,7 +1180,10 @@ function swEnd(e){if(!SW)return;const s=SW;SW=null;if(!s.on)return;SWALLOW=true;
  s.el.style.opacity='';if(g){g.classList.add('back2');g.style.transform='';setTimeout(()=>g.remove(),260)}}
 app.addEventListener('pointerup',swEnd);app.addEventListener('pointercancel',e=>swEnd(null));
 // Nach einem Wisch keinen zusätzlichen Klick auslösen
-app.addEventListener('click',e=>{if(e.target.matches&&e.target.matches('.hx input')){e.stopPropagation();return}if(SWALLOW){e.stopPropagation();e.preventDefault()}},true);
+// Tipp auf den unsichtbaren Schalter: Spielaktion erst im nächsten Takt auslösen. Sonst baut render()
+// die Seite neu, bevor iOS den Schalter umlegt – und der Tick bleibt aus.
+app.addEventListener('click',e=>{if(SWALLOW){e.stopPropagation();e.preventDefault();return}
+ if(e.target.classList&&e.target.classList.contains('hx')){e.stopPropagation();const host=e.target.parentElement;setTimeout(()=>{if(host&&host.isConnected)host.click()},0)}},true);
 function swipeTip(){if(cfg.swipeTip)return;cfg.swipeTip=true;save();setTimeout(()=>toast(t('swipeHint')),400)}
 
 document.addEventListener('keydown',e=>{
