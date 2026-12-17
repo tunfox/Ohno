@@ -13,24 +13,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OHNO!</title>
 <meta name="claude:search" content="OHNO! ist ein Ablegespiel für 1 bis 8 Leute an einem einzigen Handy (freie Plätze übernehmen Bots), im Stil von Mau-Mau und Crazy Eights, spielbar auf Deutsch, Englisch, Spanisch und Französisch. Vor dem Start schaltet man Sonderkarten wie Aussetzen, Richtungswechsel, +2, +4, Karten tauschen oder Alle mischen ein und aus. Nach jedem Zug wird der Bildschirm schwarz, ein Countdown läuft und ein Glockenspiel ruft den Nächsten; Ansagen mit witzigen, normalen oder derben Sprüchen begleiten das Spiel, Bots füllen freie Plätze. Zwei Kartendesigns: Bauhaus mit flachen geometrischen Motiven auf Papier und Jung mit kräftigen Farben, dicken Konturen und Stickern.">
-<meta name="description" content="Kostenloses Kartenspiel für ein Handy: offline spielbar, für Klein und Groß, 1–8 Spieler – allein gegen Bots oder reihum. Karte legen, Handy weitergeben, „Oh! Letzte Karte“ rufen – für Warteschlangen und zwischendurch.">
+<meta name="description" content="Kostenloses Multiplayer-Kartenspiel für ein Handy: offline spielbar, für Klein und Groß, 1–8 Spieler – allein gegen Bots oder reihum. Karte legen, Handy weitergeben, „Oh! Letzte Karte“ rufen – für Warteschlangen und zwischendurch.">
 <link rel="canonical" href="https://tunfox.github.io/Ohno/">
 <!-- Vorschau beim Teilen (WhatsApp, Signal, Facebook, LinkedIn, X …) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OHNO!">
 <meta property="og:locale" content="de_DE">
 <meta property="og:url" content="https://tunfox.github.io/Ohno/">
-<meta property="og:title" content="OHNO! – Das Kartenspiel für ein Handy">
+<meta property="og:title" content="OHNO! – Ein Multiplayer-Kartenspiel für ein Handy">
 <meta property="og:description" content="Kostenlos, offline spielbar, für Klein und Groß, 1–8 Spieler – allein gegen Bots oder reihum: Karte legen, Handy weitergeben, „Oh! Letzte Karte“ rufen. Für Warteschlangen, Bahnfahrten und zwischendurch.">
-<meta property="og:image" content="https://tunfox.github.io/Ohno/og-image.jpg?v=2">
+<meta property="og:image" content="https://tunfox.github.io/Ohno/og-image.jpg?v=3">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="OHNO! – zwei Handys mit dem Kartenspiel; eins zeigt die eigenen Karten, das andere „Gib das Gerät an Opa“.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="OHNO! – Das Kartenspiel für ein Handy">
+<meta name="twitter:title" content="OHNO! – Ein Multiplayer-Kartenspiel für ein Handy">
 <meta name="twitter:description" content="Kostenlos, offline spielbar, für Klein und Groß. Für Warteschlangen und zwischendurch.">
-<meta name="twitter:image" content="https://tunfox.github.io/Ohno/og-image.jpg?v=2">
+<meta name="twitter:image" content="https://tunfox.github.io/Ohno/og-image.jpg?v=3">
 <meta name="twitter:image:alt" content="OHNO! – zwei Handys mit dem Kartenspiel, das Handy wird reihum weitergegeben.">
 <link rel="apple-touch-icon" href="icon/ohno-icon-180.png">
 <link rel="icon" type="image/png" href="icon/ohno-icon-192.png">
@@ -874,7 +874,7 @@ function botTurn(){if(S.phase!=='bot'||S.paused)return;const p=me();
 
 /* ===== Töne, Vibration ===== */
 function initAudio(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
-const APPV='v19';let HXN=0;document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('hx'))HXN++},true);
+const APPV='v20';let HXN=0;document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('hx'))HXN++},true);
 // Diagnosezeile im Fußbereich: Version und Zustand des iPhone-Ticks
 function hxDiag(){return 'Version '+APPV+' · '+(!IOS?'kein iPhone erkannt':!vibOn()?'iPhone-Tick aus (Vibration abgeschaltet)':!cfg.iTick?'iPhone-Tick aus':'iPhone-Tick an · umgelegt: '+HXN)}
 function vibOn(){const c=S.cfg||cfg;return c.vib!==false}
