@@ -32,6 +32,7 @@
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.45 Outfit,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer}
+*{touch-action:manipulation}
 .btn{min-height:48px;padding:10px 18px;border:0;border-radius:14px;background:var(--acc);color:#1b1022;font-weight:600;font-size:17px}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px #ffffff33}
 .btn.warn{background:var(--r);color:#fff}
@@ -198,11 +199,13 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--acc)}
 .nav button{width:44px;height:40px;border:0;border-radius:10px;background:#ffffff14;font-size:22px;line-height:1}
 .hand{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;padding:22px 16px 12px;scrollbar-width:none}
 .hand::-webkit-scrollbar{display:none}
-.hand .card{--w:clamp(96px,29vw,138px);scroll-snap-align:start;cursor:pointer}
+.hand .card{--w:calc(clamp(96px,29vw,138px)*var(--z,1));scroll-snap-align:start;cursor:pointer}
 .hand .no{filter:saturate(.35) brightness(.6);cursor:default}
 .hand .sel{transform:translateY(-16px);box-shadow:0 0 0 4px var(--acc),0 12px 22px #000a}
 .acts{display:flex;gap:10px;padding:6px max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left))}
-.acts .btn{flex:1}
+.acts .btn{flex:1;font-size:calc(17px*var(--z,1));min-height:calc(48px*var(--z,1))}
+.play .msg,.play .hhead{font-size:calc(15px*var(--z,1))}
+.zb{width:auto!important;min-width:44px;padding:0 10px;font-weight:700;font-size:18px!important}.zb small{font-size:13px;margin-left:1px}
 .botv{display:grid;justify-items:center;gap:10px;padding:10px 16px 6px}
 .botv p{margin:0;font-size:19px;font-weight:600}
 .bhand{display:flex;justify-content:center;padding:4px 30px}
@@ -261,7 +264,7 @@ const COLS=['r','y','g','b'];
 // [Schlüssel, Standard, Beispielfarbe]
 const KSPEC=[['skip',true,'r'],['rev',true,'g'],['d2',true,'b'],['wild',true,'w'],['d4',true,'w'],['swap',true,'y'],['mix',true,'w'],['rot',false,'r'],['all',false,'g']];
 const KRULES=[['stack',true],['playDrawn',true],['call',true]];
-const KSND=[['sBuzz',true],['vib',true],['sLaugh',true],['aPlay',true],['aDraw',true],['aCall',true],['aTurn',true]];
+const KSND=[['speech',true],['sBuzz',true],['vib',true],['sLaugh',true],['aPlay',true],['aDraw',true],['aCall',true],['aTurn',true]];
 const VO=['0','1','2','3','4','5','6','7','8','9','skip','rev','d2','swap','rot','all','wild','mix','d4'];
 const LANGS=[['de','Deutsch'],['en','English'],['es','Español'],['fr','Français']];
 const SPEECH={de:'de-DE',en:'en-US',es:'es-ES',fr:'fr-FR'};
@@ -276,7 +279,7 @@ de:{
  lab:{skip:'Aussetzen',rev:'Richtungswechsel',d2:'+2',d4:'+4',wild:'Farbwahl',swap:'Tausch',mix:'Alle mischen',rot:'Weitergeben',all:'Farbe abwerfen'},
  spec:{skip:['Aussetzen','Der Nächste wird übersprungen'],rev:['Richtungswechsel','Die Spielrichtung dreht sich um'],d2:['+2','Der Nächste zieht 2 Karten'],wild:['Farbwahl','Joker, du bestimmst die Farbe'],d4:['+4 Farbwahl','Joker, der Nächste zieht 4'],swap:['Karten tauschen','Tausche deine Hand mit einem Mitspieler'],mix:['Alle mischen','Alle Handkarten werden eingesammelt und neu verteilt'],rot:['Hände weitergeben','Jeder reicht seine Hand in Spielrichtung weiter'],all:['Farbe abwerfen','Lege zusätzlich alle Karten dieser Farbe ab']},
  rules:{stack:['+2 und +4 stapeln','Strafkarten kontern und weitergeben statt aufnehmen'],playDrawn:['Nach dem Ziehen legen','Nach dem Ziehen darfst du noch eine passende Karte legen – auch eine andere als die gezogene. Aus: Zug ist nach dem Ziehen vorbei.'],call:['Ruf-Zone','Bei einer Karte „Oh! Letzte Karte“ drücken – sonst Strafkarte']},
- snd:{sBuzz:['Glockenspiel','Heller Dreiklang, wenn der Sichtschutz-Timer abläuft'],vib:['Vibration','Bei Sonderkarten, Strafen, letzter Karte und Sieg (nicht auf dem iPhone)'],sLaugh:['Lacher','Wenn jemand vergisst zu rufen'],aPlay:['Ansage: gelegte Karten','Wer legt welche Karte, samt Wirkung'],aDraw:['Ansage: Ziehen','Wer zieht wie viele – welche, bleibt geheim'],aCall:['Ansage: Rufe','„Oh! Letzte Karte“, Sieg und „vergessen“'],aTurn:['Ansage: Wer ist dran','Name bei der Übergabe']},
+ snd:{speech:['Sprachausgabe','Hauptschalter: aus = keine Ansagen und keine Sprüche, egal was unten eingestellt ist'],sBuzz:['Glockenspiel','Heller Dreiklang, wenn der Sichtschutz-Timer abläuft'],vib:['Vibration','Bei Sonderkarten, Strafen, letzter Karte und Sieg (nicht auf dem iPhone)'],sLaugh:['Lacher','Wenn jemand vergisst zu rufen'],aPlay:['Ansage: gelegte Karten','Wer legt welche Karte, samt Wirkung'],aDraw:['Ansage: Ziehen','Wer zieht wie viele – welche, bleibt geheim'],aCall:['Ansage: Rufe','„Oh! Letzte Karte“, Sieg und „vergessen“'],aTurn:['Ansage: Wer ist dran','Name bei der Übergabe']},
  tones:{off:'Keine Sprüche',fun:'Witzig',normal:'Normal',adult:'Erwachsen (mit Flüchen)',mix:'Alles gemischt'},
  face:{rev:'Wende',mix:'Alle mischen',rot:'Weitergeben',all:'Farbe ab',d4:'+4 Farbwahl'},
  cvd:['Farbsymbole','Quadrat = Rot, Dreieck = Gelb, Kreis = Blau, Raute = Grün – hilft bei Rot-Grün-Schwäche'],
@@ -287,6 +290,7 @@ de:{
  tabOne:'Ein Handy',multiSteps:['Dieses Gerät eröffnet den Tisch – am besten ein iPad. Es zeigt Stapel und Spielstand und spricht die Ansagen.','Alle anderen scannen mit dem Handy den QR-Code oder geben den Raumcode ein und tragen ihre Namen ein.','Am Tisch bei Bedarf Bots dazunehmen und „Spiel starten“ tippen.'],settingsNote:'Design, Töne und Regeln unten gelten für den Tisch – vor dem Eröffnen einstellen.',
  tookNew:k=>`${k} Karten wandern auf deine Hand …`,
  drewOther:c=>`Gezogen: ${c} – passt nicht, aber du kannst eine andere Karte legen oder behalten.`,
+ speechOff:'Die Sprachausgabe ist ausgeschaltet.',sizeLbl:'Kartengröße für diesen Spieler',sizeNow:z=>`Kartengröße: ${z===1?'normal':z===1.25?'groß':'sehr groß'} – gilt nur für diesen Spieler`,
  design:'Kartendesign',themes:{bauhaus:'Bauhaus',jung:'Jung'},
  tagline:'Das Ablegespiel für ein einziges Handy. Bis zu sechs Leute, ein Gerät, das reihum geht.',
  who:'Wer spielt mit?',whoSub:'Tragt eure Namen ein – sie werden angesagt. Tippe auf „Mensch“, um einen Platz mit einem Bot zu besetzen.',
@@ -319,7 +323,7 @@ en:{
  lab:{skip:'Skip',rev:'Reverse',d2:'+2',d4:'Wild +4',wild:'Wild',swap:'Swap',mix:'Shuffle all',rot:'Pass hands',all:'Colour dump'},
  spec:{skip:['Skip','The next player is skipped'],rev:['Reverse','Play direction flips'],d2:['+2','Next player draws 2'],wild:['Wild','Joker – you pick the colour'],d4:['Wild +4','Joker – next player draws 4'],swap:['Swap hands','Swap your hand with another player'],mix:['Shuffle all','All hands are collected and dealt again'],rot:['Pass hands','Everyone passes their hand on'],all:['Colour dump','Also discard all your cards of that colour']},
  rules:{stack:['Stack +2 and +4','Counter penalty cards instead of taking them'],playDrawn:['Play after drawing','After drawing you may still play a fitting card – not only the one you drew. Off: drawing ends your turn.'],call:['Call zone','With one card left, press “Oh! Last card” – or take a penalty']},
- snd:{sBuzz:['Chime','Bright chime when the privacy timer ends'],vib:['Vibration','On special cards, penalties, last card and wins (not on iPhone)'],sLaugh:['Laugh','When someone forgets to call'],aPlay:['Announce: cards played','Who plays what, including effects'],aDraw:['Announce: drawing','Who draws how many – never which'],aCall:['Announce: calls','“Oh! Last card”, wins and “forgot”'],aTurn:[`Announce: whose turn`,'Name at hand-over']},
+ snd:{speech:['Voice output','Master switch: off = no announcements and no banter, whatever is set below'],sBuzz:['Chime','Bright chime when the privacy timer ends'],vib:['Vibration','On special cards, penalties, last card and wins (not on iPhone)'],sLaugh:['Laugh','When someone forgets to call'],aPlay:['Announce: cards played','Who plays what, including effects'],aDraw:['Announce: drawing','Who draws how many – never which'],aCall:['Announce: calls','“Oh! Last card”, wins and “forgot”'],aTurn:[`Announce: whose turn`,'Name at hand-over']},
  tones:{off:'No banter',fun:'Funny',normal:'Normal',adult:'Adult (swearing)',mix:'All mixed'},
  face:{all:'Dump',rot:'Pass on',mix:'Shuffle all'},
  cvd:['Colour symbols','Square = red, triangle = yellow, circle = blue, diamond = green – helps with colour blindness'],
@@ -330,6 +334,7 @@ en:{
  tabOne:'One phone',multiSteps:['This device opens the table – ideally an iPad. It shows the piles and the score and speaks the announcements.','Everyone else scans the QR code with their phone or enters the room code and adds their names.','At the table, add bots if you like and tap “Start game”.'],settingsNote:'Design, sounds and rules below apply to the table – set them before opening.',
  tookNew:k=>`${k} cards are coming into your hand …`,
  drewOther:c=>`Drew ${c} – no match, but you can play another card or keep it.`,
+ speechOff:'Voice output is switched off.',sizeLbl:'Card size for this player',sizeNow:z=>`Card size: ${z===1?'normal':z===1.25?'large':'extra large'} – only for this player`,
  design:'Card design',themes:{bauhaus:'Bauhaus',jung:'Young'},
  tagline:'The shedding card game for a single phone. Up to six players, one device passed around.',
  who:`Who's playing?`,whoSub:'Enter your names – they get announced. Tap “Human” to give a seat to a bot.',
@@ -362,7 +367,7 @@ es:{
  lab:{skip:'Salto',rev:'Cambio de sentido',d2:'+2',d4:'Comodín +4',wild:'Comodín',swap:'Cambio',mix:'Mezclar todo',rot:'Pasar manos',all:'Descarte'},
  spec:{skip:['Salto','El siguiente pierde el turno'],rev:['Cambio de sentido','Se invierte el sentido del juego'],d2:['+2','El siguiente roba 2'],wild:['Comodín','Tú eliges el color'],d4:['Comodín +4','El siguiente roba 4'],swap:['Cambiar mano','Cambia tu mano con otro jugador'],mix:['Mezclar todo','Se recogen todas las manos y se reparten de nuevo'],rot:['Pasar manos','Todos pasan su mano al siguiente'],all:['Descarte de color','Descarta además todas tus cartas de ese color']},
  rules:{stack:['Acumular +2 y +4','Contraataca las cartas de castigo en vez de robarlas'],playDrawn:['Jugar tras robar','Tras robar aún puedes jugar una carta que valga, no solo la robada. Apagado: robar termina el turno.'],call:['Zona de aviso','Con una carta, pulsa «¡Oh! Última carta» o recibes castigo']},
- snd:{sBuzz:['Campanilla','Suena cuando termina el temporizador'],vib:['Vibración','Con cartas especiales, castigos, última carta y victoria (no en iPhone)'],sLaugh:['Risa','Cuando alguien olvida avisar'],aPlay:['Anunciar: cartas jugadas','Quién juega qué, con su efecto'],aDraw:['Anunciar: robar','Quién roba cuántas, nunca cuáles'],aCall:['Anunciar: avisos','«¡Oh! Última carta», victoria y olvidos'],aTurn:['Anunciar: turno','Nombre al pasar el móvil']},
+ snd:{speech:['Voz','Interruptor general: apagado = ni anuncios ni comentarios, se ajuste lo que se ajuste abajo'],sBuzz:['Campanilla','Suena cuando termina el temporizador'],vib:['Vibración','Con cartas especiales, castigos, última carta y victoria (no en iPhone)'],sLaugh:['Risa','Cuando alguien olvida avisar'],aPlay:['Anunciar: cartas jugadas','Quién juega qué, con su efecto'],aDraw:['Anunciar: robar','Quién roba cuántas, nunca cuáles'],aCall:['Anunciar: avisos','«¡Oh! Última carta», victoria y olvidos'],aTurn:['Anunciar: turno','Nombre al pasar el móvil']},
  tones:{off:'Sin comentarios',fun:'Divertidos',normal:'Normales',adult:'Adultos (con tacos)',mix:'Todo mezclado'},
  face:{rev:'Sentido',mix:'Mezclar',rot:'Pasar',d4:'Comodín +4'},
  cvd:['Símbolos de color','Cuadrado = rojo, triángulo = amarillo, círculo = azul, rombo = verde: ayuda con el daltonismo'],
@@ -373,6 +378,7 @@ es:{
  tabOne:'Un móvil',multiSteps:['Este dispositivo abre la mesa, mejor un iPad. Muestra los mazos y el marcador y lee los anuncios.','Los demás escanean el código QR con su móvil o escriben el código y añaden sus nombres.','En la mesa, añade bots si quieres y pulsa «Empezar».'],settingsNote:'El diseño, los sonidos y las reglas de abajo valen para la mesa: ajústalos antes de abrirla.',
  tookNew:k=>`${k} cartas llegan a tu mano …`,
  drewOther:c=>`Has robado ${c}: no vale, pero puedes jugar otra carta o quedártela.`,
+ speechOff:'La voz está desactivada.',sizeLbl:'Tamaño de cartas para este jugador',sizeNow:z=>`Tamaño: ${z===1?'normal':z===1.25?'grande':'muy grande'}, solo para este jugador`,
  design:'Diseño de cartas',themes:{bauhaus:'Bauhaus',jung:'Joven'},
  tagline:'El juego de descartar cartas para un solo móvil. Hasta seis personas, un dispositivo que va pasando.',
  who:'¿Quién juega?',whoSub:'Escribid vuestros nombres: se anuncian. Toca «Humano» para dar el sitio a un bot.',
@@ -405,7 +411,7 @@ fr:{
  lab:{skip:'Passe',rev:'Inversion',d2:'+2',d4:'Joker +4',wild:'Joker',swap:'Échange',mix:'Tout mélanger',rot:'Passer les mains',all:'Défausse'},
  spec:{skip:['Passe','Le joueur suivant passe son tour'],rev:['Inversion','Le sens du jeu s’inverse'],d2:['+2','Le suivant pioche 2'],wild:['Joker','Tu choisis la couleur'],d4:['Joker +4','Le suivant pioche 4'],swap:['Échange','Échange ta main avec un autre joueur'],mix:['Tout mélanger','Toutes les mains sont ramassées et redistribuées'],rot:['Passer les mains','Chacun passe sa main au suivant'],all:['Défausse couleur','Défausse aussi toutes tes cartes de cette couleur']},
  rules:{stack:['Cumuler +2 et +4','Contre les cartes de pénalité au lieu de les ramasser'],playDrawn:['Poser après la pioche','Après la pioche, tu peux encore poser une carte qui passe – pas seulement celle piochée. Désactivé : piocher termine le tour.'],call:['Zone d’annonce','Avec une carte, appuie sur « Oh ! Dernière carte » – sinon pénalité']},
- snd:{sBuzz:['Carillon','Sonne à la fin du minuteur'],vib:['Vibration','Cartes spéciales, pénalités, dernière carte et victoire (pas sur iPhone)'],sLaugh:['Rire','Quand quelqu’un oublie d’annoncer'],aPlay:['Annonce : cartes posées','Qui pose quoi, avec l’effet'],aDraw:['Annonce : pioche','Qui pioche combien – jamais lesquelles'],aCall:['Annonce : appels','« Oh ! Dernière carte », victoire et oublis'],aTurn:['Annonce : à qui le tour','Nom lors du passage']},
+ snd:{speech:['Voix','Interrupteur général : désactivé = ni annonces ni commentaires, quels que soient les réglages ci-dessous'],sBuzz:['Carillon','Sonne à la fin du minuteur'],vib:['Vibration','Cartes spéciales, pénalités, dernière carte et victoire (pas sur iPhone)'],sLaugh:['Rire','Quand quelqu’un oublie d’annoncer'],aPlay:['Annonce : cartes posées','Qui pose quoi, avec l’effet'],aDraw:['Annonce : pioche','Qui pioche combien – jamais lesquelles'],aCall:['Annonce : appels','« Oh ! Dernière carte », victoire et oublis'],aTurn:['Annonce : à qui le tour','Nom lors du passage']},
  tones:{off:'Sans commentaires',fun:'Drôles',normal:'Normaux',adult:'Adultes (avec jurons)',mix:'Tout mélangé'},
  face:{rot:'Passer',mix:'Mélanger',d4:'Joker +4'},
  cvd:['Symboles de couleur','Carré = rouge, triangle = jaune, rond = bleu, losange = vert – aide pour le daltonisme'],
@@ -416,6 +422,7 @@ fr:{
  tabOne:'Un téléphone',multiSteps:['Cet appareil ouvre la table – idéalement un iPad. Il affiche les piles et le score et fait les annonces.','Les autres scannent le QR code avec leur téléphone ou saisissent le code, puis ajoutent leurs noms.','À la table, ajoute des bots si besoin et touche « Commencer ».'],settingsNote:'Le design, les sons et les règles ci-dessous s’appliquent à la table – à régler avant d’ouvrir.',
  tookNew:k=>`${k} cartes arrivent dans ta main …`,
  drewOther:c=>`Pioché : ${c} – elle ne passe pas, mais tu peux poser une autre carte ou la garder.`,
+ speechOff:'La voix est désactivée.',sizeLbl:'Taille des cartes pour ce joueur',sizeNow:z=>`Taille : ${z===1?'normale':z===1.25?'grande':'très grande'} – seulement pour ce joueur`,
  design:'Design des cartes',themes:{bauhaus:'Bauhaus',jung:'Jeune'},
  tagline:'Le jeu de défausse pour un seul téléphone. Jusqu’à six joueurs, un appareil qui passe de main en main.',
  who:'Qui joue ?',whoSub:'Entrez vos noms – ils seront annoncés. Touchez « Humain » pour donner la place à un bot.',
@@ -463,7 +470,7 @@ fr:{
  adult:{hit:['Merde ! {n} doit piocher.','Putain, {n} pioche encore !','Bordel, {n} !'],skip:['Merde, {n} est hors jeu.','Fait chier, {n}.'],swap:['C’est quoi ce bordel ? {n} hérite de la merde des autres.','Putain, {n}, tu t’es fait avoir !'],forgot:['Merde, {n} ! Tu dors ?','Putain, {n}, faut annoncer !'],win:['Putain, bien joué {n} !','Bordel, {n} est trop fort !']}}};
 
 /* ===== Einstellungen ===== */
-function defCfg(){const c={cvd:true,theme:'bauhaus',lang:'de',tone:'normal',n:4,names:['','','','','','','',''],start:7,timer:5,penN:1,bots:[false,false,false,false,false,false,false,false],vsel:{},rate:1,pitch:1};
+function defCfg(){const c={zoom:{},cvd:true,theme:'bauhaus',lang:'de',tone:'normal',n:4,names:['','','','','','','',''],start:7,timer:5,penN:1,bots:[false,false,false,false,false,false,false,false],vsel:{},rate:1,pitch:1};
  KSPEC.concat(KRULES,KSND).forEach(s=>c[s[0]]=s[1]);return c}
 let cfg=defCfg();
 try{const s=JSON.parse(localStorage.getItem('gibab-cfg')||'null');if(s){cfg=Object.assign(cfg,s);if(s.voice&&!cfg.vsel.de)cfg.vsel.de=s.voice;if(!L[cfg.lang])cfg.lang='de'}}catch(e){}
@@ -568,6 +575,7 @@ const active=()=>S.players.filter(q=>!q.out);
 function cname(c){const d=D(),v=d.lab[c.v]||c.v;if(c.c==='w')return v;const col=d.col[c.c];return d.post?`${v} ${col.toLowerCase()}`:`${col} ${v}`}
 const colName=c=>D().col[c];
 function sortH(h){h.sort((a,b)=>'rygbw'.indexOf(a.c)-'rygbw'.indexOf(b.c)||VO.indexOf(a.v)-VO.indexOf(b.v))}
+const zoomOf=n=>{const z=(cfg.zoom||{})[n];return z===1.25||z===1.5?z:1};
 const isDefName=s=>!s||/^(Spieler|Player|Jugador|Joueur|Bot) \d$/i.test(String(s).trim());
 
 /* ===== Kartenbild ===== */
@@ -859,7 +867,7 @@ function vScore(v){const n=v.name+' '+v.voiceURI;let s=0;if(/network/i.test(n))s
 function bestVoice(){const sel=(cfg.vsel||{})[cfg.lang]||'';if(sel==='sys')return null;const vs=langVoices();if(!vs.length)return null;
  if(sel){const v=vs.find(x=>x.name+'|'+x.lang===sel);if(v)return v}
  return vs.slice().sort((a,b)=>vScore(b)-vScore(a))[0]}
-function speak(s,mood){if(!s||!String(s).trim()||NET.role==='client')return;
+function speak(s,mood){if(!s||!String(s).trim()||NET.role==='client'||cfg.speech===false)return;
  try{if(!window.speechSynthesis)throw 0;const v=bestVoice();
   // In Sätze zerlegen: natürliche Pausen, minimal andere Betonung
   String(s).split(/(?<=[.!?…])\s+/).filter(x=>x.trim()).forEach((x,k)=>{const u=new SpeechSynthesisUtterance(x);
@@ -1017,7 +1025,7 @@ function rPlay(){const P=S.players,p=me();
  else if(S.drew!=null)acts=S.drew>0?`<button class="btn ghost" data-a="pass">${esc(t('keep'))}</button>${lay}`:`<button class="btn" data-a="pass">${esc(t('endTurn'))}</button>`;
  else acts=`<button class="btn ghost" data-a="draw">${esc(t('draw'))}</button>${lay}`;
  const colorsBar=`<div class="colors">${COLS.map(c=>`<button class="k-${c}" data-a="col" data-c="${c}"><span>${cfg.cvd?mark(c,'#f1e7d3','#1d1d1b'):''}${esc(colName(c))}</span><small>${esc(t('onHand',p.h.filter(x=>x.c===c).length))}</small></button>`).join('')}</div>`;
- return `<div class="play" style="--cur:var(--${S.color})">
+ return `<div class="play" style="--cur:var(--${S.color});--z:${zoomOf(p.n)}">
  <header class="bar"><span class="dir">${S.dir>0?'→':'←'}</span><div class="chips">${chips}</div><button class="mbtn" data-a="menu">${esc(t('menu'))}</button></header>
  <section class="table">
   <div class="piles">
@@ -1027,7 +1035,7 @@ function rPlay(){const P=S.players,p=me();
   ${pend}<p class="msg">${info}</p>
  </section>
  ${botv?`<section class="botv"><p>${esc(t('thinking',p.n))}<span class="dots"><i>.</i><i>.</i><i>.</i></span></p><div class="bhand">${p.h.slice(0,12).map(()=>back()).join('')}</div></section><footer class="acts"></footer>`:`<section class="handwrap">
-  <div class="hhead"><span>${esc(t('handHead',p.n,p.h.length,choosing||S.took?null:fits))}</span><span class="nav"><button data-a="prev" aria-label="‹">‹</button><button data-a="next" aria-label="›">›</button></span></div>
+  <div class="hhead"><span>${esc(t('handHead',p.n,p.h.length,choosing||S.took?null:fits))}</span><span class="nav"><button class="zb" data-a="zoom" aria-label="${esc(t('sizeLbl'))}" title="${esc(t('sizeLbl'))}">A<small>${zoomOf(p.n)===1?'':zoomOf(p.n)===1.25?'+':'++'}</small></button><button data-a="prev" aria-label="‹">‹</button><button data-a="next" aria-label="›">›</button></span></div>
   <div class="hand" id="hand">${p.h.map(c=>card(c,(choosing?'no':S.took?((S.newIds||[]).includes(c.id)?'ok':'no'):(canPlay(c)?'ok':'no')+(S.sel===c.id?' sel':''))+((S.newIds||[]).includes(c.id)?' nw'+(S.anim?' fly f'+Math.min(9,S.newIds.indexOf(c.id)):''):''),'pick')).join('')}</div>
  </section>
  <footer class="acts">${choosing?colorsBar:acts}</footer>`}
@@ -1100,8 +1108,9 @@ app.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)re
  else if(a==='draw'){doDraw()}
  else if(a==='pen'){payPen()}
  else if(a==='endtake'){endTake()}
+ else if(a==='zoom'){const n=me().n,z=zoomOf(n);cfg.zoom=cfg.zoom||{};cfg.zoom[n]=z===1?1.25:z===1.25?1.5:1;save();toast(t('sizeNow',cfg.zoom[n]));render()}
  else if(a==='cont'){cont()}
- else if(a==='test'){try{speechSynthesis.cancel()}catch(e){}const n=i=>isDefName(cfg.names[i])?t('player')+' '+(i+1):cfg.names[i].trim();speak(t('testV',n(0),n(1)))}
+ else if(a==='test'){try{speechSynthesis.cancel()}catch(e){}if(cfg.speech===false){toast(t('speechOff'));return}const n=i=>isDefName(cfg.names[i])?t('player')+' '+(i+1):cfg.names[i].trim();speak(t('testV',n(0),n(1)))}
  else if(a==='uno'){callUno()}
  else if(a==='pass'){pass()}
  else if(a==='pick'){if(S.modal)return;const id=+el.dataset.id;const c=me().h.find(x=>x.id===id);if(!c||!canPlay(c))return;if(S.sel===id)play(id);else{S.sel=id;render()}}
@@ -1118,7 +1127,7 @@ app.addEventListener('input',e=>{const x=e.target;if(!x.id)return;if(x.id.starts
  else if(x.id==='jc'){NET.code=x.value.toUpperCase()}
  else if(x.id.startsWith('jn')){NET.myNames[+x.id.slice(2)]=x.value}});
 app.addEventListener('change',e=>{const x=e.target;
- if(x.id.startsWith('t-')){cfg[x.id.slice(2)]=x.checked;save();if(x.id==='t-cvd')render()}
+ if(x.id.startsWith('t-')){cfg[x.id.slice(2)]=x.checked;save();if(x.id==='t-cvd')render();if(x.id==='t-speech'&&!x.checked){try{speechSynthesis.cancel()}catch(e){}}}
  else if(x.id==='st'){cfg.start=+x.value;save()}
  else if(x.id==='tm'){cfg.timer=+x.value;save()}
  else if(x.id==='pn'){cfg.penN=+x.value;save()}
