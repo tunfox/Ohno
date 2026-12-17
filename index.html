@@ -200,6 +200,10 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--acc)}
 .hand{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;padding:22px 16px 12px;scrollbar-width:none}
 .hand::-webkit-scrollbar{display:none}
 .hand .card{--w:calc(clamp(96px,29vw,138px)*var(--z,1));scroll-snap-align:start;cursor:pointer}
+.hand,.hand .card{touch-action:pan-x pinch-zoom}
+.card.ghost{position:fixed;margin:0;z-index:50;pointer-events:none;box-shadow:0 18px 40px #000c;transition:none}
+.card.ghost.back2{transition:transform .25s ease,opacity .25s ease}
+.card.ghost.gone{transition:transform .28s ease-in,opacity .28s ease-in;opacity:0}
 .hand .no{filter:saturate(.35) brightness(.6);cursor:default}
 .hand .sel{transform:translateY(-16px);box-shadow:0 0 0 4px var(--acc),0 12px 22px #000a}
 .acts{display:flex;gap:10px;padding:6px max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left))}
@@ -291,6 +295,7 @@ de:{
  tookNew:k=>`${k} Karten wandern auf deine Hand …`,
  drewOther:c=>`Gezogen: ${c} – passt nicht, aber du kannst eine andere Karte legen oder behalten.`,
  speechOff:'Die Sprachausgabe ist ausgeschaltet.',sizeLbl:'Kartengröße für diesen Spieler',sizeNow:z=>`Kartengröße: ${z===1?'normal':z===1.25?'groß':'sehr groß'} – gilt nur für diesen Spieler`,
+ swipeHint:'Tipp: Karte nach oben wischen, um sie zu legen.',noFit:'Die Karte passt gerade nicht.',
  design:'Kartendesign',themes:{bauhaus:'Bauhaus',jung:'Jung'},
  tagline:'Das Ablegespiel für ein einziges Handy. Bis zu sechs Leute, ein Gerät, das reihum geht.',
  who:'Wer spielt mit?',whoSub:'Tragt eure Namen ein – sie werden angesagt. Tippe auf „Mensch“, um einen Platz mit einem Bot zu besetzen.',
@@ -335,6 +340,7 @@ en:{
  tookNew:k=>`${k} cards are coming into your hand …`,
  drewOther:c=>`Drew ${c} – no match, but you can play another card or keep it.`,
  speechOff:'Voice output is switched off.',sizeLbl:'Card size for this player',sizeNow:z=>`Card size: ${z===1?'normal':z===1.25?'large':'extra large'} – only for this player`,
+ swipeHint:'Tip: swipe a card up to play it.',noFit:'That card doesn’t fit right now.',
  design:'Card design',themes:{bauhaus:'Bauhaus',jung:'Young'},
  tagline:'The shedding card game for a single phone. Up to six players, one device passed around.',
  who:`Who's playing?`,whoSub:'Enter your names – they get announced. Tap “Human” to give a seat to a bot.',
@@ -379,6 +385,7 @@ es:{
  tookNew:k=>`${k} cartas llegan a tu mano …`,
  drewOther:c=>`Has robado ${c}: no vale, pero puedes jugar otra carta o quedártela.`,
  speechOff:'La voz está desactivada.',sizeLbl:'Tamaño de cartas para este jugador',sizeNow:z=>`Tamaño: ${z===1?'normal':z===1.25?'grande':'muy grande'}, solo para este jugador`,
+ swipeHint:'Consejo: desliza una carta hacia arriba para jugarla.',noFit:'Esa carta no vale ahora.',
  design:'Diseño de cartas',themes:{bauhaus:'Bauhaus',jung:'Joven'},
  tagline:'El juego de descartar cartas para un solo móvil. Hasta seis personas, un dispositivo que va pasando.',
  who:'¿Quién juega?',whoSub:'Escribid vuestros nombres: se anuncian. Toca «Humano» para dar el sitio a un bot.',
@@ -423,6 +430,7 @@ fr:{
  tookNew:k=>`${k} cartes arrivent dans ta main …`,
  drewOther:c=>`Pioché : ${c} – elle ne passe pas, mais tu peux poser une autre carte ou la garder.`,
  speechOff:'La voix est désactivée.',sizeLbl:'Taille des cartes pour ce joueur',sizeNow:z=>`Taille : ${z===1?'normale':z===1.25?'grande':'très grande'} – seulement pour ce joueur`,
+ swipeHint:'Astuce : glisse une carte vers le haut pour la poser.',noFit:'Cette carte ne passe pas pour l’instant.',
  design:'Design des cartes',themes:{bauhaus:'Bauhaus',jung:'Jeune'},
  tagline:'Le jeu de défausse pour un seul téléphone. Jusqu’à six joueurs, un appareil qui passe de main en main.',
  who:'Qui joue ?',whoSub:'Entrez vos noms – ils seront annoncés. Touchez « Humain » pour donner la place à un bot.',
@@ -548,7 +556,7 @@ function onClientMsg(m){if(!m||typeof m!=='object')return;
  if(m.t==='state'&&m.s&&Array.isArray(m.s.players)){const keep=NET.sel;S=m.s;S.draw=new Array(+m.s.draw||0);
   const mine=mySeats(),turn=mine.includes(S.cur)&&S.ready&&S.phase==='play';
   if(keep&&turn&&S.sel==null&&S.players[S.cur].h.some(c=>c.id===keep))S.sel=keep;else if(!turn)NET.sel=null;
-  if(turn&&!NET.wasTurn){vib([60,40,60]);if(cfg.sBuzz)buzz()}NET.wasTurn=turn;
+  if(turn&&!NET.wasTurn){vib([60,40,60]);if(cfg.sBuzz)buzz();swipeTip()}NET.wasTurn=turn;
   render()}}
 function sendAct(m){try{NET.conn&&NET.conn.open&&NET.conn.send(Object.assign({t:'act'},m))}catch(e){}}
 function netLeave(){try{NET.peer&&NET.peer.destroy()}catch(e){}NET.role='local';NET.devs=[];NET.conn=null;NET.status='';S={phase:'setup',cfg}}
@@ -1102,7 +1110,7 @@ app.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)re
  else if(a==='tab'){cfg.tab=el.dataset.v==='multi'?'multi':'one';save();render()}
  else if(a==='theme'){cfg.theme=el.dataset.t;save();render()}
  else if(a==='start'||a==='again'){newGame()}
- else if(a==='reveal'){S.phase='play';S.holder=S.cur;render()}
+ else if(a==='reveal'){S.phase='play';S.holder=S.cur;render();swipeTip()}
  else if(a==='bot'){const i=+el.dataset.i;cfg.bots=cfg.bots||[];cfg.bots[i]=!cfg.bots[i];save();render()}
  else if(a==='take'){take()}
  else if(a==='draw'){doDraw()}
@@ -1137,6 +1145,29 @@ app.addEventListener('change',e=>{const x=e.target;
  else if(x.id==='vc'){cfg.vsel=cfg.vsel||{};cfg.vsel[cfg.lang]=x.value;save();try{speechSynthesis.cancel()}catch(e){}speak(t('sample'))}
  else if(x.id==='vr'){cfg.rate=+x.value;save()}
  else if(x.id==='vp'){cfg.pitch=+x.value;save()}});
+/* Karte nach oben aus der Hand wischen = legen; seitlich wischen blättert weiter */
+let SW=null,SWALLOW=false;
+function tryPlay(id){if(S.modal)return false;const c=me()&&me().h.find(x=>x.id===id);if(!c||!canPlay(c))return false;
+ if(NET.role==='client')sendAct({a:'play',id});else play(id);return true}
+app.addEventListener('pointerdown',e=>{const el=e.target.closest('#hand .card[data-a=pick]');if(!el||(e.pointerType==='mouse'&&e.button!==0))return;
+ SW={el,id:+el.dataset.id,x:e.clientX,y:e.clientY,on:false,pid:e.pointerId}});
+app.addEventListener('pointermove',e=>{if(!SW||e.pointerId!==SW.pid)return;const dx=e.clientX-SW.x,dy=e.clientY-SW.y;
+ if(!SW.on){
+  if(dy<-12&&Math.abs(dy)>Math.abs(dx)*1.2){SW.on=true;try{SW.el.setPointerCapture(e.pointerId)}catch(x){}
+   const r=SW.el.getBoundingClientRect(),g=SW.el.cloneNode(true);g.classList.add('ghost');g.classList.remove('sel');
+   g.style.left=r.left+'px';g.style.top=r.top+'px';g.style.setProperty('--w',r.width+'px');document.body.appendChild(g);SW.g=g;SW.el.style.opacity='.25'}
+  else if(Math.abs(dx)>12){SW=null;return}}
+ if(SW&&SW.on&&SW.g)SW.g.style.transform=`translate(${dx*.35}px,${Math.min(0,dy)}px) rotate(${dx*.04}deg) scale(${1+Math.min(.12,-dy/900)})`});
+function swEnd(e){if(!SW)return;const s=SW;SW=null;if(!s.on)return;SWALLOW=true;setTimeout(()=>SWALLOW=false,400);
+ const dy=e&&e.clientY!=null?e.clientY-s.y:0,g=s.g;
+ if(dy<-70&&tryPlay(s.id)){if(g){g.classList.add('gone');g.style.transform+=' translateY(-120px)';setTimeout(()=>g.remove(),300)}return}
+ if(dy<-70){vib([40,30,40]);toast(t('noFit'))}
+ s.el.style.opacity='';if(g){g.classList.add('back2');g.style.transform='';setTimeout(()=>g.remove(),260)}}
+app.addEventListener('pointerup',swEnd);app.addEventListener('pointercancel',e=>swEnd(null));
+// Nach einem Wisch keinen zusätzlichen Klick auslösen
+app.addEventListener('click',e=>{if(SWALLOW){e.stopPropagation();e.preventDefault()}},true);
+function swipeTip(){if(cfg.swipeTip)return;cfg.swipeTip=true;save();setTimeout(()=>toast(t('swipeHint')),400)}
+
 document.addEventListener('keydown',e=>{
  if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.card[data-a]')){e.preventDefault();e.target.click();return}
  if(S.phase==='play'&&!S.modal&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){const h=document.getElementById('hand');if(h)h.scrollBy({left:(e.key==='ArrowRight'?1:-1)*h.clientWidth*.8,behavior:'smooth'})}});
