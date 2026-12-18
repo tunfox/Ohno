@@ -183,6 +183,7 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--acc)}
 .dcount{margin:0;color:var(--mut)}.tturn{font-size:clamp(24px,4.5vw,40px);margin:4px 0;text-align:center}
 .cd.sm{width:64px;height:64px;font-size:30px;border-width:4px;margin:0}
 .wait .piles .heap{--hw:clamp(70px,20vw,100px)}
+.offl{margin:12px auto 0;max-width:360px;padding:12px 14px;border:2px solid #e8442f88;border-radius:16px;background:#e8442f18;text-align:center}.offl p{margin:0 0 10px}
 .zone.inl{position:static;margin:0 max(12px,env(safe-area-inset-left)) 8px}
 .lic .diag{font-size:11px;opacity:.6}
 .lic{margin-top:26px;text-align:center;color:var(--mut);font-size:14px}.lic p{margin:4px 0}.lic a{color:var(--acc)}
@@ -314,7 +315,7 @@ de:{
  stats:'Anonyme Zählung von Aufrufen und Spielstarts mit GoatCounter – ohne IP-Adressen oder andere persönliche Daten.',
  licSub:'Teilen und Verändern erlaubt, auch kommerziell – mit Nennung von „tunfox“ und der Lizenz. Schriften: Jost, Outfit, Bowlby One (SIL Open Font License).',
  install:'Auf den Home-Bildschirm',instTitle:'OHNO! als App speichern',instFrame:'Aus dem Claude-Fenster heraus geht das nicht. Öffne das Spiel direkt im Browser:',instIOS:['In Safari unten auf Teilen tippen (Quadrat mit Pfeil)','„Zum Home-Bildschirm“ wählen','Oben rechts „Hinzufügen“ tippen'],instOther:'Im Browsermenü (⋮) „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.',instOffline:'Danach startet OHNO! wie eine App – auch ohne Internet.',
- multiH:'Mehrere Geräte',multiSub:'Ein Gerät ist der Tisch (z. B. iPad mit Hotspot), alle anderen spielen mit ihrem Handy – iPhone und Android gemischt. Bis zu 8 Spieler, auch mehrere pro Handy.',multiFrame:'Im Claude-Fenster nicht möglich – öffne das Spiel direkt:',openTable:'Tisch eröffnen',joinTable:'Am Tisch mitspielen',code:'Raumcode',joinHint:'Mit der Handy-Kamera scannen oder den Code eingeben',devices:'Geräte',noDevices:'Noch niemand verbunden …',offline:'getrennt',startGame:'Spiel starten',waitStart:'Verbunden. Warte, bis der Tisch das Spiel startet …',whoHere:'Wer spielt an diesem Handy?',addPlayer:'+ Weiterer Spieler an diesem Handy',join:'Beitreten',connecting:'Verbinde …',connFail:'Keine Verbindung. Code prüfen – für den Verbindungsaufbau braucht jedes Gerät kurz Internet.',isTurn:n=>`${n} ist dran`,chooses:n=>`${n} wählt eine Farbe …`,choosesSwap:n=>`${n} wählt, mit wem getauscht wird …`,soon:n=>`Gleich bist du dran, ${n}`,tableLabel:'Tisch',seatsFull:'Der Tisch ist voll (maximal 8 Spieler).',started:'Das Spiel läuft schon ohne dieses Gerät.',leave:'Verlassen',waitTable:'Der Tisch entscheidet, wie es weitergeht.',lost:'Verbindung zum Tisch unterbrochen.',endedT:'Spiel beendet',endedP:'Der Tisch hat das Spiel beendet.',reconnect:'Neu verbinden',needNet:'Alle Geräte ins selbe WLAN oder den Hotspot des Tisch-Geräts. Für den Verbindungsaufbau ist kurz Internet nötig.',
+ multiH:'Mehrere Geräte',multiSub:'Ein Gerät ist der Tisch (z. B. iPad mit Hotspot), alle anderen spielen mit ihrem Handy – iPhone und Android gemischt. Bis zu 8 Spieler, auch mehrere pro Handy.',multiFrame:'Im Claude-Fenster nicht möglich – öffne das Spiel direkt:',openTable:'Tisch eröffnen',joinTable:'Am Tisch mitspielen',code:'Raumcode',joinHint:'Mit der Handy-Kamera scannen oder den Code eingeben',devices:'Geräte',noDevices:'Noch niemand verbunden …',offline:'getrennt',startGame:'Spiel starten',waitStart:'Verbunden. Warte, bis der Tisch das Spiel startet …',whoHere:'Wer spielt an diesem Handy?',addPlayer:'+ Weiterer Spieler an diesem Handy',join:'Beitreten',connecting:'Verbinde …',connFail:'Keine Verbindung. Code prüfen – für den Verbindungsaufbau braucht jedes Gerät kurz Internet.',isTurn:n=>`${n} ist dran`,chooses:n=>`${n} wählt eine Farbe …`,choosesSwap:n=>`${n} wählt, mit wem getauscht wird …`,soon:n=>`Gleich bist du dran, ${n}`,tableLabel:'Tisch',seatsFull:'Der Tisch ist voll (maximal 8 Spieler).',started:'Das Spiel läuft schon ohne dieses Gerät.',leave:'Verlassen',waitTable:'Der Tisch entscheidet, wie es weitergeht.',lost:'Verbindung zum Tisch unterbrochen.',offTurn:n=>`${n} ist nicht verbunden.`,botTake:'Bot übernimmt',endedT:'Spiel beendet',endedP:'Der Tisch hat das Spiel beendet.',reconnect:'Neu verbinden',needNet:'Alle Geräte ins selbe WLAN oder den Hotspot des Tisch-Geräts. Für den Verbindungsaufbau ist kurz Internet nötig.',
  paused:'Spiel pausiert – Bots warten, bis du weiterspielst.',
  tabOne:'Ein Handy',multiSteps:['Dieses Gerät eröffnet den Tisch – am besten ein iPad. Es zeigt Stapel und Spielstand und spricht die Ansagen.','Alle anderen scannen mit dem Handy den QR-Code oder geben den Raumcode ein und tragen ihre Namen ein.','Am Tisch bei Bedarf Bots dazunehmen und „Spiel starten“ tippen.'],settingsNote:'Design, Töne und Regeln unten gelten für den Tisch – vor dem Eröffnen einstellen.',
  tookNew:k=>`${k} Karten wandern auf deine Hand …`,
@@ -361,7 +362,7 @@ en:{
  stats:'Anonymous count of visits and game starts via GoatCounter – no IP addresses or other personal data stored.',
  licSub:'You may share and adapt it, even commercially – credit “tunfox” and link the licence. Fonts: Jost, Outfit, Bowlby One (SIL Open Font License).',
  install:'Add to Home Screen',instTitle:'Save OHNO! as an app',instFrame:'This doesn’t work inside the Claude window. Open the game directly in your browser:',instIOS:['In Safari, tap Share at the bottom (square with arrow)','Choose “Add to Home Screen”','Tap “Add” in the top right'],instOther:'In the browser menu (⋮) choose “Install app” or “Add to Home screen”.',instOffline:'After that OHNO! starts like an app – even offline.',
- multiH:'Several devices',multiSub:'One device is the table (e.g. an iPad with hotspot), everyone else plays on their phone – iPhone and Android mixed. Up to 8 players, several per phone possible.',multiFrame:'Not possible inside Claude – open the game directly:',openTable:'Open table',joinTable:'Join a table',code:'Room code',joinHint:'Scan with your phone camera or enter the code',devices:'Devices',noDevices:'Nobody connected yet …',offline:'disconnected',startGame:'Start game',waitStart:'Connected. Waiting for the table to start …',whoHere:'Who is playing on this phone?',addPlayer:'+ Another player on this phone',join:'Join',connecting:'Connecting …',connFail:'No connection. Check the code – every device needs internet briefly to connect.',isTurn:n=>`${n}'s turn`,chooses:n=>`${n} is picking a colour …`,choosesSwap:n=>`${n} is choosing who to swap with …`,soon:n=>`You're up next, ${n}`,tableLabel:'Table',seatsFull:'The table is full (max. 8 players).',started:'The game already started without this device.',leave:'Leave',waitTable:'The table decides what happens next.',lost:'Connection to the table lost.',endedT:'Game over',endedP:'The table has ended the game.',reconnect:'Reconnect',needNet:'Put all devices on the same Wi-Fi or the table device’s hotspot. Connecting needs internet briefly.',
+ multiH:'Several devices',multiSub:'One device is the table (e.g. an iPad with hotspot), everyone else plays on their phone – iPhone and Android mixed. Up to 8 players, several per phone possible.',multiFrame:'Not possible inside Claude – open the game directly:',openTable:'Open table',joinTable:'Join a table',code:'Room code',joinHint:'Scan with your phone camera or enter the code',devices:'Devices',noDevices:'Nobody connected yet …',offline:'disconnected',startGame:'Start game',waitStart:'Connected. Waiting for the table to start …',whoHere:'Who is playing on this phone?',addPlayer:'+ Another player on this phone',join:'Join',connecting:'Connecting …',connFail:'No connection. Check the code – every device needs internet briefly to connect.',isTurn:n=>`${n}'s turn`,chooses:n=>`${n} is picking a colour …`,choosesSwap:n=>`${n} is choosing who to swap with …`,soon:n=>`You're up next, ${n}`,tableLabel:'Table',seatsFull:'The table is full (max. 8 players).',started:'The game already started without this device.',leave:'Leave',waitTable:'The table decides what happens next.',lost:'Connection to the table lost.',offTurn:n=>`${n} is not connected.`,botTake:'Let a bot take over',endedT:'Game over',endedP:'The table has ended the game.',reconnect:'Reconnect',needNet:'Put all devices on the same Wi-Fi or the table device’s hotspot. Connecting needs internet briefly.',
  paused:'Game paused – bots wait until you resume.',
  tabOne:'One phone',multiSteps:['This device opens the table – ideally an iPad. It shows the piles and the score and speaks the announcements.','Everyone else scans the QR code with their phone or enters the room code and adds their names.','At the table, add bots if you like and tap “Start game”.'],settingsNote:'Design, sounds and rules below apply to the table – set them before opening.',
  tookNew:k=>`${k} cards are coming into your hand …`,
@@ -408,7 +409,7 @@ es:{
  stats:'Recuento anónimo de visitas y partidas con GoatCounter, sin guardar direcciones IP ni otros datos personales.',
  licSub:'Puedes compartirlo y adaptarlo, incluso con fines comerciales, citando a «tunfox» y la licencia. Fuentes: Jost, Outfit, Bowlby One (SIL Open Font License).',
  install:'Añadir a pantalla de inicio',instTitle:'Guardar OHNO! como app',instFrame:'Desde la ventana de Claude no funciona. Abre el juego directamente en el navegador:',instIOS:['En Safari, toca Compartir abajo (cuadrado con flecha)','Elige «Añadir a pantalla de inicio»','Toca «Añadir» arriba a la derecha'],instOther:'En el menú del navegador (⋮) elige «Instalar aplicación» o «Añadir a pantalla de inicio».',instOffline:'Después OHNO! se abre como una app, incluso sin internet.',
- multiH:'Varios dispositivos',multiSub:'Un dispositivo es la mesa (p. ej. un iPad con punto de acceso), los demás juegan con su móvil, iPhone y Android mezclados. Hasta 8 jugadores, también varios por móvil.',multiFrame:'No es posible dentro de Claude; abre el juego directamente:',openTable:'Abrir mesa',joinTable:'Unirse a una mesa',code:'Código',joinHint:'Escanéalo con la cámara del móvil o escribe el código',devices:'Dispositivos',noDevices:'Aún no hay nadie conectado …',offline:'desconectado',startGame:'Empezar',waitStart:'Conectado. Esperando a que la mesa empiece …',whoHere:'¿Quién juega en este móvil?',addPlayer:'+ Otro jugador en este móvil',join:'Unirse',connecting:'Conectando …',connFail:'Sin conexión. Revisa el código: cada dispositivo necesita internet un momento para conectarse.',isTurn:n=>`Le toca a ${n}`,chooses:n=>`${n} está eligiendo color …`,choosesSwap:n=>`${n} elige con quién cambiar …`,soon:n=>`Enseguida te toca, ${n}`,tableLabel:'Mesa',seatsFull:'La mesa está llena (máx. 8 jugadores).',started:'La partida ya empezó sin este dispositivo.',leave:'Salir',waitTable:'La mesa decide cómo seguir.',lost:'Se perdió la conexión con la mesa.',endedT:'Partida terminada',endedP:'La mesa ha terminado la partida.',reconnect:'Reconectar',needNet:'Pon todos los dispositivos en la misma wifi o en el punto de acceso de la mesa. Para conectarse hace falta internet un momento.',
+ multiH:'Varios dispositivos',multiSub:'Un dispositivo es la mesa (p. ej. un iPad con punto de acceso), los demás juegan con su móvil, iPhone y Android mezclados. Hasta 8 jugadores, también varios por móvil.',multiFrame:'No es posible dentro de Claude; abre el juego directamente:',openTable:'Abrir mesa',joinTable:'Unirse a una mesa',code:'Código',joinHint:'Escanéalo con la cámara del móvil o escribe el código',devices:'Dispositivos',noDevices:'Aún no hay nadie conectado …',offline:'desconectado',startGame:'Empezar',waitStart:'Conectado. Esperando a que la mesa empiece …',whoHere:'¿Quién juega en este móvil?',addPlayer:'+ Otro jugador en este móvil',join:'Unirse',connecting:'Conectando …',connFail:'Sin conexión. Revisa el código: cada dispositivo necesita internet un momento para conectarse.',isTurn:n=>`Le toca a ${n}`,chooses:n=>`${n} está eligiendo color …`,choosesSwap:n=>`${n} elige con quién cambiar …`,soon:n=>`Enseguida te toca, ${n}`,tableLabel:'Mesa',seatsFull:'La mesa está llena (máx. 8 jugadores).',started:'La partida ya empezó sin este dispositivo.',leave:'Salir',waitTable:'La mesa decide cómo seguir.',lost:'Se perdió la conexión con la mesa.',offTurn:n=>`${n} no está conectado.`,botTake:'Que juegue un bot',endedT:'Partida terminada',endedP:'La mesa ha terminado la partida.',reconnect:'Reconectar',needNet:'Pon todos los dispositivos en la misma wifi o en el punto de acceso de la mesa. Para conectarse hace falta internet un momento.',
  paused:'Partida en pausa: los bots esperan a que sigas.',
  tabOne:'Un móvil',multiSteps:['Este dispositivo abre la mesa, mejor un iPad. Muestra los mazos y el marcador y lee los anuncios.','Los demás escanean el código QR con su móvil o escriben el código y añaden sus nombres.','En la mesa, añade bots si quieres y pulsa «Empezar».'],settingsNote:'El diseño, los sonidos y las reglas de abajo valen para la mesa: ajústalos antes de abrirla.',
  tookNew:k=>`${k} cartas llegan a tu mano …`,
@@ -455,7 +456,7 @@ fr:{
  stats:'Comptage anonyme des visites et des parties avec GoatCounter, sans adresse IP ni autre donnée personnelle.',
  licSub:'Partage et adaptation autorisés, même commercialement – en citant « tunfox » et la licence. Polices : Jost, Outfit, Bowlby One (SIL Open Font License).',
  install:'Sur l’écran d’accueil',instTitle:'Enregistrer OHNO! comme app',instFrame:'Impossible depuis la fenêtre Claude. Ouvre le jeu directement dans le navigateur :',instIOS:['Dans Safari, touche Partager en bas (carré avec flèche)','Choisis « Sur l’écran d’accueil »','Touche « Ajouter » en haut à droite'],instOther:'Dans le menu du navigateur (⋮), choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».',instOffline:'Ensuite OHNO! s’ouvre comme une app – même hors ligne.',
- multiH:'Plusieurs appareils',multiSub:'Un appareil sert de table (p. ex. un iPad en partage de connexion), les autres jouent sur leur téléphone – iPhone et Android mélangés. Jusqu’à 8 joueurs, plusieurs par téléphone possible.',multiFrame:'Impossible dans Claude – ouvre le jeu directement :',openTable:'Ouvrir la table',joinTable:'Rejoindre une table',code:'Code',joinHint:'Scanne avec l’appareil photo ou saisis le code',devices:'Appareils',noDevices:'Personne n’est encore connecté …',offline:'déconnecté',startGame:'Commencer',waitStart:'Connecté. En attente du lancement par la table …',whoHere:'Qui joue sur ce téléphone ?',addPlayer:'+ Un autre joueur sur ce téléphone',join:'Rejoindre',connecting:'Connexion …',connFail:'Pas de connexion. Vérifie le code – chaque appareil a besoin d’internet un instant pour se connecter.',isTurn:n=>`À ${n} de jouer`,chooses:n=>`${n} choisit une couleur …`,choosesSwap:n=>`${n} choisit avec qui échanger …`,soon:n=>`C’est bientôt à toi, ${n}`,tableLabel:'Table',seatsFull:'La table est complète (8 joueurs max.).',started:'La partie a déjà commencé sans cet appareil.',leave:'Quitter',waitTable:'La table décide de la suite.',lost:'Connexion à la table perdue.',endedT:'Partie terminée',endedP:'La table a mis fin à la partie.',reconnect:'Se reconnecter',needNet:'Mets tous les appareils sur le même Wi-Fi ou le partage de connexion de la table. La connexion demande brièvement internet.',
+ multiH:'Plusieurs appareils',multiSub:'Un appareil sert de table (p. ex. un iPad en partage de connexion), les autres jouent sur leur téléphone – iPhone et Android mélangés. Jusqu’à 8 joueurs, plusieurs par téléphone possible.',multiFrame:'Impossible dans Claude – ouvre le jeu directement :',openTable:'Ouvrir la table',joinTable:'Rejoindre une table',code:'Code',joinHint:'Scanne avec l’appareil photo ou saisis le code',devices:'Appareils',noDevices:'Personne n’est encore connecté …',offline:'déconnecté',startGame:'Commencer',waitStart:'Connecté. En attente du lancement par la table …',whoHere:'Qui joue sur ce téléphone ?',addPlayer:'+ Un autre joueur sur ce téléphone',join:'Rejoindre',connecting:'Connexion …',connFail:'Pas de connexion. Vérifie le code – chaque appareil a besoin d’internet un instant pour se connecter.',isTurn:n=>`À ${n} de jouer`,chooses:n=>`${n} choisit une couleur …`,choosesSwap:n=>`${n} choisit avec qui échanger …`,soon:n=>`C’est bientôt à toi, ${n}`,tableLabel:'Table',seatsFull:'La table est complète (8 joueurs max.).',started:'La partie a déjà commencé sans cet appareil.',leave:'Quitter',waitTable:'La table décide de la suite.',lost:'Connexion à la table perdue.',offTurn:n=>`${n} n’est pas connecté.`,botTake:'Un bot prend le relais',endedT:'Partie terminée',endedP:'La table a mis fin à la partie.',reconnect:'Se reconnecter',needNet:'Mets tous les appareils sur le même Wi-Fi ou le partage de connexion de la table. La connexion demande brièvement internet.',
  paused:'Partie en pause – les bots attendent que tu reprennes.',
  tabOne:'Un téléphone',multiSteps:['Cet appareil ouvre la table – idéalement un iPad. Il affiche les piles et le score et fait les annonces.','Les autres scannent le QR code avec leur téléphone ou saisissent le code, puis ajoutent leurs noms.','À la table, ajoute des bots si besoin et touche « Commencer ».'],settingsNote:'Le design, les sons et les règles ci-dessous s’appliquent à la table – à régler avant d’ouvrir.',
  tookNew:k=>`${k} cartes arrivent dans ta main …`,
@@ -553,7 +554,7 @@ function onHostMsg(conn,m){if(!m||typeof m!=='object')return;
   if(!d){if(S.phase!=='lobby'){sendTo({conn},{t:'err',e:'started'});return}
    if(!names.length)return;if(seatCount()+names.length>8){sendTo({conn},{t:'err',e:'full'});return}
    d={id,names,conn,on:true};NET.devs.push(d)}
-  else{d.conn=conn;d.on=true;if(S.phase==='lobby'&&names.length&&seatCount()-d.names.length+names.length<=8)d.names=names}
+  else{d.conn=conn;d.on=true;unSub(id);if(S.phase==='lobby'&&names.length&&seatCount()-d.names.length+names.length<=8)d.names=names}
   conn.devId=id;render();return}
  if(m.t==='act'&&conn.devId)hostAct(conn.devId,m)}
 function hostAct(dev,m){if(!S.players||S.phase==='win'||S.paused)return;const p=S.players[S.cur];
@@ -568,6 +569,15 @@ function hostAct(dev,m){if(!S.players||S.phase==='win'||S.paused)return;const p=
  else if(m.a==='pen')payPen();
  else if(m.a==='col'){if(S.modal&&S.modal.t==='color'&&COLS.includes(m.c)){S.color=m.c;top().pick=S.color;S.modal=null;resolve(top())}}
  else if(m.a==='tgt'){const i=+m.i;if(S.modal&&S.modal.t==='swap'&&S.players[i]&&i!==S.cur&&!S.players[i].out){S.modal=null;resolve(top(),i)}}}
+// Handy weg (Akku, Funkloch, App geschlossen), Spieler ist dran: Bot springt ein, bis das Handy zurück ist
+function subBot(){const p=me();if(!p||p.bot||!S.multi)return;p.bot=true;p.sub=true;
+ if(S.took){S.took=false;endTurn(nx(S.cur));return}
+ if(S.modal&&S.modal.t==='color'){S.color=botColor(p.h);top().pick=S.color;S.modal=null;resolve(top());return}
+ if(S.modal&&S.modal.t==='swap'){S.modal=null;resolve(top(),botTarget());return}
+ if(S.drew!=null){pass();return}
+ S.phase='bot';S.ready=true;scheduleBot();render()}
+function unSub(devId){if(!S.players)return;S.players.forEach((q,i)=>{if(q.dev===devId&&q.sub){q.bot=false;q.sub=false;
+  if(i===S.cur&&S.phase==='bot'){clearTimeout(BT);S.phase='play';S.ready=true}}})}
 function hostStart(){const seats=[];NET.devs.forEach(d=>d.names.forEach(n=>seats.push({n,dev:d.id})));
  for(let k=0;k<NET.bots;k++)seats.push({n:'Bot '+(k+1),bot:true});
  if(seats.length<2)return;NET.seats=seats;newGame(seats)}
@@ -576,22 +586,30 @@ function clientJoin(){NET.code=(NET.code||'').toUpperCase().replace(/[^A-Z0-9]/g
  if(NET.code.length<4){NET.err=t('connFail');render();return}
  NET.role='client';NET.status='connecting';NET.err='';render();
  loadScript(PEERJS,'Peer').then(()=>{try{NET.peer&&NET.peer.destroy()}catch(e){}const peer=new Peer();NET.peer=peer;
-  const fail=()=>{if(NET.status!=='ok'){NET.status='';NET.err=t('connFail');render()}};const to=setTimeout(fail,15000);
+  const fail=()=>{if(NET.status!=='ok'){NET.status=S.players?'lost':'';NET.err=t('connFail');render()}};const to=setTimeout(fail,15000);
   peer.on('error',()=>{clearTimeout(to);fail()});
   peer.on('open',()=>{const conn=peer.connect(peerId(NET.code),{reliable:true});NET.conn=conn;
    conn.on('open',()=>{clearTimeout(to);NET.status='ok';conn.send({t:'join',dev:NET.dev,names:NET.myNames});if(!S.players)S={phase:'cwait',cfg};render()});
    conn.on('data',onClientMsg);
-   conn.on('close',()=>{if(NET.role!=='client')return;NET.status='lost';render()})})}).catch(()=>{NET.status='';NET.err=t('connFail');render()})}
+   conn.on('close',()=>{if(NET.role!=='client')return;NET.status='lost';render();autoRe()})})}).catch(()=>{NET.status=S.players?'lost':'';NET.err=t('connFail');render()})}
+function autoRe(){if(NET.reT)return;let n=0;const go=()=>{NET.reT=null;if(NET.role!=='client'||NET.status!=='lost'||n++>=5)return;
+ if(document.visibilityState==='visible')clientJoin();NET.reT=setTimeout(go,4000)};NET.reT=setTimeout(go,1500)}
 function onClientMsg(m){if(!m||typeof m!=='object')return;
  if(m.t==='end'){NET.role='local';try{NET.peer&&NET.peer.destroy()}catch(e){}NET.peer=null;NET.conn=null;NET.status='';NET.lobby=null;
   S={phase:'setup',cfg,modal:{t:'ended'}};vib([80,60,80]);render();return}
  if(m.t==='lobby'){NET.lobby=m;if(!S.players)render();return}
  if(m.t==='err'){NET.status='';NET.err=m.e==='full'?t('seatsFull'):t('started');try{NET.peer.destroy()}catch(e){}NET.role='local';S={phase:'join',cfg};render();return}
- if(m.t==='state'&&m.s&&Array.isArray(m.s.players)){const keep=NET.sel;S=m.s;S.draw=new Array(+m.s.draw||0);
+ if(m.t==='state'&&m.s&&Array.isArray(m.s.players)){if(!cleanState(m.s))return;const keep=NET.sel;S=m.s;S.draw=new Array(+m.s.draw||0);
   const mine=mySeats(),turn=mine.includes(S.cur)&&S.ready&&S.phase==='play';
   if(keep&&turn&&S.sel==null&&S.players[S.cur].h.some(c=>c.id===keep))S.sel=keep;else if(!turn)NET.sel=null;
   if(turn&&!NET.wasTurn){vib([60,40,60]);if(cfg.sBuzz)buzz();swipeTip()}NET.wasTurn=turn;
   render()}}
+// Nur bekannte Karten, Farben und kurze Namen übernehmen (Schutz vor kaputten oder manipulierten Daten)
+const okC=c=>!!c&&typeof c==='object'&&/^[rygbwx]$/.test(c.c)&&/^(\d|skip|rev|d2|d4|wild|swap|rot|all|mix|x)$/.test(c.v);
+function cleanState(s){try{if(!Array.isArray(s.disc)||!s.players.length)return false;
+ s.disc=s.disc.filter(okC);if(!s.disc.length)return false;if(!COLS.includes(s.color))s.color=COLS.includes(s.disc[s.disc.length-1].c)?s.disc[s.disc.length-1].c:'r';
+ s.players.forEach(p=>{p.n=String(p.n==null?'':p.n).slice(0,16);p.h=(Array.isArray(p.h)?p.h:[]).map(c=>okC(c)?c:{id:0,c:'x',v:'x'})});
+ s.msg=String(s.msg||'').slice(0,600);s.cur=Math.max(0,Math.min(s.players.length-1,+s.cur||0));return true}catch(e){return false}}
 function sendAct(m){try{NET.conn&&NET.conn.open&&NET.conn.send(Object.assign({t:'act'},m))}catch(e){}}
 function hostEnd(){const peer=NET.peer;NET.devs.forEach(d=>sendTo(d,{t:'end'}));NET.peer=null;netLeave();
  setTimeout(()=>{try{peer&&peer.destroy()}catch(e){}},600)}
@@ -856,7 +874,7 @@ function finish(p,i){clearInterval(T);clearTimeout(BT);vib([100,60,100,60,300]);
  render()}
 function cont(){const P=S.players;S.cur=S.next;S.chk=null;S.called=false;S.sel=null;S.drew=null;S.dn='';S.modal=null;S.winner=null;
  S.msg=t('contMsg',S.place.length+1,P[S.cur].n);
- if(P[S.cur].bot){S.phase='bot';scheduleBot()}else{S.phase='handover';startCD()}render()}
+ if(P[S.cur].bot){S.phase='bot';scheduleBot()}else if(S.multi){S.phase='play';S.ready=true}else{S.phase='handover';startCD()}render()}
 
 /* ===== Bots: einfache Heuristik, 2 bis 5 Sekunden Bedenkzeit ===== */
 function scheduleBot(){clearTimeout(BT);if(S.paused)return;BT=setTimeout(botTurn,2000+Math.random()*3000)}
@@ -888,7 +906,7 @@ function botTurn(){if(S.phase!=='bot'||S.paused)return;closeCall(S.cur);const p=
 
 /* ===== Töne, Vibration ===== */
 function initAudio(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
-const APPV='v28';let HXN=0;document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('hx'))HXN++},true);
+const APPV='v29';let HXN=0;document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('hx'))HXN++},true);
 // Diagnosezeile im Fußbereich: Version und Zustand des iPhone-Ticks
 function hxDiag(){return 'Version '+APPV+' · '+(!IOS?'kein iPhone erkannt':!vibOn()?'iPhone-Tick aus (Vibration abgeschaltet)':!cfg.iTick?'iPhone-Tick aus':'iPhone-Tick an · umgelegt: '+HXN)}
 function vibOn(){const c=S.cfg||cfg;return c.vib!==false}
@@ -1064,7 +1082,9 @@ function rTable(){const d=D(),P=S.players,p=me();
  <section class="table tcenter"><div class="piles">${back('dp')}<div class="disc">${heap()}${colLabel()}</div></div>
   <p class="dcount">${esc(t('inPile',S.draw.length))}</p>
   <h2 class="tturn">${esc(status)}</h2>${S.phase==='handover'&&!S.ready?`<div class="cd sm" id="cd">${S.cd}</div>`:''}
-  ${S.pend?`<div class="pend">${esc(t('pendOpen',S.pend))}</div>`:''}<p class="msg">${esc(S.msg)}</p></section></div>`}
+  ${S.pend?`<div class="pend">${esc(t('pendOpen',S.pend))}</div>`:''}<p class="msg" aria-live="polite">${esc(S.msg)}</p>
+  ${offCur()?`<div class="offl"><p>${esc(t('offTurn',p.n))}</p><button class="btn" data-a="sub">${esc(t('botTake'))}</button></div>`:''}</section></div>`}
+const offCur=()=>{const p=me();if(!p||p.bot||!p.dev||S.phase==='win'||S.phase==='bot')return false;const d=NET.devs.find(x=>x.id===p.dev);return !!d&&!d.on}
 // Handy: nicht dran oder Ruf-Fenster läuft
 function rWait(){const d=D(),P=S.players,p=me(),mine=mySeats(),myTurn=mine.includes(S.cur);
  const call=S.chk&&mine.includes(S.chk.p)&&(!S.ready||S.multi)&&!S.called;
@@ -1073,7 +1093,7 @@ function rWait(){const d=D(),P=S.players,p=me(),mine=mySeats(),myTurn=mine.inclu
  <header class="bar"><span class="dir">${S.dir>0?'→':'←'}</span><div class="chips">${chipsHTML()}</div><button class="mbtn" data-a="menu">${esc(d.menu)}</button></header>
  <section class="table"><div class="piles"><div class="disc">${heap()}${colLabel()}</div></div>
   <h2 class="tturn">${esc(S.paused?d.paused:myTurn?t('soon',p.n):t('isTurn',p.n))}</h2>${!S.ready&&S.phase==='handover'?`<div class="cd sm" id="cd">${S.cd}</div>`:''}
-  <p class="msg">${esc(S.msg)}</p>${S.called&&S.chk&&mine.includes(S.chk.p)?`<p class="gotit">${esc(d.called)}</p>`:''}${NET.status==='lost'?`<p class="miss">${esc(d.lost)}</p><button class="btn" data-a="jgo">${esc(d.reconnect)}</button>`:''}</section>
+  <p class="msg" aria-live="polite">${esc(S.msg)}</p>${S.called&&S.chk&&mine.includes(S.chk.p)?`<p class="gotit">${esc(d.called)}</p>`:''}${NET.status==='lost'?`<p class="miss">${esc(d.lost)}</p><button class="btn" data-a="jgo">${esc(d.reconnect)}</button>`:''}</section>
  ${call?`<div class="zone inl"><p class="zl">${esc(d.zone)} – ${esc(P[S.chk.p].n)}</p><div class="calls"><button class="call" data-a="uno"><b>Oh!</b><span>${esc(d.callSmall)}</span></button></div></div>`:''}
  ${single?`<section class="handwrap off"><div class="hhead"><span>${esc(t('handHead',single.n,single.h.length,null))}</span></div><div class="hand" id="hand">${single.h.map(c=>card(c,'no')).join('')}</div></section>`:'<div></div>'}
  </div>`}
@@ -1116,7 +1136,7 @@ function rPlay(){const P=S.players,p=me();
    <button class="drawp pile" data-a="${owe?'pen':'draw'}"${botv||choosing||(!owe&&(S.drew!=null||S.pend))?' disabled':''} aria-label="${esc(t('draw'))}">${back()}<span>${esc(t('inPile',S.draw.length))}</span></button>
    <div class="disc">${heap()}<span>${cfg.cvd?mark(S.color,'var(--cur)','#fff'):'<i class="dot"></i>'}${esc(colName(S.color))}</span></div>
   </div>
-  ${pend}<p class="msg">${info}</p>
+  ${pend}<p class="msg" aria-live="polite">${info}</p>
  </section>
  ${botv?`<section class="botv"><p>${esc(t('thinking',p.n))}<span class="dots"><i>.</i><i>.</i><i>.</i></span></p><div class="bhand">${p.h.slice(0,12).map(()=>back()).join('')}</div></section><footer class="acts"></footer>`:`<section class="handwrap">
   <div class="hhead"><span>${esc(t('handHead',p.n,p.h.length,choosing||S.took?null:fits))}</span><span class="nav"><button class="zb" data-a="zoom" aria-label="${esc(t('sizeLbl'))}" title="${esc(t('sizeLbl'))}">A<small>${zoomOf(p.n)===1?'':zoomOf(p.n)===1.25?'+':'++'}</small></button><button data-a="prev" aria-label="‹">‹</button><button data-a="next" aria-label="›">›</button></span></div>
@@ -1158,8 +1178,16 @@ function render(){
  const d2=document.querySelector('.dlg');if(d2&&ds)d2.scrollTop=ds;
  const h=document.getElementById('hand');if(h&&h0)h.scrollLeft=sl;
  const on=document.querySelector('.chip.on');if(on){const cs=on.parentElement;cs.scrollLeft=on.offsetLeft-cs.offsetLeft-(cs.clientWidth-on.offsetWidth)/2}
- broadcast()}
+ broadcast();wakeSync()}
 
+/* ===== Bildschirm wach halten (Screen Wake Lock), sonst schläft das iPad/Handy ein und die Verbindung reißt ab ===== */
+let WL=null,WLp=false;
+function wakeSync(){const want=!['setup','join'].includes(S.phase)&&document.visibilityState==='visible';
+ try{if(want&&!WL&&!WLp&&navigator.wakeLock){WLp=true;navigator.wakeLock.request('screen').then(l=>{WL=l;WLp=false;l.addEventListener('release',()=>{WL=null})}).catch(()=>{WLp=false})}
+  else if(!want&&WL){WL.release().catch(()=>{});WL=null}}catch(e){WLp=false}}
+document.addEventListener('visibilitychange',()=>{wakeSync();
+ // Handy wieder entsperrt und Verbindung weg: gleich neu verbinden
+ if(document.visibilityState==='visible'&&NET.role==='client'&&NET.status==='lost')clientJoin()});
 /* ===== Eingaben ===== */
 app.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;initAudio();const a=el.dataset.a;
  // Mehrgeräte-Steuerung
@@ -1169,6 +1197,7 @@ app.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)re
  if(a==='binc'){if(seatCount()<8)NET.bots++;render();return}
  if(a==='bdec'){NET.bots=Math.max(0,NET.bots-1);render();return}
  if(a==='mstart'){hostStart();return}
+ if(a==='sub'&&NET.role==='host'){subBot();return}
  if(a==='jadd'){if(NET.myNames.length<4)NET.myNames.push('');render();return}
  if(a==='jgo'){gcEvent('beitritt-mitspieler');clientJoin();return}
  if(NET.role==='client'){
@@ -1206,7 +1235,7 @@ app.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)re
  else if(a==='menu'){S.modal={t:'menu'};pauseGame();render()}
  else if(a==='close'){S.modal=null;resumeGame();render()}
  else if(a==='qask'){S.modal={t:'menu',q:true};render()}
- else if(a==='quit'){clearInterval(T);clearTimeout(BT);S={phase:'setup',cfg};render();scrollTo(0,0)}
+ else if(a==='quit'){clearInterval(T);clearTimeout(BT);clearTimeout(TK);try{speechSynthesis.cancel()}catch(e){}S={phase:'setup',cfg};render();scrollTo(0,0)}
  else if(a==='prev'||a==='next'){const h=document.getElementById('hand');if(h)h.scrollBy({left:(a==='next'?1:-1)*h.clientWidth*.8,behavior:'smooth'})}
 });
 app.addEventListener('input',e=>{const x=e.target;if(!x.id)return;if(x.id.startsWith('nm')){cfg.names[+x.id.slice(2)]=x.value;save()}
