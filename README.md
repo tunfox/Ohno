@@ -10,6 +10,7 @@ Auf der Startseite auf **„Auf den Home-Bildschirm“** tippen: Android install
 
 Ein Gerät ist der **Tisch** (z. B. ein iPad): Es zeigt Zieh- und Ablagestapel, wer dran ist und wie viele Karten jeder hat, und spricht die Ansagen. Alle anderen treten per **QR-Code oder Raumcode** mit ihrem Handy bei – iPhone und Android gemischt, bis zu 8 Spieler, auch mehrere pro Handy, freie Plätze mit Bots.
 Die Verbindung läuft direkt zwischen den Geräten (WebRTC), vermittelt über den kostenlosen PeerJS-Dienst – dafür braucht jedes Gerät beim Verbinden kurz Internet (z. B. über den Hotspot des Tisch-Geräts).
+**Kein Gast-WLAN:** Gast- und Hotel-WLANs trennen die Geräte meist voneinander (Client-Isolation), dann kommt keine Verbindung zustande. Stattdessen Heim-WLAN, mobile Daten oder den Hotspot des Tisch-Geräts nutzen.
 
 ## Datenschutz
 
