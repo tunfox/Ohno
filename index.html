@@ -879,7 +879,7 @@ function botTurn(){if(S.phase!=='bot'||S.paused)return;const p=me();
 
 /* ===== Töne, Vibration ===== */
 function initAudio(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
-const APPV='v24';let HXN=0;document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('hx'))HXN++},true);
+const APPV='v25';let HXN=0;document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('hx'))HXN++},true);
 // Diagnosezeile im Fußbereich: Version und Zustand des iPhone-Ticks
 function hxDiag(){return 'Version '+APPV+' · '+(!IOS?'kein iPhone erkannt':!vibOn()?'iPhone-Tick aus (Vibration abgeschaltet)':!cfg.iTick?'iPhone-Tick aus':'iPhone-Tick an · umgelegt: '+HXN)}
 function vibOn(){const c=S.cfg||cfg;return c.vib!==false}
@@ -887,7 +887,7 @@ function vibOn(){const c=S.cfg||cfg;return c.vib!==false}
 // Per Skript ausgelöst wirkt das nur bis iOS 26.4 (danach stumm, schadet aber nicht).
 // Anonyme Besuchs- und Spielzählung mit GoatCounter – nur auf der offiziellen Seite,
 // nicht in Kopien, lokalen Tests oder der Claude-Vorschau (zum Testen: ?gctest anhängen).
-const GC_CODE='ohno-tunfox';
+const GC_CODE='tunfox';
 const GC_ON=location.hostname==='tunfox.github.io'||/[?&]gctest\b/.test(location.search);
 const GCQ=[];let GCtry=0,GCt=0;
 function gcEvent(name){if(!GC_ON)return;GCQ.push(name);gcFlush()}
