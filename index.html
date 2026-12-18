@@ -559,6 +559,7 @@ function onHostMsg(conn,m){if(!m||typeof m!=='object')return;
 function hostAct(dev,m){if(!S.players||S.phase==='win'||S.paused)return;const p=S.players[S.cur];
  if(m.a==='uno'){if(S.chk&&S.players[S.chk.p].dev===dev)callUno();return}
  if(!p||p.dev!==dev||S.phase!=='play'||!S.ready)return;
+ if(['play','draw','pass','endtake','take'].includes(m.a))closeCall(S.cur);
  if(m.a==='play'){S.sel=null;play(+m.id)}
  else if(m.a==='draw')doDraw();
  else if(m.a==='pass'){if(S.drew!=null)pass()}
@@ -821,8 +822,9 @@ function endTurn(i){
   else forgot(qi)}
  if(i===prev&&!S.players[i].bot&&!S.chk){S.cur=i;S.phase='play';S.ready=true;if(!S.multi)S.holder=i;render();return}
  const prevBot=S.players[prev].bot,nextBot=S.players[i].bot;S.cur=i;
- if(S.multi){ // Tisch: nach einem Menschen läuft das Ruf-Fenster, danach spielt der Nächste auf seinem Gerät
-  if(prevBot&&nextBot){S.phase='bot';scheduleBot()}else if(prevBot){S.phase='play';S.ready=true}else{S.phase='handover';startCD()}
+ if(S.multi){ // Mehrere Geräte: kein Countdown – der Nächste spielt sofort auf seinem Gerät.
+  // „Letzte Karte“ darf gerufen werden, bis der nächste Spieler (oder Bot) seine erste Aktion macht (closeCall).
+  S.ready=true;if(nextBot){S.phase='bot';scheduleBot()}else S.phase='play';
   render();return}
  if(!prevBot){S.phase='handover';startCD()}
  else if(nextBot){S.phase='bot';scheduleBot()}
@@ -830,6 +832,9 @@ function endTurn(i){
  else{S.phase='handover';startCD()}
  render()}
 
+// Mehrere Geräte: Ruf-Fenster schließt mit der ersten Aktion des nächsten Spielers.
+// Wer bis dahin nicht gerufen hat, bekommt die Strafe (eigener Folgezug zählt nicht als Versäumnis).
+function closeCall(actor){if(!S.multi||!S.chk)return;const c=S.chk;S.chk=null;if(!S.called&&actor!==c.p)forgot(c.p)}
 // Vergessener Ruf: Strafkarte beim nächsten Zug, Lacher, Spruch
 function forgot(qi){const q=S.players[qi],k=S.cfg.penN;S.pen[qi]+=k;
  const b=banLine('forgot',q.n,.9);S.msg=t('forgotMsg',q.n,k)+(b?' '+b:'');S.laughed=true;
@@ -868,7 +873,7 @@ function botBest(opts){const p=me(),nxt=S.players[nx(S.cur)].h.length,cnt=c=>p.h
 function botPlay(c){play(c.id);if(S.phase!=='bot')return;
  if(S.modal&&S.modal.t==='color'){S.color=botColor(me().h);top().pick=S.color;S.modal=null;resolve(top())}
  else if(S.modal&&S.modal.t==='swap'){S.modal=null;resolve(top(),botTarget())}}
-function botTurn(){if(S.phase!=='bot'||S.paused)return;const p=me();
+function botTurn(){if(S.phase!=='bot'||S.paused)return;closeCall(S.cur);const p=me();
  if(S.pen[S.cur]>0){const k=S.pen[S.cur];drawN(S.cur,k);S.pen[S.cur]=0;note('aDraw',t('penDraw',p.n,k))}
  if(S.pend>0){const st=S.cfg.stack&&p.h.filter(canPlay);if(!st||!st.length){take();return}botPlay(botBest(st));return}
  const opts=p.h.filter(canPlay);
@@ -879,7 +884,7 @@ function botTurn(){if(S.phase!=='bot'||S.paused)return;const p=me();
 
 /* ===== Töne, Vibration ===== */
 function initAudio(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
-const APPV='v26';let HXN=0;document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('hx'))HXN++},true);
+const APPV='v27';let HXN=0;document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('hx'))HXN++},true);
 // Diagnosezeile im Fußbereich: Version und Zustand des iPhone-Ticks
 function hxDiag(){return 'Version '+APPV+' · '+(!IOS?'kein iPhone erkannt':!vibOn()?'iPhone-Tick aus (Vibration abgeschaltet)':!cfg.iTick?'iPhone-Tick aus':'iPhone-Tick an · umgelegt: '+HXN)}
 function vibOn(){const c=S.cfg||cfg;return c.vib!==false}
@@ -968,7 +973,7 @@ function startCD(cont){clearInterval(T);if(!cont){S.ready=false;S.laughed=false;
   if(S.cd<=0){clearInterval(T);expire();render()}
   else{const e=document.getElementById('cd');if(e)e.textContent=S.cd;broadcast()}},1000)}
 function callUno(){const c=S.chk;
- if(S.ready){toast(t('tooLate'));return}
+ if(S.ready&&!S.multi){toast(t('tooLate'));return}
  if(S.called){toast(t('already'));return}
  if(!c){toast(t('nothing'));return}
  S.called=true;const q=S.players[c.p];
@@ -1058,7 +1063,7 @@ function rTable(){const d=D(),P=S.players,p=me();
   ${S.pend?`<div class="pend">${esc(t('pendOpen',S.pend))}</div>`:''}<p class="msg">${esc(S.msg)}</p></section></div>`}
 // Handy: nicht dran oder Ruf-Fenster läuft
 function rWait(){const d=D(),P=S.players,p=me(),mine=mySeats(),myTurn=mine.includes(S.cur);
- const call=S.chk&&mine.includes(S.chk.p)&&!S.ready&&!S.called;
+ const call=S.chk&&mine.includes(S.chk.p)&&(!S.ready||S.multi)&&!S.called;
  const single=mine.length===1?P[mine[0]]:null;
  return `<div class="play wait" style="--cur:var(--${S.color})">
  <header class="bar"><span class="dir">${S.dir>0?'→':'←'}</span><div class="chips">${chipsHTML()}</div><button class="mbtn" data-a="menu">${esc(d.menu)}</button></header>
@@ -1066,7 +1071,7 @@ function rWait(){const d=D(),P=S.players,p=me(),mine=mySeats(),myTurn=mine.inclu
   <h2 class="tturn">${esc(S.paused?d.paused:myTurn?t('soon',p.n):t('isTurn',p.n))}</h2>${!S.ready&&S.phase==='handover'?`<div class="cd sm" id="cd">${S.cd}</div>`:''}
   <p class="msg">${esc(S.msg)}</p>${S.called&&S.chk&&mine.includes(S.chk.p)?`<p class="gotit">${esc(d.called)}</p>`:''}${NET.status==='lost'?`<p class="miss">${esc(d.lost)}</p><button class="btn" data-a="jgo">${esc(d.reconnect)}</button>`:''}</section>
  ${call?`<div class="zone inl"><p class="zl">${esc(d.zone)} – ${esc(P[S.chk.p].n)}</p><div class="calls"><button class="call" data-a="uno"><b>Oh!</b><span>${esc(d.callSmall)}</span></button></div></div>`:''}
- ${single&&!call?`<section class="handwrap"><div class="hhead"><span>${esc(t('handHead',single.n,single.h.length,null))}</span></div><div class="hand" id="hand">${single.h.map(c=>card(c)).join('')}</div></section>`:'<div></div>'}
+ ${single?`<section class="handwrap off"><div class="hhead"><span>${esc(t('handHead',single.n,single.h.length,null))}</span></div><div class="hand" id="hand">${single.h.map(c=>card(c,'no')).join('')}</div></section>`:'<div></div>'}
  </div>`}
 function rLocalHo(){const d=D(),p=me();return `<section class="ho"><p class="ho-k">${esc(d.giveTo)}</p><h1 class="ho-n">${esc(p.n)}</h1><p class="ho-c">${t('inHand',p.h.length)}</p><button class="btn big" data-a="lreveal">${esc(t('reveal',p.n))}</button></section>`}
 function rClient(){if(!S.players)return rClientLobby();if(S.phase==='win')return rWin();
