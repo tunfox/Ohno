@@ -11,6 +11,10 @@ Auf der Startseite auf **„Auf den Home-Bildschirm“** tippen: Android install
 Ein Gerät ist der **Tisch** (z. B. ein iPad): Es zeigt Zieh- und Ablagestapel, wer dran ist und wie viele Karten jeder hat, und spricht die Ansagen. Alle anderen treten per **QR-Code oder Raumcode** mit ihrem Handy bei – iPhone und Android gemischt, bis zu 8 Spieler, auch mehrere pro Handy, freie Plätze mit Bots.
 Die Verbindung läuft direkt zwischen den Geräten (WebRTC), vermittelt über den kostenlosen PeerJS-Dienst – dafür braucht jedes Gerät beim Verbinden kurz Internet (z. B. über den Hotspot des Tisch-Geräts).
 
+## Datenschutz
+
+Die Seite zählt Aufrufe und Spielstarts anonym mit [GoatCounter](https://www.goatcounter.com). Nach Angabe von GoatCounter werden dabei keine IP-Adressen oder anderen personenbezogenen Daten gespeichert, nur zusammengefasste Zahlen. Gezählt wird nur auf tunfox.github.io, nicht in Kopien des Spiels.
+
 ## Lizenz
 
 © 2026 tunfox – lizenziert unter [Creative Commons Namensnennung 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.de).

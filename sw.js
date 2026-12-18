@@ -1,7 +1,7 @@
 // OHNO! – Offline-Speicher (© 2026 tunfox, CC BY 4.0)
 // Spielseite: online immer frisch. Übrige Dateien: sofort aus dem Speicher, Aktualisierung im Hintergrund.
 // Bei Änderungen an der Spielversion VERSION hochzählen.
-const VERSION = 'ohno-v21';
+const VERSION = 'ohno-v24';
 const CORE = ['./', './index.html', './manifest.webmanifest',
   './icon/ohno-icon-180.png', './icon/ohno-icon-192.png', './icon/ohno-icon-512.png'];
 
@@ -18,6 +18,9 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  // Besuchszähler (GoatCounter) nie aus dem Speicher bedienen, sonst gehen Zählungen verloren
+  const host = new URL(e.request.url).hostname;
+  if (/(^|\.)goatcounter\.com$|(^|\.)zgo\.at$/.test(host)) return;
   // Die Spielseite selbst: online immer frisch vom Server, offline aus dem Speicher.
   // So kommt eine neue Version beim ersten Öffnen an, nicht erst beim zweiten.
   if (e.request.mode === 'navigate') {
