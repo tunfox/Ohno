@@ -1,6 +1,6 @@
 # OHNO!
 
-Ablegespiel für 1–8 Personen an **einem** Handy (Pass-and-Play) – allein gegen Bots oder reihum, freie Plätze übernehmen Bots. Mit Ansagen und Sprüchen in Deutsch, Englisch, Spanisch und Französisch. Zwei Kartendesigns: **Bauhaus** und **Jung**, Farbsymbole für Menschen mit Rot-Grün-Schwäche.
+Ablegespiel für 1–8 Personen an **einem** Handy (Pass-and-Play) – allein gegen Bots oder reihum, freie Plätze übernehmen Bots; Ansagen und Sprüchen in Deutsch, Englisch, Spanisch und Französisch. Zwei Kartendesigns: **Bauhaus** und **Jung**, Farbsymbole für Menschen mit Rot-Grün-Schwäche.
 
 **Spielen:** https://tunfox.github.io/Ohno/
 
@@ -13,10 +13,7 @@ Die Verbindung läuft direkt zwischen den Geräten (WebRTC), vermittelt über de
 
 ## Lizenz
 
-© 2026 tunfox – [PolyForm Strict License 1.0.0](https://polyformproject.org/licenses/strict/1.0.0), Details und deutsche Kurzfassung in [LICENSE.md](LICENSE.md).
+© 2026 tunfox – lizenziert unter [Creative Commons Namensnennung 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.de).
+Teilen und Bearbeiten erlaubt, auch kommerziell, wenn „tunfox“ genannt, die Lizenz verlinkt und auf Änderungen hingewiesen wird.
 
-Kostenlos spielen ist ausdrücklich erlaubt. Kopieren, Weitergeben, Hochladen auf andere Seiten oder Spieleportale, Verändern und kommerzielle Nutzung nur mit schriftlicher Erlaubnis von tunfox.
-
-Stände bis einschließlich Commit `79141ba` (17.12.2026) wurden unter CC BY 4.0 veröffentlicht und bleiben für genau diese Stände CC BY 4.0.
-
-Nicht von dieser Lizenz erfasst: die Schriften Jost, Outfit und Bowlby One (SIL Open Font License), PeerJS und qrcode-generator (MIT).
+Nicht von dieser Lizenz erfasst: die Schriften Jost, Outfit und Bowlby One (SIL Open Font License, geladen über Google Fonts).
