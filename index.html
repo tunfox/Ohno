@@ -879,7 +879,7 @@ function botTurn(){if(S.phase!=='bot'||S.paused)return;const p=me();
 
 /* ===== Töne, Vibration ===== */
 function initAudio(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
-const APPV='v25';let HXN=0;document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('hx'))HXN++},true);
+const APPV='v26';let HXN=0;document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('hx'))HXN++},true);
 // Diagnosezeile im Fußbereich: Version und Zustand des iPhone-Ticks
 function hxDiag(){return 'Version '+APPV+' · '+(!IOS?'kein iPhone erkannt':!vibOn()?'iPhone-Tick aus (Vibration abgeschaltet)':!cfg.iTick?'iPhone-Tick aus':'iPhone-Tick an · umgelegt: '+HXN)}
 function vibOn(){const c=S.cfg||cfg;return c.vib!==false}
@@ -911,6 +911,8 @@ function hapticSkins(){if(!IOS||!vibOn()||!cfg.iTick)return;
  // Nur diese eine Karte, damit das Blättern über die übrigen Karten frei bleibt.
  document.querySelectorAll('#app button:not([disabled]),#hand .card.sel[data-a=pick]').forEach(b=>{if((b.tagName==='BUTTON'&&b.closest('.ov,.dlg,.hand,#hand,.card'))||b.querySelector(':scope>.hxw'))return;
   if(getComputedStyle(b).position==='static')b.style.position='relative';
+  // Eigene Stapelebene: Sonst liegt der Schalter (z-index 9) über Dialogen (z-index 5) und fängt dort Tipps ab
+  b.style.isolation='isolate';
   // Hülle schneidet ab: Der Schalter kann nie über den Knopf hinausragen und fremde Tipps abfangen
   b.insertAdjacentHTML('beforeend','<span class="hxw" aria-hidden="true"><input class="hx" type="checkbox" switch tabindex="-1"></span>')})}
 function buzz(){
