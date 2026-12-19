@@ -1,7 +1,7 @@
 // OHNO! – Offline-Speicher (© 2026 tunfox, CC BY 4.0)
 // Spielseite: online immer frisch. Übrige Dateien: sofort aus dem Speicher, Aktualisierung im Hintergrund.
 // Bei Änderungen an der Spielversion VERSION hochzählen.
-const VERSION = 'ohno-v31';
+const VERSION = 'ohno-v32';
 const CORE = ['./', './index.html', './manifest.webmanifest',
   './icon/ohno-icon-180.png', './icon/ohno-icon-192.png', './icon/ohno-icon-512.png'];
 
