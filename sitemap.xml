@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://tunfox.github.io/Ohno/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://tunfox.github.io/Ohno/anleitung/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tunfox.github.io/Ohno/anleitung/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunfox.github.io/Ohno/en/how-to-play/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunfox.github.io/Ohno/es/como-jugar/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tunfox.github.io/Ohno/fr/regles/"/>
+  </url>
+  <url>
+    <loc>https://tunfox.github.io/Ohno/en/how-to-play/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tunfox.github.io/Ohno/anleitung/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunfox.github.io/Ohno/en/how-to-play/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunfox.github.io/Ohno/es/como-jugar/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tunfox.github.io/Ohno/fr/regles/"/>
+  </url>
+  <url>
+    <loc>https://tunfox.github.io/Ohno/es/como-jugar/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tunfox.github.io/Ohno/anleitung/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunfox.github.io/Ohno/en/how-to-play/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunfox.github.io/Ohno/es/como-jugar/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tunfox.github.io/Ohno/fr/regles/"/>
+  </url>
+  <url>
+    <loc>https://tunfox.github.io/Ohno/fr/regles/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tunfox.github.io/Ohno/anleitung/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunfox.github.io/Ohno/en/how-to-play/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunfox.github.io/Ohno/es/como-jugar/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tunfox.github.io/Ohno/fr/regles/"/>
+  </url>
+  <url>
+    <loc>https://tunfox.github.io/Ohno/vergleich/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tunfox.github.io/Ohno/vergleich/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunfox.github.io/Ohno/en/comparison/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunfox.github.io/Ohno/es/comparativa/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tunfox.github.io/Ohno/fr/comparatif/"/>
+  </url>
+  <url>
+    <loc>https://tunfox.github.io/Ohno/en/comparison/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tunfox.github.io/Ohno/vergleich/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunfox.github.io/Ohno/en/comparison/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunfox.github.io/Ohno/es/comparativa/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tunfox.github.io/Ohno/fr/comparatif/"/>
+  </url>
+  <url>
+    <loc>https://tunfox.github.io/Ohno/es/comparativa/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tunfox.github.io/Ohno/vergleich/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunfox.github.io/Ohno/en/comparison/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunfox.github.io/Ohno/es/comparativa/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tunfox.github.io/Ohno/fr/comparatif/"/>
+  </url>
+  <url>
+    <loc>https://tunfox.github.io/Ohno/fr/comparatif/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tunfox.github.io/Ohno/vergleich/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tunfox.github.io/Ohno/en/comparison/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tunfox.github.io/Ohno/es/comparativa/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tunfox.github.io/Ohno/fr/comparatif/"/>
+  </url>
+</urlset>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OHNO! Rules and FAQ – a card game for several players on one phone</title>
+<meta name="description" content="How to play OHNO!: rules, all action cards, house rules and answers to common questions. A free shedding card game in the style of Crazy Eights for 1–8 players, offline on one phone or with several devices.">
+<link rel="canonical" href="https://tunfox.github.io/Ohno/en/how-to-play/">
+<link rel="alternate" hreflang="de" href="https://tunfox.github.io/Ohno/anleitung/">
+<link rel="alternate" hreflang="en" href="https://tunfox.github.io/Ohno/en/how-to-play/">
+<link rel="alternate" hreflang="es" href="https://tunfox.github.io/Ohno/es/como-jugar/">
+<link rel="alternate" hreflang="fr" href="https://tunfox.github.io/Ohno/fr/regles/">
+<link rel="alternate" hreflang="x-default" href="https://tunfox.github.io/Ohno/en/how-to-play/">
+<meta name="author" content="tunfox">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="OHNO!">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://tunfox.github.io/Ohno/en/how-to-play/">
+<meta property="og:title" content="OHNO! – Rules and frequently asked questions">
+<meta property="og:description" content="Rules, action cards and answers about the free card game for 1–8 players on one phone.">
+<meta property="og:image" content="https://tunfox.github.io/Ohno/og-image-en.jpg?v=4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b1022">
+<link rel="icon" href="../../icon/ohno-icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1b1022;--card:#261a2e;--line:#ffffff1f;--ink:#f7f1e6;--mut:#c9bcd2;--gold:#f0cf72;--red:#e8442f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif}
+a{color:var(--gold)}
+.wrap{max-width:760px;margin:0 auto;padding:22px 18px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.logo{font-family:'Bowlby One',sans-serif;font-size:28px;color:var(--ink);text-decoration:none}
+.logo i{font-style:normal;color:var(--red)}
+.play{display:inline-block;background:var(--gold);color:#1b1022;font-weight:800;text-decoration:none;padding:10px 18px;border-radius:12px}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.15;margin:18px 0 10px}
+h2{font-size:24px;margin:38px 0 10px;padding-top:6px;border-top:1px solid var(--line)}
+h3{font-size:19px;margin:22px 0 6px}
+p,li{color:var(--ink)}
+.lead{font-size:19px;color:var(--mut)}
+ol,ul{padding-left:22px}
+li{margin:4px 0}
+.tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:16px}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+.tbl th{color:var(--gold);font-weight:700}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;padding:0 16px}
+.faq summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';float:right;color:var(--gold);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:'–'}
+.faq details p{margin:0 0 14px;color:var(--mut)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:16px 0}
+.cta{text-align:center;margin:40px 0 10px}
+figure{margin:18px 0}figure img{display:block;max-width:100%;height:auto;border-radius:16px;box-shadow:0 10px 30px #0008}
+figcaption{color:var(--mut);font-size:14px;margin-top:8px;text-align:center}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.duo figure{margin:0}
+.hg{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;line-height:1.25}
+.hg .go{margin-top:.15em}
+.go{flex:none;margin:0;font-size:13px;font-weight:700;letter-spacing:.02em;line-height:1.2;color:var(--gold);text-decoration:none;
+ border:1.5px solid #f0cf7266;background:#f0cf720d;padding:5px 10px 5px 12px;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s}
+.go::after{content:'›';margin-left:6px;font-size:15px}
+.go:hover,.go:focus-visible{background:var(--gold);color:#1b1022;border-color:var(--gold)}
+.tbl td.k{width:64px;padding-right:0}.tbl td.k img{width:56px;height:auto;display:block;border-radius:6px}
+.side{float:right;width:110px;margin:4px 0 10px 16px}.side img{width:100%;height:auto;border-radius:10px;box-shadow:0 8px 20px #0008}
+@media (max-width:420px){.side{width:84px}}
+.cta .play{font-size:20px;padding:14px 26px}
+footer{margin-top:44px;color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+
+.lng{margin-top:10px}.lng b{color:var(--ink)}
+</style>
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "FAQPage",
+"mainEntity": [
+{
+"@type": "Question",
+"name": "What is OHNO!?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "OHNO! is a free shedding card game in the style of Crazy Eights for 1 to 8 players. It runs in the browser, taking turns on one phone or with several devices."
+}
+},
+{
+"@type": "Question",
+"name": "Can I play alone?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Yes. Free seats are taken by bots, so you can play alone against up to seven bots. The bots think for a moment before they play."
+}
+},
+{
+"@type": "Question",
+"name": "How do the cards stay secret on one phone?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "After every turn the screen goes black and names the next player. Only after a tap do they see their cards. If someone peeks anyway, only honesty helps."
+}
+},
+{
+"@type": "Question",
+"name": "Does OHNO! work without internet?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Yes, on one phone the game also runs offline after the first visit. Only playing with several devices needs internet briefly while connecting."
+}
+},
+{
+"@type": "Question",
+"name": "Do I need to install an app?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "No, OHNO! runs in the browser. With “Add to Home Screen” you keep it like an app and start it with one tap."
+}
+},
+{
+"@type": "Question",
+"name": "How much does it cost?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Nothing. No ads, no in-app purchases, no sign-up."
+}
+}
+]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a class="logo" href="../../?lang=en">OHNO<i>!</i></a><a class="play" href="../../?lang=en">Play now</a></div>
+
+<h1>Rules and frequently asked questions</h1>
+<figure><img src="../../og-image-en.jpg" width="1200" height="630" alt="OHNO! – a multiplayer card game on just one phone: two phones showing the game, one is being passed on to Grandpa" fetchpriority="high"></figure>
+<p class="lead">OHNO! is a fast shedding card game in the style of Crazy Eights for 1 to 8 players. Take turns on a single phone, play alone against bots or use several devices around one table. Free, nothing to install, and on one phone it even works offline.</p>
+
+<h2 class="hg">Get started in three steps<a class="go" href="../../?lang=en#ein-handy" aria-label="OHNO! Play">Play</a></h2>
+<ol>
+<li><b>Add players:</b> enter names and choose who should be a bot. Free seats are taken by bots.</li>
+<li><b>Choose rules:</b> switch action cards and house rules on or off.</li>
+<li><b>Play and pass on:</b> after your turn the screen goes black and names the next player. Hand the phone over – only after a tap do they see their cards.</li>
+</ol>
+<div class="duo">
+<figure><img src="../img/ohno-one-phone-choose-card.webp" width="540" height="1169" loading="lazy" alt="OHNO! on a phone: Mia selects a red 6 from her hand, above it the discard pile and the draw pile"><figcaption>Choose a card and play it</figcaption></figure>
+<figure><img src="../img/ohno-one-phone-handover.webp" width="540" height="1169" loading="lazy" alt="OHNO! handover screen: pass the phone to Grandpa, with countdown and call zone"><figcaption>Handover: “Pass the phone to Grandpa”</figcaption></figure>
+</div>
+
+<h2 class="hg">Goal and basic rules<a class="go" href="../../?lang=en" aria-label="OHNO! Play">Play</a></h2>
+<figure class="side"><img src="../img/ohno-card-number-7.webp" width="360" height="504" loading="lazy" alt="OHNO! number card: blue 7 in Bauhaus design"></figure>
+<p>The first player to get rid of all their cards wins. Everyone starts with the same number of cards, and one card lies face up on the discard pile.</p>
+<ul>
+<li>Play a card that matches the top card in <b>colour or number</b>. Wild cards always fit.</li>
+<li>If you can’t or don’t want to play, draw a card from the pile.</li>
+<li>With only <b>one card</b> left, press “Oh! Last card” in time. Forget it and the game laughs at you – and you draw a penalty card on your next turn.</li>
+<li>Once someone is out, you can keep playing <b>for the remaining places</b>.</li>
+</ul>
+
+<h2 class="hg">The action cards<a class="go" href="../../?lang=en" aria-label="OHNO! Try">Try</a></h2>
+<p>Every action card can be switched off individually before the game.</p>
+<table class="tbl">
+<thead><tr><th></th><th>Card</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td class="k"><img src="../img/ohno-card-skip.webp" width="360" height="504" loading="lazy" alt="OHNO! action card Skip"></td><td>Skip</td><td>The next player is skipped.</td></tr>
+<tr><td class="k"><img src="../img/ohno-card-reverse.webp" width="360" height="504" loading="lazy" alt="OHNO! action card Reverse"></td><td>Reverse</td><td>The direction of play flips. With two players it works like Skip.</td></tr>
+<tr><td class="k"><img src="../img/ohno-card-draw-2.webp" width="360" height="504" loading="lazy" alt="OHNO! action card +2"></td><td>+2</td><td>The next player draws 2 cards.</td></tr>
+<tr><td class="k"><img src="../img/ohno-card-wild.webp" width="360" height="504" loading="lazy" alt="OHNO! action card Wild"></td><td>Wild</td><td>Wild card: you pick the colour.</td></tr>
+<tr><td class="k"><img src="../img/ohno-card-wild-draw-4.webp" width="360" height="504" loading="lazy" alt="OHNO! action card Wild +4"></td><td>Wild +4</td><td>Wild card: you pick the colour, and the next player draws 4 cards.</td></tr>
+<tr><td class="k"><img src="../img/ohno-card-swap-hands.webp" width="360" height="504" loading="lazy" alt="OHNO! action card Swap hands"></td><td>Swap hands</td><td>You swap your whole hand with a player of your choice.</td></tr>
+<tr><td class="k"><img src="../img/ohno-card-pass-hands.webp" width="360" height="504" loading="lazy" alt="OHNO! action card Pass hands"></td><td>Pass hands</td><td>Everyone passes their hand on to the next player in the direction of play.</td></tr>
+<tr><td class="k"><img src="../img/ohno-card-shuffle-all.webp" width="360" height="504" loading="lazy" alt="OHNO! action card Shuffle all"></td><td>Shuffle all</td><td>All hands are collected and dealt out again.</td></tr>
+<tr><td class="k"><img src="../img/ohno-card-colour-dump.webp" width="360" height="504" loading="lazy" alt="OHNO! action card Colour dump"></td><td>Colour dump</td><td>You also discard all your cards of that colour.</td></tr>
+</tbody>
+</table>
+<p>After “Swap hands”, “Pass hands” and “Shuffle all” you first see your new hand before your turn ends.</p>
+
+<h2 class="hg">House rules<a class="go" href="../../?lang=en" aria-label="OHNO! Set up">Set up</a></h2>
+<ul>
+<li><b>Stack +2 and +4:</b> instead of taking penalty cards, play a +2 or +4 on top and pass the penalty on.</li>
+<li><b>Play after drawing:</b> after drawing voluntarily you may still play a matching card – not only the one you drew.</li>
+<li><b>Call zone:</b> with one card left you must press “Oh! Last card”, otherwise you get a penalty card.</li>
+</ul>
+
+<h2>One phone or several devices</h2>
+<h3 class="hg">On one phone<a class="go" href="../../?lang=en#ein-handy" aria-label="Try OHNO! on one phone">Try</a></h3>
+<p>The phone goes round the table. Between turns a black screen with a countdown keeps the cards safe from curious eyes. During that time the previous player can still call “Oh! Last card”.</p>
+<h3 class="hg">With several devices<a class="go" href="../../?lang=en#mehrere" aria-label="Try OHNO! with several devices">Try</a></h3>
+<figure><img src="../img/ohno-multi-device-tablet-as-table.webp" width="1024" height="768" loading="lazy" alt="OHNO! on a tablet as the game table: discard pile, draw pile, room code and every player’s card count"><figcaption>The tablet as the table: piles, room code and whose turn it is</figcaption></figure>
+<p>One device becomes the table, for example a tablet in the middle. It shows the discard pile, the draw pile and whose turn it is. Each phone joins with a room code or QR code, and several players can share one phone – up to 8 in total. If a phone drops out, a bot can step in at the table until it reconnects.</p>
+<figure class="side" style="width:150px"><img src="../img/ohno-multi-device-phone-waiting.webp" width="390" height="760" loading="lazy" alt="OHNO! on a phone in multi-device mode: Cara is waiting, her cards are greyed out until it is her turn"><figcaption>While you wait, your cards are greyed out</figcaption></figure>
+<div class="box" style="clear:both"><b>Important:</b> put all devices on the same Wi-Fi or on the table device’s hotspot. Guest and hotel Wi-Fi networks usually keep devices apart, and then the connection fails. Each device needs internet briefly while connecting.</div>
+
+<h2>Easy to play for everyone</h2>
+<ul>
+<li><b>Colour vision deficiency:</b> every colour also has its own symbol (■ red, ▲ yellow, ● blue, ◆ green).</li>
+<li><b>Bigger cards:</b> the card size can be set for each player individually.</li>
+<li><b>Announcements:</b> if you like, the game announces who plays which card and whose turn it is. Plus banter in several moods – all optional.</li>
+<li><b>Languages:</b> German, English, Spanish and French.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>Can I play alone?</summary><p>Yes. Free seats are taken by bots, so you can play alone against up to seven bots. The bots think for a moment before they play.</p></details>
+<details><summary>How do the cards stay secret on one phone?</summary><p>After every turn the screen goes black and names the next player. Only after a tap do they see their cards. If someone peeks anyway, only honesty helps.</p></details>
+<details><summary>Does OHNO! work without internet?</summary><p>Yes, on one phone the game also runs offline after the first visit. Only playing with several devices needs internet briefly while connecting.</p></details>
+<details><summary>Do I need to install an app?</summary><p>No, OHNO! runs in the browser. With “Add to Home Screen” you keep it like an app and start it with one tap.</p></details>
+<details><summary>How much does it cost?</summary><p>Nothing. No ads, no in-app purchases, no sign-up.</p></details>
+<details><summary>What age is OHNO! suitable for?</summary><p>Anyone who knows colours and numbers can join in. Children do well with bigger cards and announcements. Parents should switch off the banter mode with swearing – it is not on by default.</p></details>
+<details><summary>How many cards does everyone get?</summary><p>You set the number of starting cards before the game, as well as how many penalty cards there are for a forgotten call.</p></details>
+<details><summary>Why won’t several phones connect?</summary><p>Usually a guest or hotel Wi-Fi keeps the devices apart. Use your home Wi-Fi, mobile data or the table device’s hotspot.</p></details>
+<details><summary>Who is behind OHNO!?</summary><p>OHNO! is a private project by tunfox, born from the wish for a card game that several people can simply play on one phone.</p></details>
+</div>
+
+<p>Wondering which game suits your group? Here is our <a href="../comparison/">comparison with the UNO!™ app and Four Colors</a>.</p>
+
+<div class="cta"><a class="play" href="../../?lang=en">Play OHNO! now</a></div>
+
+<footer>OHNO! © 2026 tunfox · <a href="https://github.com/tunfox/Ohno">Source code on GitHub</a> · Licence CC BY 4.0<p class="lng" aria-label="Language"><a href="../../anleitung/" hreflang="de" lang="de">Deutsch</a> · <b>English</b> · <a href="../../es/como-jugar/" hreflang="es" lang="es">Español</a> · <a href="../../fr/regles/" hreflang="fr" lang="fr">Français</a></p></footer>
+</div>
+</body>
+</html>

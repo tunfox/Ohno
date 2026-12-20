@@ -12,6 +12,14 @@ Ein Gerät ist der **Tisch** (z. B. ein iPad): Es zeigt Zieh- und Ablagestapel, 
 Die Verbindung läuft direkt zwischen den Geräten (WebRTC), vermittelt über den kostenlosen PeerJS-Dienst – dafür braucht jedes Gerät beim Verbinden kurz Internet (z. B. über den Hotspot des Tisch-Geräts).
 **Kein Gast-WLAN:** Gast- und Hotel-WLANs trennen die Geräte meist voneinander (Client-Isolation), dann kommt keine Verbindung zustande. Stattdessen Heim-WLAN, mobile Daten oder den Hotspot des Tisch-Geräts nutzen.
 
+## Anleitung und Vergleich
+
+Spielanleitung mit FAQ: [Deutsch](https://tunfox.github.io/Ohno/anleitung/) · [English](https://tunfox.github.io/Ohno/en/how-to-play/) · [Español](https://tunfox.github.io/Ohno/es/como-jugar/) · [Français](https://tunfox.github.io/Ohno/fr/regles/)
+
+Vergleich mit UNO!™-App und Four Colors: [Deutsch](https://tunfox.github.io/Ohno/vergleich/) · [English](https://tunfox.github.io/Ohno/en/comparison/) · [Español](https://tunfox.github.io/Ohno/es/comparativa/) · [Français](https://tunfox.github.io/Ohno/fr/comparatif/)
+
+Das Spiel startet in der Sprache des Browsers; `?lang=de|en|es|fr` wählt sie fest, `#ein-handy` bzw. `#mehrere` öffnet den passenden Reiter.
+
 ## Datenschutz
 
 Die Seite zählt Aufrufe und Spielstarts anonym mit [GoatCounter](https://www.goatcounter.com). Nach Angabe von GoatCounter werden dabei keine IP-Adressen oder anderen personenbezogenen Daten gespeichert, nur zusammengefasste Zahlen. Gezählt wird nur auf tunfox.github.io, nicht in Kopien des Spiels.
