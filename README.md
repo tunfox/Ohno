@@ -1,10 +1,12 @@
-# OHNO!
+# OhWeh
+
+*Früher „OHNO!“. Die Adresse bleibt gleich.*
 
 Ablegespiel für 1–8 Personen an **einem** Handy (Pass-and-Play) – allein gegen Bots oder reihum, freie Plätze übernehmen Bots; Ansagen und Sprüchen in Deutsch, Englisch, Spanisch und Französisch. Zwei Kartendesigns: **Bauhaus** und **Jung**, Farbsymbole für Menschen mit Rot-Grün-Schwäche.
 
 **Spielen:** https://tunfox.github.io/Ohno/
 
-Auf der Startseite auf **„Auf den Home-Bildschirm“** tippen: Android installiert OHNO! direkt als App, auf dem iPhone zeigt der Knopf die drei Schritte in Safari. Danach startet das Spiel wie eine App – auch offline.
+Auf der Startseite auf **„Auf den Home-Bildschirm“** tippen: Android installiert OhWeh direkt als App, auf dem iPhone zeigt der Knopf die drei Schritte in Safari. Danach startet das Spiel wie eine App – auch offline.
 
 ## Mehrere Geräte
 

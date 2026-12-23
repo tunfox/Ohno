@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-  <!-- OHNO! App-Icon · © 2026 tunfox · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/ -->
-  <title>OHNO! – © 2026 tunfox, CC BY 4.0</title>
+  <!-- OhWeh App-Icon · © 2026 tunfox · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/ -->
+  <title>OhWeh – © 2026 tunfox, CC BY 4.0</title>
   <defs>
     <radialGradient id="bg" cx="50%" cy="38%" r="75%">
       <stop offset="0" stop-color="#5a3079"/><stop offset=".55" stop-color="#2a1236"/><stop offset="1" stop-color="#12071a"/>
@@ -43,7 +43,7 @@
     <path d="M0 0V-82A82 82 0 0 1 82 0Z" fill="#d62f2f"/><path d="M0 0H82A82 82 0 0 1 0 82Z" fill="#2563d9"/>
     <path d="M0 0V82A82 82 0 0 1-82 0Z" fill="#f0b400"/><path d="M0 0H-82A82 82 0 0 1 0-82Z" fill="#139a55"/>
     <circle r="82" fill="none" stroke="#d9b45f" stroke-width="4"/>
-    <text x="0" y="-150" text-anchor="middle" font-family="Arial Black,Helvetica,sans-serif" font-weight="900" font-size="58" fill="#f0cf72" letter-spacing="2">OHNO!</text>
+    <text x="0" y="-150" text-anchor="middle" font-family="Arial Black,Helvetica,sans-serif" font-weight="900" font-size="58" fill="#f0cf72" letter-spacing="1">OhWeh!</text>
     <rect x="-160" y="-228" width="320" height="456" rx="28" fill="url(#sheen)"/>
   </g>
 </svg>
